@@ -38,8 +38,8 @@
     <div class="brand" id="btn-home-logo" title="Retour au menu principal">
       <div class="brand-badge">⚔️</div>
       <div>
-        <div class="brand-title">MATH QUEST <span class="accent">TITOU</span></div>
-        <div class="brand-sub">Programme 4ème • Mode Héros</div>
+        <div class="brand-title">QUEST 4ÈME <span class="accent">TITOU</span></div>
+        <div class="brand-sub">Maths &amp; Français • Mode Héros</div>
       </div>
     </div>
 
@@ -133,10 +133,99 @@
         </div>
       </div>
 
-      <!-- Grille des 4 Mondes -->
-      <div class="worlds-grid">
+      <!-- Filtre Matières (Français mis en avant pour le contrôle !) -->
+      <div class="subject-bar" id="subject-bar">
+        <button type="button" class="subj-btn active" data-subj="all">🌍 Tous les mondes</button>
+        <button type="button" class="subj-btn subj-french" data-subj="french">📚 Français <span class="hot-tag">CONTRÔLE</span></button>
+        <button type="button" class="subj-btn" data-subj="maths">📐 Maths</button>
+      </div>
+
+      <!-- Grille des Mondes -->
+      <div class="worlds-grid" id="worlds-grid">
+        <!-- ==================== MONDES FRANÇAIS ==================== -->
+        <article class="world-card theme-jjk" data-world="fr_objets" data-subject="french">
+          <div class="world-card-top">
+            <span class="world-badge">FRANÇAIS • JUJUTSU</span>
+            <span class="world-stars" id="stars-fr_objets">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <circle cx="60" cy="40" r="28" fill="rgba(239,68,68,0.2)" stroke="#f43f5e" stroke-width="3"/>
+              <text x="60" y="34" text-anchor="middle" fill="#fde047" font-size="14" font-weight="900">COD • COI</text>
+              <text x="60" y="54" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="800">ATTRIBUT</text>
+            </svg>
+          </div>
+          <h2>COD, COI &amp; Attribut du sujet</h2>
+          <p class="world-topic">Verbes d'état, pronoms (le, lui, en, y) &amp; briefing avant chaque palier</p>
+          <ul class="world-tags">
+            <li>COD</li>
+            <li>COI</li>
+            <li>Attribut</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-fr_objets">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-fr_objets" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">🥷 Lancer l'Entraînement</button>
+        </article>
+
+        <article class="world-card theme-onepiece" data-world="fr_cc" data-subject="french">
+          <div class="world-card-top">
+            <span class="world-badge">FRANÇAIS • ONE PIECE</span>
+            <span class="world-stars" id="stars-fr_cc">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <!-- Chapeau de paille stylisé + 7 CC -->
+              <ellipse cx="60" cy="50" rx="40" ry="12" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M36,48 Q60,12 84,48 Z" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="38" y="40" width="44" height="8" rx="3" fill="#ef4444"/>
+              <text x="60" y="73" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="900">LES 7 COMPL. CIRC.</text>
+            </svg>
+          </div>
+          <h2>Les 7 Compléments Circonst.</h2>
+          <p class="world-topic">Lieu, Temps, Manière, Moyen, Cause, Conséquence &amp; But</p>
+          <ul class="world-tags">
+            <li>Lieu / Temps</li>
+            <li>Manière / Moyen</li>
+            <li>Cause / Conséq. / But</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-fr_cc">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-fr_cc" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">🏴‍☠️ Cap sur les 7 CC</button>
+        </article>
+
+        <article class="world-card theme-ds" data-world="fr_mix" data-subject="french">
+          <div class="world-card-top">
+            <span class="world-badge">CONTRÔLE BLANC • DEMON SLAYER</span>
+            <span class="world-stars" id="stars-fr_mix">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <rect x="16" y="14" width="88" height="52" rx="12" fill="rgba(16,185,129,0.18)" stroke="#10b981" stroke-width="3"/>
+              <text x="60" y="38" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="900">CONTRÔLE 4e</text>
+              <text x="60" y="56" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="800">TOUT MÉLANGÉ</text>
+            </svg>
+          </div>
+          <h2>Contrôle Blanc Français</h2>
+          <p class="world-topic">COD, COI, Attribut &amp; les 7 CC mélangés pour cartonner demain !</p>
+          <ul class="world-tags">
+            <li>Toutes fonctions</li>
+            <li>Pièges 4ème</li>
+            <li>Briefing inclus</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-fr_mix">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-fr_mix" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">📜 Mode Contrôle Blanc</button>
+        </article>
+
+        <!-- ==================== MONDES MATHS ==================== -->
         <!-- Monde 1 : Minecraft / Pythagore -->
-        <article class="world-card theme-minecraft" data-world="pythagore">
+        <article class="world-card theme-minecraft" data-world="pythagore" data-subject="maths">
           <div class="world-card-top">
             <span class="world-badge">MINECRAFT</span>
             <span class="world-stars" id="stars-pythagore">☆☆☆</span>
@@ -169,7 +258,7 @@
         </article>
 
         <!-- Monde 2 : Berserk / Relatifs -->
-        <article class="world-card theme-berserk" data-world="relatifs">
+        <article class="world-card theme-berserk" data-world="relatifs" data-subject="maths">
           <div class="world-card-top">
             <span class="world-badge">BERSERK</span>
             <span class="world-stars" id="stars-relatifs">☆☆☆</span>
@@ -200,7 +289,7 @@
         </article>
 
         <!-- Monde 3 : Pokémon / Statistiques -->
-        <article class="world-card theme-pokemon" data-world="stats">
+        <article class="world-card theme-pokemon" data-world="stats" data-subject="maths">
           <div class="world-card-top">
             <span class="world-badge">POKÉMON</span>
             <span class="world-stars" id="stars-stats">☆☆☆</span>
@@ -232,7 +321,7 @@
         </article>
 
         <!-- Monde 4 : Super Smash Bros / Fractions -->
-        <article class="world-card theme-smash" data-world="fractions">
+        <article class="world-card theme-smash" data-world="fractions" data-subject="maths">
           <div class="world-card-top">
             <span class="world-badge">SMASH BROS</span>
             <span class="world-stars" id="stars-fractions">☆☆☆</span>
@@ -263,7 +352,7 @@
         </article>
 
         <!-- Monde 5 : Dragon Ball / Nombres Rationnels -->
-        <article class="world-card theme-dbz" data-world="rationnels">
+        <article class="world-card theme-dbz" data-world="rationnels" data-subject="maths">
           <div class="world-card-top">
             <span class="world-badge">DRAGON BALL</span>
             <span class="world-stars" id="stars-rationnels">☆☆☆</span>
@@ -293,7 +382,7 @@
         </article>
 
         <!-- Monde 6 : One Punch Man / Boss Rush -->
-        <article class="world-card theme-opm" data-world="boss">
+        <article class="world-card theme-opm" data-world="boss" data-subject="maths">
           <div class="world-card-top">
             <span class="world-badge">ONE PUNCH MAN</span>
             <span class="world-stars" id="stars-boss">☆☆☆</span>
@@ -378,6 +467,18 @@
             <div class="hp-text"><span id="enemy-hp-text">100</span>% PV</div>
           </div>
           <div class="fighter-icon enemy-sprite" id="enemy-sprite">👾</div>
+        </div>
+      </div>
+
+      <!-- Carte Briefing Pédagogique (affichée avant le début des exercices pour bien comprendre !) -->
+      <div class="briefing-card hidden" id="briefing-card">
+        <div class="briefing-tag">🎓 MINI-COURS EXPRESS AVANT LE COMBAT</div>
+        <h2 id="briefing-title">Briefing du Sensei</h2>
+        <ul class="briefing-list" id="briefing-list"></ul>
+        <div class="briefing-tip" id="briefing-tip"></div>
+        <div class="briefing-actions">
+          <button type="button" class="btn-primary" id="btn-start-after-briefing">⚔️ C’est compris, je lance les exercices !</button>
+          <button type="button" class="btn-secondary" id="btn-briefing-dojo">📖 Voir le cours complet (Dojo)</button>
         </div>
       </div>
 
@@ -489,15 +590,38 @@
         <button class="modal-close" data-close="modal-grimoire">✕</button>
       </div>
       <div class="modal-tabs" id="grimoire-tabs">
-        <button class="tab-btn active" data-tab="g-pyth">⛏️ Pythagore</button>
+        <button class="tab-btn active" data-tab="g-fr">📚 Français</button>
+        <button class="tab-btn" data-tab="g-pyth">⛏️ Pythagore</button>
         <button class="tab-btn" data-tab="g-rel">⚔️ Relatifs</button>
         <button class="tab-btn" data-tab="g-stat">⚡ Stats</button>
         <button class="tab-btn" data-tab="g-frac">💥 Fractions</button>
         <button class="tab-btn" data-tab="g-rat">🐉 Rationnels</button>
       </div>
       <div class="modal-body">
+        <!-- Tab Français -->
+        <div class="tab-panel active" id="g-fr">
+          <div class="memo-card">
+            <h3>1. COD, COI &amp; Attribut du sujet (liés au verbe)</h3>
+            <ul>
+              <li><strong>COD</strong> : <code>QUI ? / QUOI ?</code> sans préposition (ou pronoms <code>le, la, les, l'</code>).</li>
+              <li><strong>COI</strong> : <code>À QUI ? / DE QUOI ?</code> avec <code>à / de</code> (ou pronoms <code>lui, leur, en, y</code>).</li>
+              <li><strong>Attribut du sujet</strong> : après un <strong>verbe d'état</strong> (<em>être, sembler, paraître, devenir, rester, demeurer, avoir l'air, passer pour</em>) → qualifie le sujet !</li>
+            </ul>
+          </div>
+          <div class="memo-card">
+            <h3>2. Les 7 Compléments Circonstantiels (déplaçables / supprimables)</h3>
+            <ul>
+              <li><strong>Lieu</strong> : Où ? D'où ? • <strong>Temps</strong> : Quand ? Combien de temps ?</li>
+              <li><strong>Manière</strong> : Comment ? (attitude : <em>avec courage, vite</em>) ≠ <strong>Moyen</strong> : Avec quel outil ? (<em>avec une pioche, en bateau</em>).</li>
+              <li><strong>Cause</strong> : Pourquoi ? (<em>parce que, à cause de, grâce à, comme, faute de</em>).</li>
+              <li><strong>Conséquence</strong> : Quel résultat ? (<em>si... que, tellement... que, si bien que, au point de, trop... pour</em>).</li>
+              <li><strong>But</strong> : Dans quel objectif ? (<em>pour, afin de, pour que, de peur de</em>).</li>
+            </ul>
+          </div>
+        </div>
+
         <!-- Tab Pythagore -->
-        <div class="tab-panel active" id="g-pyth">
+        <div class="tab-panel" id="g-pyth">
           <div class="memo-card">
             <h3>1. L'Hypoténuse = le plus grand côté</h3>
             <p>Elle est toujours <strong>en face de l'angle droit</strong>.</p>
@@ -841,7 +965,9 @@
       </div>
 
       <div class="modal-tabs" id="dojo-topic-tabs">
-        <button class="tab-btn active" data-course="pythagore">⛏️ Pythagore</button>
+        <button class="tab-btn active" data-course="fr_objets">🥷 COD/COI/Attr.</button>
+        <button class="tab-btn" data-course="fr_cc">🏴‍☠️ Les 7 CC</button>
+        <button class="tab-btn" data-course="pythagore">⛏️ Pythagore</button>
         <button class="tab-btn" data-course="relatifs">⚔️ Relatifs</button>
         <button class="tab-btn" data-course="stats">⚡ Stats</button>
         <button class="tab-btn" data-course="fractions">💥 Fractions</button>
@@ -877,6 +1003,7 @@
   <script src="monsters.js"></script>
   <script src="lessons.js"></script>
   <script src="questions.js"></script>
+  <script src="french.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

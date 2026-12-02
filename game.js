@@ -85,6 +85,9 @@
     { id: 'stat_master',  icon: '⚡', title: 'Maître Pokédex',      desc: 'Obtenir 3★ au Labo des Statistiques.' },
     { id: 'frac_master',  icon: '💥', title: 'Final Smash Maths',   desc: 'Obtenir 3★ dans l’Arène des Fractions.' },
     { id: 'rat_master',   icon: '🐉', title: 'Maître Rationnel',    desc: 'Obtenir 3★ dans la Salle des Rationnels.' },
+    { id: 'fr_obj_ok',    icon: '🥷', title: 'Sensei COD & COI',    desc: 'Obtenir 3★ dans COD, COI & Attribut.' },
+    { id: 'fr_cc_ok',     icon: '🏴‍☠️', title: 'Roi des 7 CC',        desc: 'Obtenir 3★ dans Les 7 Compl. Circonst.' },
+    { id: 'fr_mix_ok',    icon: '📜', title: 'As du Contrôle !',    desc: 'Réussir le Contrôle Blanc Français (≥ 6/8).' },
     { id: 'boss_master',  icon: '👊', title: 'One Punch Math',      desc: 'Vaincre le Boss Rush Classe S (≥ 6/8).' },
     { id: 'palier_10',    icon: '🏔️', title: 'Sommet Palier 10',    desc: 'Atteindre le Palier 10 dans un monde.' },
     { id: 'combo_5',      icon: '🔥', title: 'Série Infernale',     desc: 'Atteindre un combo de 5 bonnes réponses.' },
@@ -105,6 +108,33 @@
   ];
 
   const WORLD_META = {
+    fr_objets: {
+      label: '🥷 Français : COD, COI & Attribut',
+      isFrench: true,
+      enemies: [
+        { name: 'Sukuna des Fonctions', art: 'sukuna' },
+        { name: 'Madara des Pronoms', art: 'madara' },
+        { name: 'Sukuna Roi des Fléaux', art: 'sukuna' }
+      ]
+    },
+    fr_cc: {
+      label: '🏴‍☠️ Français : Les 7 CC',
+      isFrench: true,
+      enemies: [
+        { name: 'Doflamingo des Circonstances', art: 'doflamingo' },
+        { name: 'Kaido des 7 CC', art: 'kaido' },
+        { name: 'Kaido Dragon Ultime', art: 'kaido' }
+      ]
+    },
+    fr_mix: {
+      label: '📜 Contrôle Blanc Français',
+      isFrench: true,
+      enemies: [
+        { name: 'Muzan du Contrôle', art: 'muzan' },
+        { name: 'Madara du Brevet', art: 'madara' },
+        { name: 'Muzan Forme Finale', art: 'muzan' }
+      ]
+    },
     pythagore: {
       label: '⛏️ Forteresse de Pythagore',
       enemies: [
@@ -169,10 +199,10 @@
 
   const todayKey = () => new Date().toISOString().slice(0, 10);
 
-  const ALL_WORLDS = ['pythagore', 'relatifs', 'stats', 'fractions', 'rationnels', 'boss'];
+  const ALL_WORLDS = ['fr_objets', 'fr_cc', 'fr_mix', 'pythagore', 'relatifs', 'stats', 'fractions', 'rationnels', 'boss'];
 
   function defaultWorldLevels() {
-    return { pythagore: 1, relatifs: 1, stats: 1, fractions: 1, rationnels: 1, boss: 1 };
+    return { fr_objets: 1, fr_cc: 1, fr_mix: 1, pythagore: 1, relatifs: 1, stats: 1, fractions: 1, rationnels: 1, boss: 1 };
   }
 
   function defaultProfile(name = 'Titou', id = null) {
@@ -182,7 +212,7 @@
       xp: 0,
       gems: 0,
       bestCombo: 0,
-      stars: { pythagore: 0, relatifs: 0, stats: 0, fractions: 0, rationnels: 0, boss: 0 },
+      stars: { fr_objets: 0, fr_cc: 0, fr_mix: 0, pythagore: 0, relatifs: 0, stats: 0, fractions: 0, rationnels: 0, boss: 0 },
       worldLevels: defaultWorldLevels(),
       badges: [],
       sound: true,
@@ -768,10 +798,15 @@
     const enemyIdx = worldLvl <= 3 ? 0 : worldLvl <= 7 ? 1 : 2;
     const enemy = meta.enemies[Math.min(enemyIdx, meta.enemies.length - 1)];
 
+    const questions = meta.isFrench
+      ? FrenchGen.generateQuest(world, worldLvl, QUEST_LENGTH)
+      : MathGen.generateQuest(world, worldLvl, QUEST_LENGTH);
+
     session = {
       world,
       worldLvl,
-      questions: MathGen.generateQuest(world, worldLvl, QUEST_LENGTH),
+      isFrench: !!meta.isFrench,
+      questions,
       index: 0,
       results: [], // 'correct' | 'wrong'
       score: 0,
@@ -795,7 +830,20 @@
     updateBattleBars();
     renderProgressDots();
     showScreen('game');
-    renderCurrentQuestion();
+
+    // Pédagogie AVANT les exercices pour les mondes Français !
+    if (meta.isFrench && typeof FrenchGen !== 'undefined') {
+      const b = FrenchGen.getBriefing(world, worldLvl);
+      $('briefing-title').textContent = b.title;
+      $('briefing-list').innerHTML = b.bullets.map((li) => `<li>${li}</li>`).join('');
+      $('briefing-tip').textContent = b.tip;
+      $('briefing-card').classList.remove('hidden');
+      $('question-card').classList.add('hidden');
+    } else {
+      $('briefing-card').classList.add('hidden');
+      $('question-card').classList.remove('hidden');
+      renderCurrentQuestion();
+    }
   }
 
   function renderProgressDots() {
@@ -1112,6 +1160,9 @@
     if (session.world === 'stats' && stars === 3) unlock('stat_master');
     if (session.world === 'fractions' && stars === 3) unlock('frac_master');
     if (session.world === 'rationnels' && stars === 3) unlock('rat_master');
+    if (session.world === 'fr_objets' && stars === 3) unlock('fr_obj_ok');
+    if (session.world === 'fr_cc' && stars === 3) unlock('fr_cc_ok');
+    if (session.world === 'fr_mix' && session.score >= 6) unlock('fr_mix_ok');
     if (session.world === 'boss' && session.score >= 6) unlock('boss_master');
     if (ALL_WORLDS.some((w) => (profile.worldLevels?.[w] || 1) >= 10)) unlock('palier_10');
     if (session.maxCombo >= 5) unlock('combo_5');
@@ -1224,7 +1275,7 @@
                   ${isActive ? '<span class="active-tag">ACTIF</span>' : ''}
                 </div>
                 <div class="profile-row-meta">
-                  Niv. ${info.level} (${info.rank.name}) • ${p.xp || 0} XP • ${totalStars}/15 ★ • ${(p.badges || []).length}/${BADGES.length} 🏆
+                  Niv. ${info.level} (${info.rank.name}) • ${p.xp || 0} XP • ${totalStars}/${ALL_WORLDS.length * 3} ★ • ${(p.badges || []).length}/${BADGES.length} 🏆
                 </div>
               </div>
             </div>
@@ -1335,6 +1386,32 @@
     SoundFX.click();
     settings.timerMode = btn.dataset.timer;
     $('timer-mode-selector').querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+  });
+
+  // Filtre Matières (Tout / Français / Maths)
+  $('subject-bar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.subj-btn');
+    if (!btn) return;
+    SoundFX.click();
+    const subj = btn.dataset.subj;
+    $('subject-bar').querySelectorAll('.subj-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    document.querySelectorAll('#worlds-grid .world-card').forEach((card) => {
+      const show = subj === 'all' || card.dataset.subject === subj;
+      card.classList.toggle('hidden', !show);
+    });
+  });
+
+  // Boutons du Briefing pédagogique avant le début des exercices
+  $('btn-start-after-briefing').addEventListener('click', () => {
+    SoundFX.correct(1);
+    $('briefing-card').classList.add('hidden');
+    $('question-card').classList.remove('hidden');
+    renderCurrentQuestion();
+  });
+
+  $('btn-briefing-dojo').addEventListener('click', () => {
+    const topic = session && session.world === 'fr_cc' ? 'fr_cc' : 'fr_objets';
+    Dojo.open(topic, true);
   });
 
   // Lancement des mondes
@@ -1864,7 +1941,7 @@
     return { open, close, setCourse, prev, next };
   })();
 
-  $('btn-open-dojo-menu').addEventListener('click', () => Dojo.open('pythagore', false));
+  $('btn-open-dojo-menu').addEventListener('click', () => Dojo.open('fr_objets', false));
   $('btn-need-course').addEventListener('click', () => {
     const topic = session && session.questions[session.index] ? session.questions[session.index].topic : 'pythagore';
     Dojo.open(topic, true);

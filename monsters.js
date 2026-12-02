@@ -234,6 +234,67 @@ const BossArt = (() => {
         <polygon points="70,48 54,54 68,58" fill="#0f172a"/>
         <circle cx="62" cy="53" r="3" fill="#ef4444"/>
         <path d="M34,68 Q50,82 66,68 Q50,72 34,68 Z" fill="#0f172a"/>
+      </svg>`,
+
+    sukuna: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Sukuna">
+        <circle cx="50" cy="50" r="46" fill="#ef4444" opacity="0.28"/>
+        <polygon points="18,46 12,18 34,26 50,8 66,26 88,18 82,46 Z" fill="#fda4af" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M28,42 Q50,34 72,42 L68,78 Q50,88 32,78 Z" fill="#fde6c4" stroke="#0f172a" stroke-width="2.5"/>
+        <!-- Marques maudites -->
+        <path d="M32,44 L44,48 M68,44 L56,48 M34,62 L44,60 M66,62 L56,60" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+        <polygon points="33,51 45,54 35,57" fill="#dc2626"/>
+        <polygon points="67,51 55,54 65,57" fill="#dc2626"/>
+        <path d="M38,70 Q50,78 62,70" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+      </svg>`,
+
+    madara: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Madara">
+        <circle cx="50" cy="50" r="46" fill="#991b1b" opacity="0.32"/>
+        <polygon points="14,56 10,20 34,28 50,8 66,28 90,20 86,56 76,84 24,84" fill="#0f172a" stroke="#ef4444" stroke-width="2.5"/>
+        <path d="M30,44 Q50,36 70,44 L66,76 Q50,84 34,76 Z" fill="#fde6c4" stroke="#0f172a" stroke-width="2"/>
+        <!-- Yeux Sharingan rouges -->
+        <circle cx="40" cy="54" r="5" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="40" cy="54" r="2" fill="#0f172a"/>
+        <circle cx="60" cy="54" r="5" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="60" cy="54" r="2" fill="#0f172a"/>
+      </svg>`,
+
+    doflamingo: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Doflamingo">
+        <circle cx="50" cy="50" r="46" fill="#ec4899" opacity="0.28"/>
+        <polygon points="22,42 16,18 38,24 50,12 62,24 84,18 78,42" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M28,42 Q50,36 72,42 L68,78 Q50,86 32,78 Z" fill="#fde6c4" stroke="#ec4899" stroke-width="3"/>
+        <!-- Lunettes pointues roses -->
+        <polygon points="22,50 48,46 46,58 26,58" fill="#ec4899" stroke="#f8fafc" stroke-width="2"/>
+        <polygon points="78,50 52,46 54,58 74,58" fill="#ec4899" stroke="#f8fafc" stroke-width="2"/>
+        <path d="M36,68 Q50,76 64,68" fill="none" stroke="#0f172a" stroke-width="3"/>
+      </svg>`,
+
+    kaido: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Kaido">
+        <circle cx="50" cy="50" r="46" fill="#7c3aed" opacity="0.32"/>
+        <path d="M24,36 Q6,20 14,6 Q24,18 34,26 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M76,36 Q94,20 86,6 Q76,18 66,26 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M20,38 Q50,20 80,38 L76,78 Q50,90 24,78 Z" fill="#1e293b" stroke="#a855f7" stroke-width="3"/>
+        <polygon points="30,48 46,53 32,57" fill="#facc15"/>
+        <polygon points="70,48 54,53 68,57" fill="#facc15"/>
+        <!-- Moustache longue -->
+        <path d="M34,68 Q20,76 14,88 M66,68 Q80,76 86,88" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+
+    muzan: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Muzan">
+        <circle cx="50" cy="50" r="46" fill="#be123c" opacity="0.3"/>
+        <!-- Chapeau blanc + cheveux noirs -->
+        <ellipse cx="50" cy="24" rx="34" ry="8" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+        <rect x="30" y="10" width="40" height="14" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+        <path d="M28,34 Q50,28 72,34 L68,78 Q50,88 32,78 Z" fill="#f8fafc" stroke="#be123c" stroke-width="2.5"/>
+        <!-- Yeux cramoisis fendus -->
+        <ellipse cx="40" cy="54" rx="6" ry="3.5" fill="#e11d48"/>
+        <line x1="40" y1="51" x2="40" y2="57" stroke="#0f172a" stroke-width="2"/>
+        <ellipse cx="60" cy="54" rx="6" ry="3.5" fill="#e11d48"/>
+        <line x1="60" y1="51" x2="60" y2="57" stroke="#0f172a" stroke-width="2"/>
       </svg>`
   };
 

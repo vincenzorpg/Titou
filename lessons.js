@@ -312,6 +312,117 @@ const MathLessons = (() => {
           }
         }
       ]
+    },
+
+    fr_objets: {
+      id: 'fr_objets',
+      title: '🥷 Dojo Français : COD, COI & Attribut du sujet',
+      subtitle: 'La méthode imparable pour ne plus jamais les confondre au contrôle',
+      steps: [
+        {
+          badge: 'ÉTAPE 1 / 4 • LE COD',
+          title: 'COD = Complément d’Objet DIRECT',
+          body: `
+            <p>Il complète directement le verbe (<strong>sans préposition</strong>) et répond à <strong>QUI ?</strong> ou <strong>QUOI ?</strong></p>
+            <div class="lesson-big-formula">Sujet + Verbe + QUI / QUOI ? = COD</div>
+            <ul class="lesson-steps-list">
+              <li><em>Titou construit <u>une base</u>.</em> → Il construit QUOI ? → <strong>COD</strong>.</li>
+              <li><strong>Piège Pronom :</strong> <em>Titou <u>la</u> construit.</em> → « la » = <strong>COD</strong> !</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 2 / 4 • LE COI',
+          title: 'COI = Complément d’Objet INDIRECT',
+          body: `
+            <p>Il est relié au verbe par une <strong>préposition</strong> (<code>à</code> ou <code>de</code>) et répond à <strong>À QUI ? À QUOI ? DE QUI ? DE QUOI ?</strong></p>
+            <div class="lesson-big-formula">Verbe + à / de + QUI / QUOI ? = COI</div>
+            <ul class="lesson-steps-list">
+              <li><em>Il parle <u>à son ami</u>.</em> → Il parle À QUI ? → <strong>COI</strong>.</li>
+              <li><strong>Piège Pronoms :</strong> <code>lui, leur, en, y</code> → <em>Il <u>lui</u> parle</em> (à lui) = <strong>COI</strong> !</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 3 / 4 • L’ATTRIBUT DU SUJET',
+          title: 'Attribut du sujet = Verbe d’ÉTAT + qualité du sujet !',
+          body: `
+            <p>L’attribut du sujet donne une caractéristique au <strong>SUJET</strong> grâce à un <strong>verbe d’état</strong> :</p>
+            <div class="lesson-rule">🧠 <strong>Les verbes d’état à connaître par cœur :</strong><br><em>être, sembler, paraître, devenir, rester, demeurer, avoir l’air, passer pour</em>.</div>
+            <p style="margin-top:8px;">Ex : <em>Sangoku devient <u>invincible</u>.</em> → « invincible » qualifie Sangoku (pas un objet !) → <strong>Attribut du sujet</strong>.</p>
+          `
+        },
+        {
+          badge: 'ÉTAPE 4 / 4 • MINI-TEST DE CONTRÔLE',
+          title: 'Vérifie que tu évites le piège n°1 !',
+          body: `
+            <p><strong>Astuce ultime :</strong> Si tu peux remplacer le verbe par <code>est</code> et que le groupe qualifie le sujet, c’est un <strong>Attribut du sujet</strong> (JAMAIS un COD !).</p>
+          `,
+          check: {
+            question: 'Dans « Le boss final semble terrifiant », quelle est la fonction de « terrifiant » ?',
+            options: ['Attribut du sujet (car « semble » est un verbe d’état)', 'COD', 'CC de Manière'],
+            correctIndex: 0,
+            okMsg: 'Bravo ! « sembler » est un verbe d’état → « terrifiant » est Attribut du sujet !',
+            retryMsg: 'Attention ! « semble » est un verbe d’état (on peut dire « le boss EST terrifiant ») → Attribut du sujet.'
+          }
+        }
+      ]
+    },
+
+    fr_cc: {
+      id: 'fr_cc',
+      title: '🏴‍☠️ Dojo Français : Les 7 Compléments Circonstantiels',
+      subtitle: 'Lieu, Temps, Manière, Moyen, Cause, Conséquence & But',
+      steps: [
+        {
+          badge: 'ÉTAPE 1 / 4 • RECONNAÎTRE UN CC',
+          title: 'Le test magique du Complément Circonstantiel',
+          body: `
+            <p>Un <strong>Complément Circonstantiel (CC)</strong> précise les circonstances de l’action. Contrairement au COD/COI, on peut presque toujours le <strong>déplacer</strong> ou le <strong>supprimer</strong> !</p>
+            <ul class="lesson-steps-list">
+              <li><strong>CC de Lieu :</strong> <code>OÙ ? / D’OÙ ?</code> (<em>dans la grotte, sous la mer</em>)</li>
+              <li><strong>CC de Temps :</strong> <code>QUAND ? / COMBIEN DE TEMPS ?</code> (<em>demain, pendant 2 heures</em>)</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 2 / 4 • MANIÈRE vs MOYEN',
+          title: 'Ne plus confondre Manière et Moyen !',
+          body: `
+            <div class="lesson-compare">
+              <div><strong>CC de Manière</strong><br>Façon / Attitude<br><code>avec courage, vite, calmement</code></div>
+              <div class="lesson-vs">VS</div>
+              <div><strong>CC de Moyen</strong><br>Objet / Outil / Transport<br><code>avec une pioche, en bateau</code></div>
+            </div>
+            <div class="lesson-rule">🎯 <strong>Astuce :</strong> Si tu peux toucher l’objet (une pioche, une épée, une calculatrice), c’est un <strong>CC de Moyen</strong> !</div>
+          `
+        },
+        {
+          badge: 'ÉTAPE 3 / 4 • CAUSE vs CONSÉQUENCE vs BUT',
+          title: 'Le trio le plus important du contrôle de 4ème !',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>CC de Cause (le POURQUOI, AVANT) :</strong> <em>parce que, à cause de, grâce à, comme, faute de</em>.</li>
+              <li><strong>CC de Conséquence (le RÉSULTAT, APRÈS) :</strong> <em>si... que, tellement... que, si bien que, au point de, trop... pour</em>.</li>
+              <li><strong>CC de But (l’OBJECTIF voulu) :</strong> <em>pour, afin de, pour que, <strong>de peur de</strong> (but à éviter !)</em>.</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 4 / 4 • MINI-TEST DE CONTRÔLE',
+          title: 'Teste ton réflexe Cause / Conséquence / But !',
+          body: `
+            <p><strong>Chronologie :</strong> <code>Cause (avant)</code> → <code>Action</code> → <code>Conséquence (résultat)</code> ou <code>But (objectif visé)</code>.</p>
+          `,
+          check: {
+            question: 'Dans « Il parle doucement de peur de réveiller le dragon », quelle est la fonction de « de peur de réveiller le dragon » ?',
+            options: ['CC de But (objectif à éviter)', 'CC de Cause', 'CC de Conséquence'],
+            correctIndex: 0,
+            okMsg: 'EXACT ! Tu as déjoué le plus gros piège de 4ème : « de peur de » = CC de But !',
+            retryMsg: 'Piège classique ! « de peur de » exprime un objectif qu’on veut éviter → c’est un CC de But !'
+          }
+        }
+      ]
     }
   };
 
