@@ -88,6 +88,9 @@
     { id: 'fr_obj_ok',    icon: '🥷', title: 'Sensei COD & COI',    desc: 'Obtenir 3★ dans COD, COI & Attribut.' },
     { id: 'fr_cc_ok',     icon: '🏴‍☠️', title: 'Roi des 7 CC',        desc: 'Obtenir 3★ dans Les 7 Compl. Circonst.' },
     { id: 'fr_mix_ok',    icon: '📜', title: 'As du Contrôle !',    desc: 'Réussir le Contrôle Blanc Français (≥ 6/8).' },
+    { id: 'pc_elec_ok',   icon: '⚡', title: 'Maître d’Ohm',        desc: 'Obtenir 3★ en Électricité & Loi d’Ohm.' },
+    { id: 'pc_chim_ok',   icon: '🧪', title: 'Alchimiste 4ème',     desc: 'Obtenir 3★ en Atomes, Air & Combustions.' },
+    { id: 'pc_mouv_ok',   icon: '🚀', title: 'Vitesse Lumière',     desc: 'Obtenir 3★ en Vitesse, Son & Lumière.' },
     { id: 'boss_master',  icon: '👊', title: 'One Punch Math',      desc: 'Vaincre le Boss Rush Classe S (≥ 6/8).' },
     { id: 'palier_10',    icon: '🏔️', title: 'Sommet Palier 10',    desc: 'Atteindre le Palier 10 dans un monde.' },
     { id: 'combo_5',      icon: '🔥', title: 'Série Infernale',     desc: 'Atteindre un combo de 5 bonnes réponses.' },
@@ -108,6 +111,33 @@
   ];
 
   const WORLD_META = {
+    pc_elec: {
+      label: '⚡ Physique : Électricité',
+      isPhysics: true,
+      enemies: [
+        { name: 'Méga-Volt Junior', art: 'voltbot' },
+        { name: 'Générateur Fou', art: 'voltbot' },
+        { name: 'Méga-Volt Suprême', art: 'voltbot' }
+      ]
+    },
+    pc_chimie: {
+      label: '🧪 Chimie : Matière',
+      isPhysics: true,
+      enemies: [
+        { name: 'Golem d’Alchimie', art: 'alchemist' },
+        { name: 'Réacteur Chimique', art: 'alchemist' },
+        { name: 'Homunculus Parfait', art: 'alchemist' }
+      ]
+    },
+    pc_mouv: {
+      label: '🚀 Physique : Vitesse & Son',
+      isPhysics: true,
+      enemies: [
+        { name: 'Météore Supersonique', art: 'cosmic' },
+        { name: 'Vaisseau Lumière', art: 'cosmic' },
+        { name: 'Trou Noir Cosmique', art: 'cosmic' }
+      ]
+    },
     fr_objets: {
       label: '🥷 Français : COD, COI & Attribut',
       isFrench: true,
@@ -199,10 +229,10 @@
 
   const todayKey = () => new Date().toISOString().slice(0, 10);
 
-  const ALL_WORLDS = ['fr_objets', 'fr_cc', 'fr_mix', 'pythagore', 'relatifs', 'stats', 'fractions', 'rationnels', 'boss'];
+  const ALL_WORLDS = ['pc_elec', 'pc_chimie', 'pc_mouv', 'fr_objets', 'fr_cc', 'fr_mix', 'pythagore', 'relatifs', 'stats', 'fractions', 'rationnels', 'boss'];
 
   function defaultWorldLevels() {
-    return { fr_objets: 1, fr_cc: 1, fr_mix: 1, pythagore: 1, relatifs: 1, stats: 1, fractions: 1, rationnels: 1, boss: 1 };
+    return { pc_elec: 1, pc_chimie: 1, pc_mouv: 1, fr_objets: 1, fr_cc: 1, fr_mix: 1, pythagore: 1, relatifs: 1, stats: 1, fractions: 1, rationnels: 1, boss: 1 };
   }
 
   function defaultProfile(name = 'Titou', id = null) {
@@ -212,7 +242,7 @@
       xp: 0,
       gems: 0,
       bestCombo: 0,
-      stars: { fr_objets: 0, fr_cc: 0, fr_mix: 0, pythagore: 0, relatifs: 0, stats: 0, fractions: 0, rationnels: 0, boss: 0 },
+      stars: { pc_elec: 0, pc_chimie: 0, pc_mouv: 0, fr_objets: 0, fr_cc: 0, fr_mix: 0, pythagore: 0, relatifs: 0, stats: 0, fractions: 0, rationnels: 0, boss: 0 },
       worldLevels: defaultWorldLevels(),
       badges: [],
       sound: true,
@@ -800,6 +830,8 @@
 
     const questions = meta.isFrench
       ? FrenchGen.generateQuest(world, worldLvl, QUEST_LENGTH)
+      : meta.isPhysics
+      ? PhysicsGen.generateQuest(world, worldLvl, QUEST_LENGTH)
       : MathGen.generateQuest(world, worldLvl, QUEST_LENGTH);
 
     session = {
@@ -831,10 +863,12 @@
     renderProgressDots();
     showScreen('game');
 
-    // Pédagogie AVANT les exercices (Français + Fractions + et − !)
+    // Pédagogie AVANT les exercices (Français + Physique-Chimie + Fractions + et − !)
     let briefing = null;
     if (meta.isFrench && typeof FrenchGen !== 'undefined') {
       briefing = FrenchGen.getBriefing(world, worldLvl);
+    } else if (meta.isPhysics && typeof PhysicsGen !== 'undefined') {
+      briefing = PhysicsGen.getBriefing(world, worldLvl);
     } else if (world === 'fractions' && typeof MathGen.getFractionsBriefing === 'function') {
       briefing = MathGen.getFractionsBriefing(worldLvl);
     }
@@ -1169,6 +1203,9 @@
     if (session.world === 'fr_objets' && stars === 3) unlock('fr_obj_ok');
     if (session.world === 'fr_cc' && stars === 3) unlock('fr_cc_ok');
     if (session.world === 'fr_mix' && session.score >= 6) unlock('fr_mix_ok');
+    if (session.world === 'pc_elec' && stars === 3) unlock('pc_elec_ok');
+    if (session.world === 'pc_chimie' && stars === 3) unlock('pc_chim_ok');
+    if (session.world === 'pc_mouv' && stars === 3) unlock('pc_mouv_ok');
     if (session.world === 'boss' && session.score >= 6) unlock('boss_master');
     if (ALL_WORLDS.some((w) => (profile.worldLevels?.[w] || 1) >= 10)) unlock('palier_10');
     if (session.maxCombo >= 5) unlock('combo_5');
@@ -1416,11 +1453,10 @@
   });
 
   $('btn-briefing-dojo').addEventListener('click', () => {
+    const w = session ? session.world : 'pc_elec';
     const topic =
-      session && session.world === 'fractions'
-        ? 'fractions'
-        : session && session.world === 'fr_cc'
-        ? 'fr_cc'
+      ['pc_elec', 'pc_chimie', 'pc_mouv', 'fractions', 'fr_cc', 'fr_objets'].includes(w)
+        ? w
         : 'fr_objets';
     Dojo.open(topic, true);
   });
@@ -1952,7 +1988,7 @@
     return { open, close, setCourse, prev, next };
   })();
 
-  $('btn-open-dojo-menu').addEventListener('click', () => Dojo.open('fr_objets', false));
+  $('btn-open-dojo-menu').addEventListener('click', () => Dojo.open('pc_elec', false));
   $('btn-need-course').addEventListener('click', () => {
     const topic = session && session.questions[session.index] ? session.questions[session.index].topic : 'pythagore';
     Dojo.open(topic, true);

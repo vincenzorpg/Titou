@@ -295,6 +295,36 @@ const BossArt = (() => {
         <line x1="40" y1="51" x2="40" y2="57" stroke="#0f172a" stroke-width="2"/>
         <ellipse cx="60" cy="54" rx="6" ry="3.5" fill="#e11d48"/>
         <line x1="60" y1="51" x2="60" y2="57" stroke="#0f172a" stroke-width="2"/>
+      </svg>`,
+
+    voltbot: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Méga-Volt">
+        <circle cx="50" cy="50" r="46" fill="#facc15" opacity="0.28"/>
+        <rect x="22" y="24" width="56" height="52" rx="14" fill="#1e293b" stroke="#facc15" stroke-width="3.5"/>
+        <polygon points="54,8 40,34 52,34 44,54 66,26 54,26" fill="#facc15"/>
+        <circle cx="36" cy="54" r="7" fill="#38bdf8"/>
+        <circle cx="64" cy="54" r="7" fill="#38bdf8"/>
+        <line x1="36" y1="68" x2="64" y2="68" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+
+    alchemist: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Golem d'Alchimie">
+        <circle cx="50" cy="50" r="46" fill="#22c55e" opacity="0.28"/>
+        <!-- Fiole / Cercle alchimique -->
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="5 3"/>
+        <polygon points="36,16 64,16 60,34 80,76 20,76 40,34" fill="#14532d" stroke="#4ade80" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="28,62 72,62 78,76 22,76" fill="#22c55e" opacity="0.8"/>
+        <circle cx="40" cy="52" r="5" fill="#fde047"/>
+        <circle cx="60" cy="52" r="5" fill="#fde047"/>
+      </svg>`,
+
+    cosmic: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Trou Noir Cosmique">
+        <circle cx="50" cy="50" r="46" fill="#38bdf8" opacity="0.25"/>
+        <ellipse cx="50" cy="50" rx="44" ry="16" fill="none" stroke="#f97316" stroke-width="4" transform="rotate(-20 50 50)"/>
+        <circle cx="50" cy="50" r="24" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>
+        <polygon points="38,46 48,50 40,54" fill="#facc15"/>
+        <polygon points="62,46 52,50 60,54" fill="#facc15"/>
       </svg>`
   };
 

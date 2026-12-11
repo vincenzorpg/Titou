@@ -39,7 +39,7 @@
       <div class="brand-badge">⚔️</div>
       <div>
         <div class="brand-title">QUEST 4ÈME <span class="accent">TITOU</span></div>
-        <div class="brand-sub">Maths &amp; Français • Mode Héros</div>
+        <div class="brand-sub">Maths • Français • Physique-Chimie</div>
       </div>
     </div>
 
@@ -133,15 +133,99 @@
         </div>
       </div>
 
-      <!-- Filtre Matières (Français mis en avant pour le contrôle !) -->
+      <!-- Filtre Matières -->
       <div class="subject-bar" id="subject-bar">
         <button type="button" class="subj-btn active" data-subj="all">🌍 Tous les mondes</button>
-        <button type="button" class="subj-btn subj-french" data-subj="french">📚 Français <span class="hot-tag">CONTRÔLE</span></button>
+        <button type="button" class="subj-btn" data-subj="physics">🧪 Physique-Chimie <span class="new-tag">NOUVEAU</span></button>
+        <button type="button" class="subj-btn subj-french" data-subj="french">📚 Français</button>
         <button type="button" class="subj-btn" data-subj="maths">📐 Maths</button>
       </div>
 
       <!-- Grille des Mondes -->
       <div class="worlds-grid" id="worlds-grid">
+        <!-- ==================== MONDES PHYSIQUE-CHIMIE ==================== -->
+        <article class="world-card theme-pc-elec" data-world="pc_elec" data-subject="physics">
+          <div class="world-card-top">
+            <span class="world-badge">PHYSIQUE • DR. STONE</span>
+            <span class="world-stars" id="stars-pc_elec">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <rect x="20" y="16" width="80" height="48" rx="10" fill="rgba(250,204,21,0.12)" stroke="#facc15" stroke-width="3"/>
+              <polygon points="62,18 46,42 58,42 50,62 74,36 60,36" fill="#facc15"/>
+              <text x="26" y="34" fill="#7dd3fc" font-size="11" font-weight="900">U=R×I</text>
+              <text x="80" y="56" fill="#fde047" font-size="11" font-weight="900">V • A • Ω</text>
+            </svg>
+          </div>
+          <h2>Électricité &amp; Loi d'Ohm</h2>
+          <p class="world-topic">Circuits série/dérivation, intensité, tension &amp; U = R × I</p>
+          <ul class="world-tags">
+            <li>Série / Dériv.</li>
+            <li>Loi d'Ohm</li>
+            <li>Briefing inclus</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-pc_elec">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-pc_elec" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">⚡ Brancher le Circuit</button>
+        </article>
+
+        <article class="world-card theme-pc-chimie" data-world="pc_chimie" data-subject="physics">
+          <div class="world-card-top">
+            <span class="world-badge">CHIMIE • ALCHIMIE 4e</span>
+            <span class="world-stars" id="stars-pc_chimie">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <circle cx="44" cy="42" r="14" fill="#ef4444" stroke="#0f172a" stroke-width="2.5"/>
+              <circle cx="26" cy="54" r="9" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <circle cx="62" cy="54" r="9" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+              <text x="92" y="38" text-anchor="middle" fill="#4ade80" font-size="15" font-weight="900">H₂O</text>
+              <text x="92" y="58" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="800">CO₂</text>
+            </svg>
+          </div>
+          <h2>Atomes, Air &amp; Combustions</h2>
+          <p class="world-topic">Molécules, air, réactions chimiques, équations &amp; masse volumique</p>
+          <ul class="world-tags">
+            <li>Molécules</li>
+            <li>Combustions</li>
+            <li>Lavoisier / ρ</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-pc_chimie">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-pc_chimie" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">🧪 Lancer la Réaction</button>
+        </article>
+
+        <article class="world-card theme-pc-mouv" data-world="pc_mouv" data-subject="physics">
+          <div class="world-card-top">
+            <span class="world-badge">PHYSIQUE • COSMOS</span>
+            <span class="world-stars" id="stars-pc_mouv">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <circle cx="38" cy="40" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+              <ellipse cx="38" cy="40" rx="32" ry="10" fill="none" stroke="#f97316" stroke-width="2.5" transform="rotate(-18 38 40)"/>
+              <text x="90" y="34" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="900">v = d/t</text>
+              <text x="90" y="54" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">340 m/s</text>
+            </svg>
+          </div>
+          <h2>Vitesse, Son &amp; Lumière</h2>
+          <p class="world-topic">v = d/t, conversions km/h ↔ m/s, orage, écho &amp; année-lumière</p>
+          <ul class="world-tags">
+            <li>Vitesse</li>
+            <li>Son &amp; Écho</li>
+            <li>Lumière</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-pc_mouv">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-pc_mouv" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">🚀 Vitesse Lumière</button>
+        </article>
+
         <!-- ==================== MONDES FRANÇAIS ==================== -->
         <article class="world-card theme-jjk" data-world="fr_objets" data-subject="french">
           <div class="world-card-top">
@@ -590,7 +674,8 @@
         <button class="modal-close" data-close="modal-grimoire">✕</button>
       </div>
       <div class="modal-tabs" id="grimoire-tabs">
-        <button class="tab-btn active" data-tab="g-fr">📚 Français</button>
+        <button class="tab-btn active" data-tab="g-pc">🧪 Physique</button>
+        <button class="tab-btn" data-tab="g-fr">📚 Français</button>
         <button class="tab-btn" data-tab="g-pyth">⛏️ Pythagore</button>
         <button class="tab-btn" data-tab="g-rel">⚔️ Relatifs</button>
         <button class="tab-btn" data-tab="g-stat">⚡ Stats</button>
@@ -598,8 +683,35 @@
         <button class="tab-btn" data-tab="g-rat">🐉 Rationnels</button>
       </div>
       <div class="modal-body">
+        <!-- Tab Physique-Chimie -->
+        <div class="tab-panel active" id="g-pc">
+          <div class="memo-card">
+            <h3>1. Électricité &amp; Loi d'Ohm</h3>
+            <ul>
+              <li><strong>Série :</strong> <code>I = I₁ = I₂</code> • <code>U_gén = U₁ + U₂</code> • Ampèremètre en <strong>série</strong>.</li>
+              <li><strong>Dérivation :</strong> <code>U = U₁ = U₂</code> • <code>I_tot = I₁ + I₂</code> • Voltmètre en <strong>dérivation</strong>.</li>
+              <li><strong>Loi d'Ohm :</strong> <code>U = R × I</code> (V, Ω, A) • <code>1 A = 1 000 mA</code>.</li>
+            </ul>
+          </div>
+          <div class="memo-card">
+            <h3>2. Chimie : Air, Molécules &amp; Réactions</h3>
+            <ul>
+              <li><strong>Air :</strong> <code>78 % N₂</code> + <code>21 % O₂</code> • Molécules : <code>H₂O</code>, <code>CO₂</code>, <code>CH₄</code>, <code>O₂</code>.</li>
+              <li><strong>Tests :</strong> <code>CO₂</code> trouble l'eau de chaux • <code>H₂O</code> bleuit le sulfate de cuivre • <code>O₂</code> rallume une bûchette.</li>
+              <li><strong>Lavoisier :</strong> masse conservée • <strong>Masse volumique :</strong> <code>ρ = m ÷ V</code>.</li>
+            </ul>
+          </div>
+          <div class="memo-card">
+            <h3>3. Vitesse, Son &amp; Lumière</h3>
+            <ul>
+              <li><code>v = d ÷ t</code> • <code>m/s × 3,6 = km/h</code> • <code>km/h ÷ 3,6 = m/s</code>.</li>
+              <li><strong>Son (air) :</strong> <code>340 m/s</code> (pas dans le vide !) • <strong>Lumière (vide) :</strong> <code>300 000 km/s</code> • <strong>Année-lumière</strong> = distance.</li>
+            </ul>
+          </div>
+        </div>
+
         <!-- Tab Français -->
-        <div class="tab-panel active" id="g-fr">
+        <div class="tab-panel" id="g-fr">
           <div class="memo-card">
             <h3>1. COD, COI &amp; Attribut du sujet (liés au verbe)</h3>
             <ul>
@@ -965,8 +1077,11 @@
       </div>
 
       <div class="modal-tabs" id="dojo-topic-tabs">
-        <button class="tab-btn active" data-course="fr_objets">🥷 COD/COI/Attr.</button>
-        <button class="tab-btn" data-course="fr_cc">🏴‍☠️ Les 7 CC</button>
+        <button class="tab-btn active" data-course="pc_elec">⚡ Électricité</button>
+        <button class="tab-btn" data-course="pc_chimie">🧪 Chimie</button>
+        <button class="tab-btn" data-course="pc_mouv">🚀 Vitesse/Son</button>
+        <button class="tab-btn" data-course="fr_objets">🥷 COD/COI</button>
+        <button class="tab-btn" data-course="fr_cc">🏴‍☠️ 7 CC</button>
         <button class="tab-btn" data-course="pythagore">⛏️ Pythagore</button>
         <button class="tab-btn" data-course="relatifs">⚔️ Relatifs</button>
         <button class="tab-btn" data-course="stats">⚡ Stats</button>
@@ -1004,6 +1119,7 @@
   <script src="lessons.js"></script>
   <script src="questions.js"></script>
   <script src="french.js"></script>
+  <script src="physics.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

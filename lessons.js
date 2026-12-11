@@ -426,6 +426,159 @@ const MathLessons = (() => {
           }
         }
       ]
+    },
+
+    pc_elec: {
+      id: 'pc_elec',
+      title: '⚡ Dojo Physique : Électricité & Loi d’Ohm (4ème)',
+      subtitle: 'Unités, lois en série / dérivation et formule U = R × I',
+      steps: [
+        {
+          badge: 'ÉTAPE 1 / 4 • GRANDEURS & APPAREILS',
+          title: 'Les 3 grandeurs à connaître par cœur',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Intensité I</strong> → en <code>Ampères (A)</code> → <strong>Ampèremètre en SÉRIE</strong>.</li>
+              <li><strong>Tension U</strong> → en <code>Volts (V)</code> → <strong>Voltmètre en DÉRIVATION</strong>.</li>
+              <li><strong>Résistance R</strong> → en <code>Ohms (Ω)</code> → <strong>Ohmmètre</strong> (hors circuit).</li>
+            </ul>
+            <div class="lesson-rule">⚡ <strong>Astuce :</strong> 1 A = 1 000 mA (pour passer de mA à A, on divise par 1 000).</div>
+          `
+        },
+        {
+          badge: 'ÉTAPE 2 / 4 • CIRCUIT EN SÉRIE',
+          title: 'Une seule boucle : I est unique, U s’additionne !',
+          body: `
+            <div class="lesson-big-formula">I = I₁ = I₂ &nbsp;•&nbsp; U_gén = U₁ + U₂</div>
+            <p>Ex : Si le générateur donne 12 V et la lampe 1 prend 5 V, alors la lampe 2 reçoit <code>12 − 5 = 7 V</code>.</p>
+          `
+        },
+        {
+          badge: 'ÉTAPE 3 / 4 • CIRCUIT EN DÉRIVATION',
+          title: 'Plusieurs branches : U est unique, I s’additionne !',
+          body: `
+            <div class="lesson-big-formula">U_gén = U₁ = U₂ &nbsp;•&nbsp; I_tot = I₁ + I₂</div>
+            <p>C’est l’inverse du circuit en série ! Toutes les branches ont la même tension, et les courants s’additionnent aux nœuds.</p>
+          `
+        },
+        {
+          badge: 'ÉTAPE 4 / 4 • LOI D’OHM & MINI-TEST',
+          title: 'La formule incontournable de 4ème',
+          body: `
+            <div class="lesson-big-formula">U = R × I &nbsp;(R = U ÷ I &nbsp;•&nbsp; I = U ÷ R)</div>
+            <p>Avec U en <strong>V</strong>, R en <strong>Ω</strong> et I en <strong>A</strong>.</p>
+          `,
+          check: {
+            question: 'Mini-test : Une résistance de 50 Ω est traversée par I = 0,2 A. Quelle est la tension U ?',
+            options: ['10 V (car 50 × 0,2 = 10)', '250 V', '50,2 V'],
+            correctIndex: 0,
+            okMsg: 'Parfait ! U = R × I = 50 × 0,2 = 10 V !',
+            retryMsg: 'Applique la Loi d’Ohm : U = R × I = 50 × 0,2 = 10 V.'
+          }
+        }
+      ]
+    },
+
+    pc_chimie: {
+      id: 'pc_chimie',
+      title: '🧪 Dojo Chimie : Atomes, Molécules & Combustions',
+      subtitle: 'Composition de l’air, formules chimiques, Lavoisier et masse volumique',
+      steps: [
+        {
+          badge: 'ÉTAPE 1 / 4 • L’AIR & LES ATOMES',
+          title: 'L’air = 78 % N₂ + 21 % O₂',
+          body: `
+            <p>L’air est un <strong>mélange</strong> composé d’environ <strong>78 % de diazote (N₂)</strong> et <strong>21 % de dioxygène (O₂)</strong>.</p>
+            <ul class="lesson-steps-list">
+              <li><code>C</code> = Carbone (noir) • <code>H</code> = Hydrogène (blanc) • <code>O</code> = Oxygène (rouge) • <code>N</code> = Azote (bleu).</li>
+              <li>Formules clés : <code>H₂O</code> (eau), <code>CO₂</code> (dioxyde de carbone), <code>CH₄</code> (méthane).</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 2 / 4 • COMBUSTIONS & TESTS',
+          title: 'Triangle du feu & Tests de laboratoire',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Triangle du feu :</strong> Combustible + Comburant (<code>O₂</code>) + Chaleur.</li>
+              <li><strong>CO₂</strong> trouble l’eau de chaux • <strong>H₂O</strong> bleuit le sulfate de cuivre anhydre • <strong>O₂</strong> rallume une bûchette.</li>
+              <li>Manque de O₂ = combustion <strong>incomplète</strong> → forme du <code>CO</code> (gaz mortel !).</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 3 / 4 • CONSERVATION & ÉQUATIONS',
+          title: 'Loi de Lavoisier : rien ne se perd !',
+          body: `
+            <p>Dans une réaction chimique, les atomes se réarrangent : la <strong>masse totale</strong> et le <strong>nombre de chaque atome</strong> sont conservés !</p>
+            <div class="lesson-big-formula">CH₄ + 2 O₂ → CO₂ + 2 H₂O</div>
+          `
+        },
+        {
+          badge: 'ÉTAPE 4 / 4 • MASSE VOLUMIQUE & MINI-TEST',
+          title: 'Identifier une matière avec ρ = m ÷ V',
+          body: `
+            <div class="lesson-big-formula">ρ = m ÷ V</div>
+            <p>Ex : un objet de 54 g et 20 cm³ a une masse volumique de <code>54 ÷ 20 = 2,7 g/cm³</code> (c’est de l’aluminium !).</p>
+          `,
+          check: {
+            question: 'Mini-test : Quel gaz trouble l’eau de chaux ?',
+            options: ['Le dioxyde de carbone (CO₂)', 'Le dioxygène (O₂)', 'Le diazote (N₂)'],
+            correctIndex: 0,
+            okMsg: 'Exact ! Le CO₂ trouble toujours l’eau de chaux !',
+            retryMsg: 'Retiens-le bien : c’est le dioxyde de carbone (CO₂) qui trouble l’eau de chaux.'
+          }
+        }
+      ]
+    },
+
+    pc_mouv: {
+      id: 'pc_mouv',
+      title: '🚀 Dojo Physique : Vitesse, Son & Lumière',
+      subtitle: 'Formule v = d ÷ t, conversions km/h ↔ m/s, son et lumière',
+      steps: [
+        {
+          badge: 'ÉTAPE 1 / 4 • LA VITESSE',
+          title: 'Le triangle magique de la vitesse',
+          body: `
+            <div class="lesson-big-formula">v = d ÷ t &nbsp;•&nbsp; d = v × t &nbsp;•&nbsp; t = d ÷ v</div>
+            <p>Ex : 180 km en 3 h → <code>v = 180 ÷ 3 = 60 km/h</code>.</p>
+          `
+        },
+        {
+          badge: 'ÉTAPE 2 / 4 • SON vs LUMIÈRE',
+          title: 'Deux vitesses très différentes !',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Son dans l’air :</strong> <code>340 m/s</code> (ne voyage <strong>PAS dans le vide</strong> !).</li>
+              <li><strong>Lumière dans le vide :</strong> <code>300 000 km/s</code> (en ligne droite).</li>
+              <li><strong>Année-lumière :</strong> unité de <strong>DISTANCE</strong> (et non de temps !).</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 3 / 4 • CONVERSIONS km/h ↔ m/s',
+          title: 'Le nombre magique : 3,6 !',
+          body: `
+            <div class="lesson-big-formula">m/s × 3,6 = km/h &nbsp;•&nbsp; km/h ÷ 3,6 = m/s</div>
+            <p>Ex : <code>10 m/s = 36 km/h</code> • <code>72 km/h = 20 m/s</code>.</p>
+          `
+        },
+        {
+          badge: 'ÉTAPE 4 / 4 • ORAGE, ÉCHO & MINI-TEST',
+          title: 'Calculer une distance avec le son',
+          body: `
+            <p><strong>Orage :</strong> <code>d = 340 × t</code> • <strong>Écho / Sonar (aller-retour) :</strong> <code>d = (340 × t) ÷ 2</code> !</p>
+          `,
+          check: {
+            question: 'Mini-test : Tu entends le tonnerre 3 secondes après l’éclair (v = 340 m/s). À quelle distance est l’orage ?',
+            options: ['1 020 m (car 340 × 3 = 1 020)', '343 m', '113 m'],
+            correctIndex: 0,
+            okMsg: 'Super ! d = v × t = 340 × 3 = 1 020 m (~1 km) !',
+            retryMsg: 'On fait d = v × t = 340 × 3 = 1 020 m !'
+          }
+        }
+      ]
     }
   };
 
