@@ -209,52 +209,55 @@ const MathLessons = (() => {
 
     fractions: {
       id: 'fractions',
-      title: '💥 Dojo des Fractions (Smash Bros)',
-      subtitle: 'Simplifier, additionner, multiplier et diviser des fractions en 4ème',
+      title: '💥 Dojo des Fractions (+ et −) — Smash Bros',
+      subtitle: 'Maîtriser les additions et soustractions de fractions étape par étape',
       steps: [
         {
-          badge: 'ÉTAPE 1 / 4 • SIMPLIFIER',
-          title: 'Rendre une fraction irréductible',
+          badge: 'ÉTAPE 1 / 4 • MÊME DÉNOMINATEUR',
+          title: 'Règle n°1 : On ne touche JAMAIS au dénominateur commun !',
           body: `
-            <p>Simplifier une fraction, c’est <strong>diviser le haut et le bas par le même nombre</strong> (sans jamais changer sa valeur !).</p>
-            <div class="lesson-big-formula">12 / 18  →  (12 ÷ 6) / (18 ÷ 6)  =  2 / 3</div>
-            <div class="lesson-rule">💥 <strong>Astuce :</strong> Pense aux tables de 2, 3, 5 et 10 pour repérer vite un diviseur commun !</div>
+            <p>Quand les deux fractions ont déjà le <strong>même nombre en bas</strong>, on additionne ou soustrait uniquement les nombres du haut :</p>
+            <div class="lesson-big-formula">3/7 + 2/7 = (3 + 2)/7 = 5/7 &nbsp;•&nbsp; 5/8 − 1/8 = 4/8 = 1/2</div>
+            <div class="lesson-rule">⚠️ <strong>Piège classique :</strong> <code>1/4 + 1/4</code> fait <code>2/4 = 1/2</code> (et JAMAIS 2/8 !).</div>
           `
         },
         {
-          badge: 'ÉTAPE 2 / 4 • ADDITION & SOUSTRACTION',
-          title: 'Règle d’or : MÊME DÉNOMINATEUR obligatoire !',
+          badge: 'ÉTAPE 2 / 4 • DÉNOMINATEURS MULTIPLES & ENTIERS',
+          title: 'Multiplier le HAUT et le BAS par le même nombre',
           body: `
-            <p>On ne peut additionner ou soustraire que des parts de la <strong>même taille</strong> :</p>
+            <p>Pour calculer <code>1/2 + 1/4</code>, on remarque que <code>4 = 2 × 2</code> :</p>
             <ol class="lesson-steps-list">
-              <li>On transforme les fractions pour avoir le <strong>même nombre en bas</strong>.<br>Ex : <code>1/2 + 1/4</code> → <code>2/4 + 1/4</code></li>
-              <li>On additionne (ou soustrait) <strong>uniquement les nombres du haut</strong> : <code>(2 + 1) / 4 = 3/4</code> !</li>
+              <li>On transforme <code>1/2</code> en multipliant par 2 en haut et en bas : <code>(1×2)/(2×2) = 2/4</code></li>
+              <li>On additionne : <code>2/4 + 1/4 = 3/4</code> !</li>
             </ol>
-            <div class="lesson-rule">⚠️ <strong>Piège classique :</strong> On n’additionne JAMAIS les dénominateurs entre eux !</div>
+            <div class="lesson-rule">💡 <strong>Entier ± Fraction :</strong> <code>2 − 3/5</code> → écris <code>2 = 10/5</code> → <code>10/5 − 3/5 = 7/5</code> !</div>
           `
         },
         {
-          badge: 'ÉTAPE 3 / 4 • MULTIPLICATION (×)',
-          title: 'La plus facile : Haut × Haut et Bas × Bas !',
+          badge: 'ÉTAPE 3 / 4 • DÉNOMINATEURS DIFFÉRENTS',
+          title: 'Trouver un dénominateur commun aux deux fractions',
           body: `
-            <p>Pour multiplier deux fractions, <strong>pas besoin de même dénominateur</strong> !</p>
-            <div class="lesson-big-formula">(2 / 3) × (5 / 7)  =  (2 × 5) / (3 × 7)  =  10 / 21</div>
-            <p>Pense juste à simplifier ton résultat final si le haut et le bas ont un diviseur commun.</p>
+            <p>Pour <code>2/3 − 1/4</code>, on met les deux fractions sur <code>3 × 4 = 12</code> :</p>
+            <ol class="lesson-steps-list">
+              <li><code>2/3 = (2×4)/(3×4) = 8/12</code></li>
+              <li><code>1/4 = (1×3)/(4×3) = 3/12</code></li>
+              <li><code>8/12 − 3/12 = 5/12</code> !</li>
+            </ol>
           `
         },
         {
-          badge: 'ÉTAPE 4 / 4 • DIVISION (÷) & MINI-TEST',
-          title: 'Le Final Smash de 4ème : Multiplier par l’INVERSE !',
+          badge: 'ÉTAPE 4 / 4 • SIGNES (−), 3 TERMES & MINI-TEST',
+          title: 'Gérer les signes négatifs et les enchaînements',
           body: `
-            <p>Pour <strong>diviser par une fraction</strong>, tu la retournes (tu prends son inverse) et tu <strong>multiplies</strong> :</p>
-            <div class="lesson-big-formula">(2 / 3) ÷ (4 / 5)  =  (2 / 3) × (5 / 4)  =  10 / 12  =  5 / 6</div>
+            <p>Avec 3 fractions (<code>1/2 + 1/3 − 1/6</code>), mets les 3 sur le même dénominateur (<code>6</code>) : <code>3/6 + 2/6 − 1/6 = 4/6 = 2/3</code>.</p>
+            <p>Et avec un moins devant une fraction négative : <code>1/2 − (−1/4) = 1/2 + 1/4 = 3/4</code> !</p>
           `,
           check: {
-            question: 'Mini-test : Comment calcule-t-on (1 / 2) ÷ (3 / 5) ?',
-            options: ['(1 / 2) × (5 / 3) = 5 / 6', '(1 / 2) × (3 / 5) = 3 / 10', '(1 + 3) / (2 + 5) = 4 / 7'],
+            question: 'Mini-test : Combien vaut 1/2 + 1/3 ?',
+            options: ['5/6 (car 3/6 + 2/6 = 5/6)', '2/5 (car 1+1 et 2+3)', '1/6'],
             correctIndex: 0,
-            okMsg: 'GAME SET ! Diviser par 3/5, c’est multiplier par son inverse 5/3 → 5/6 !',
-            retryMsg: 'Rappel : on retourne la 2ème fraction ! 3/5 devient 5/3, puis on multiplie : (1×5)/(2×3) = 5/6.'
+            okMsg: 'FINAL SMASH ! On met sur 6 : 3/6 + 2/6 = 5/6 !',
+            retryMsg: 'Attention ! On n’additionne jamais les dénominateurs : 1/2 = 3/6 et 1/3 = 2/6 → 3/6 + 2/6 = 5/6.'
           }
         }
       ]

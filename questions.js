@@ -729,179 +729,297 @@ const MathGen = (() => {
     return shuffle([...set]);
   }
 
+  function getFractionsBriefing(level) {
+    if (level <= 2) {
+      return {
+        title: `💥 Briefing Palier ${level}/10 : Même dénominateur (+ et −)`,
+        bullets: [
+          'Quand le nombre du bas (le <strong>dénominateur</strong>) est <strong>le même</strong>, c’est super simple !',
+          'On <strong>garde le dénominateur</strong> et on additionne ou soustrait <strong>uniquement les numérateurs</strong> : <code>3/7 + 2/7 = (3 + 2)/7 = 5/7</code>.',
+          'À la fin, vérifie toujours si tu peux <strong>simplifier</strong> : <code>4/8 = 1/2</code> !'
+        ],
+        tip: '⚠️ Piège n°1 : on n’additionne JAMAIS les dénominateurs entre eux !'
+      };
+    }
+    if (level <= 4) {
+      return {
+        title: `💥 Briefing Palier ${level}/10 : Dénominateurs multiples & Entiers`,
+        bullets: [
+          'Si un dénominateur est dans la table de l’autre (ex : <code>1/2 + 1/4</code>), transforme <strong>une seule fraction</strong> en multipliant le haut ET le bas par le même nombre : <code>1/2 = (1×2)/(2×2) = 2/4</code>.',
+          'Ensuite tu calcules : <code>2/4 + 1/4 = 3/4</code> !',
+          '<strong>Astuce Entier ± Fraction :</strong> transforme l’entier en fraction sur le même dénominateur : <code>2 = 2/1 = 10/5</code> → <code>2 − 3/5 = 10/5 − 3/5 = 7/5</code> !'
+        ],
+        tip: '💡 Multiplie toujours le HAUT et le BAS par le même nombre pour ne pas changer la fraction !'
+      };
+    }
+    if (level <= 6) {
+      return {
+        title: `💥 Briefing Palier ${level}/10 : Dénominateurs différents`,
+        bullets: [
+          'Quand aucun dénominateur n’est multiple de l’autre (ex : <code>2/3 + 1/4</code>), trouve un <strong>dénominateur commun</strong> (souvent <code>3 × 4 = 12</code> ou le PPCM).',
+          'Transforme les <strong>deux fractions</strong> : <code>2/3 = 8/12</code> et <code>1/4 = 3/12</code>.',
+          'Additionne ou soustrais les numérateurs : <code>8/12 + 3/12 = 11/12</code> (puis simplifie si possible !).'
+        ],
+        tip: '🎯 Astuce croisée : (a/b) ± (c/d) = (a×d ± c×b) / (b×d), puis simplifie !'
+      };
+    }
+    if (level <= 8) {
+      return {
+        title: `🔥 Briefing Palier ${level}/10 : Fractions avec signes (−) et 3 termes`,
+        bullets: [
+          'Mets d’abord toutes les fractions au <strong>même dénominateur positif</strong>.',
+          'Applique la <strong>règle des relatifs</strong> au numérateur : <code>−1/2 + 3/4 = −2/4 + 3/4 = 1/4</code>.',
+          '<strong>Rappel magique :</strong> soustraire une fraction négative = <strong>additionner</strong> → <code>1/2 − (−1/3) = 1/2 + 1/3 = 5/6</code> !'
+        ],
+        tip: '⚡ Attention aux signes (−) devant les fractions : garde bien le signe avec le numérateur !'
+      };
+    }
+    return {
+      title: `🏆 Briefing Boss Final (Palier ${level}/10) : Enchaînements & Problèmes !`,
+      bullets: [
+        'Avec <strong>3 fractions</strong> (ex : <code>1/2 + 1/3 − 1/4</code>), mets les 3 sur un <strong>dénominateur commun unique</strong> (ici <code>12</code> : <code>6/12 + 4/12 − 3/12 = 7/12</code>).',
+        'S’il y a des <strong>parenthèses</strong>, calcule d’abord l’intérieur des parenthèses !',
+        'Pour les <strong>problèmes de reste</strong>, rappelle-toi que le total vaut <code>1 = d/d</code>.'
+      ],
+      tip: '💥 Tu es prêt pour le Final Smash des Fractions !'
+    };
+  }
+
   function generateFractions(level) {
     const story = pick(SMASH_STORIES);
-    const roll = Math.random();
-    const diff = level <= 3 ? 1 : level <= 6 ? 2 : 3;
+    const lvl = Math.max(1, Math.min(10, Number(level) || 1));
 
-    // Paliers 8 à 10 : Problèmes de partage OU priorités opératoires sur les fractions !
-    if (level >= 8 && roll < 0.48) {
-      if (Math.random() < 0.5) {
-        // Problème de reste (1 - a/b - c/d)
-        const combos = [
-          [1, 3, 1, 4],
-          [1, 2, 1, 5],
-          [1, 3, 1, 6],
-          [2, 5, 1, 4],
-          [1, 4, 2, 5]
-        ];
-        const [n1, d1, n2, d2] = pick(combos);
-        const cd = (d1 * d2) / gcd(d1, d2);
-        const taken = n1 * (cd / d1) + n2 * (cd / d2);
-        const rem = cd - taken;
-        const [an, ad] = simplifyFrac(rem, cd);
-        const ans = fmtFracText(an, ad);
-        return {
-          topic: 'fractions',
-          category: `💥 Fractions • Problème (Palier ${level})`,
-          story: '💥 Butin Smash Bros ! Deux combattants se partagent un coffre d’objets.',
-          prompt: `Mario prend ${n1}/${d1} du coffre et Kirby prend ${n2}/${d2}. Quelle FRACTION du coffre reste-t-il ?`,
-          visualHtml: `<div class="math-display frac-display">1 <span class="frac-op">−</span> ${fracHTML(n1, d1)} <span class="frac-op">−</span> ${fracHTML(n2, d2)}</div>`,
-          hint: `Mets tout sur le dénominateur commun <strong>${cd}</strong> (rappel : 1 = ${cd}/${cd}), puis soustrais les deux parts !`,
-          answer: ans,
-          choices: makeFracChoices(an, ad, [[taken, cd], [an + 1, ad], [1, cd]]),
-          explain: `Parts prises sur ${cd} : ${n1 * (cd / d1)}/${cd} + ${n2 * (cd / d2)}/${cd} = ${taken}/${cd}.<br>Il reste : ${cd}/${cd} − ${taken}/${cd} = ${rem}/${cd} → <strong>${ans}</strong>.`
-        };
-      }
-      // Priorités : a/b + c/d × e/f
-      const [n1, d1] = pick([[1, 2], [1, 3], [1, 4], [2, 3]]);
-      const [n2, d2] = pick([[2, 3], [3, 4], [2, 5], [3, 5]]);
-      const [n3, d3] = pick([[1, 2], [3, 4], [2, 3], [5, 6]]);
-      const [pn, pd] = simplifyFrac(n2 * n3, d2 * d3);
-      const cd = (d1 * pd) / gcd(d1, pd);
-      const [an, ad] = simplifyFrac(n1 * (cd / d1) + pn * (cd / pd), cd);
+    // Helper pour construire une addition/soustraction de 2 fractions avec explication ultra-détaillée
+    function buildTwoFrac(n1, d1, n2, d2, isSub, label) {
+      const cd = (d1 * d2) / gcd(d1, d2);
+      const m1 = cd / d1;
+      const m2 = cd / d2;
+      const nn1 = n1 * m1;
+      const nn2 = n2 * m2;
+      const rawNum = isSub ? nn1 - nn2 : nn1 + nn2;
+      const [an, ad] = simplifyFrac(rawNum, cd);
       const ans = fmtFracText(an, ad);
-      return {
-        topic: 'fractions',
-        category: `💥 Fractions • Priorités (Palier ${level})`,
-        story,
-        prompt: `Attention à la priorité de la multiplication ! Calcule :`,
-        visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">+</span> ${fracHTML(n2, d2)} <span class="frac-op">×</span> ${fracHTML(n3, d3)}</div>`,
-        hint: `Fais d’abord la multiplication ${n2}/${d2} × ${n3}/${d3} (= ${pn}/${pd}), puis additionne avec ${n1}/${d1} !`,
-        answer: ans,
-        choices: makeFracChoices(an, ad, [[pn, pd], [an + 1, ad], [an, ad + 1]]),
-        explain: `1) Produit : ${n2}/${d2} × ${n3}/${d3} = <strong>${pn}/${pd}</strong>.<br>2) Addition : ${n1}/${d1} + ${pn}/${pd} = <strong>${ans}</strong>.`
-      };
-    }
+      const opSym = isSub ? '−' : '+';
+      const rightDisplay = n2 < 0 ? `(${fracHTML(n2, d2)})` : fracHTML(n2, d2);
 
-    // 1) Simplification de fraction (20%)
-    if (roll < 0.20) {
-      const basePairs = [[1, 2], [2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [3, 7], [5, 6], [4, 7]];
-      const [bn, bd] = pick(basePairs);
-      const mult = diff === 1 ? pick([2, 3, 4, 5]) : pick([3, 4, 5, 6, 7]);
-      const n = bn * mult;
-      const d = bd * mult;
-      const ans = fmtFracText(bn, bd);
-
-      return {
-        topic: 'fractions',
-        category: '💥 Fractions • Simplification',
-        story,
-        prompt: `Simplifie cette fraction au maximum (forme irréductible) :`,
-        visualHtml: `<div class="math-display frac-display">${fracHTML(n, d)}</div>`,
-        hint: `Cherche un diviseur commun à ${n} et ${d} (ici, essaie de diviser le haut et le bas par <strong>${mult}</strong> !).`,
-        answer: ans,
-        choices: makeFracChoices(bn, bd, [[bn + 1, bd], [bn, bd + 1], [n / 2 === Math.floor(n / 2) && d / 2 === Math.floor(d / 2) ? n / 2 : bn + 2, bd]]),
-        explain: `On divise le numérateur et le dénominateur par <strong>${mult}</strong> :<br>${n} ÷ ${mult} = <strong>${bn}</strong> et ${d} ÷ ${mult} = <strong>${bd}</strong> → <strong>${ans}</strong>.`
-      };
-    }
-
-    // 2) Multiplication de fractions (28%)
-    if (roll < 0.48) {
-      const n1 = randInt(1, diff === 1 ? 5 : 7);
-      const d1 = randInt(2, diff === 1 ? 6 : 8);
-      const n2 = randInt(1, diff === 1 ? 5 : 7);
-      const d2 = randInt(2, diff === 1 ? 6 : 8);
-      const [an, ad] = simplifyFrac(n1 * n2, d1 * d2);
-      const ans = fmtFracText(an, ad);
-
-      return {
-        topic: 'fractions',
-        category: '💥 Fractions • Multiplication',
-        story,
-        prompt: `Calcule ce produit (résultat simplifié) :`,
-        visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">×</span> ${fracHTML(n2, d2)}</div>`,
-        hint: `Pour multiplier deux fractions : <strong>haut × haut</strong> et <strong>bas × bas</strong>, puis simplifie si possible !`,
-        answer: ans,
-        choices: makeFracChoices(an, ad, [[n1 + n2, d1 + d2], [n1 * d2, d1 * n2], [an + 1, ad]]),
-        explain: `Haut × haut : ${n1} × ${n2} = ${n1 * n2}. Bas × bas : ${d1} × ${d2} = ${d1 * d2}.<br>Forme simplifiée : <strong>${ans}</strong>.`
-      };
-    }
-
-    // 3) Division de fractions — Programme 4ème ! (24% en diff >= 2, 15% en diff 1)
-    if (roll < (diff === 1 ? 0.63 : 0.72)) {
-      const n1 = randInt(1, 5);
-      const d1 = randInt(2, 6);
-      const n2 = randInt(1, 5);
-      const d2 = randInt(2, 6);
-      const [an, ad] = simplifyFrac(n1 * d2, d1 * n2);
-      const ans = fmtFracText(an, ad);
-
-      return {
-        topic: 'fractions',
-        category: '💥 Fractions • Division (Inverse)',
-        story,
-        prompt: `Calcule ce quotient de fractions (résultat simplifié) :`,
-        visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">÷</span> ${fracHTML(n2, d2)}</div>`,
-        hint: `Diviser par ${n2}/${d2}, c’est <strong>multiplier par son inverse ${d2}/${n2}</strong> !`,
-        answer: ans,
-        choices: makeFracChoices(an, ad, [[n1 * n2, d1 * d2], [d1 * n2, n1 * d2], [an + 1, ad]]),
-        explain: `On multiplie par l’inverse : ${n1}/${d1} × <strong>${d2}/${n2}</strong> = ${n1 * d2}/${d1 * n2}.<br>Forme simplifiée : <strong>${ans}</strong>.`
-      };
-    }
-
-    // 4) Addition / Soustraction de fractions (le reste)
-    const isSub = Math.random() < 0.45;
-    let n1, d1, n2, d2;
-    if (diff === 1) {
-      // Dénominateur identique ou multiple simple
-      if (Math.random() < 0.5) {
-        d1 = pick([4, 5, 6, 7, 8, 9]);
-        d2 = d1;
-        n1 = randInt(2, d1 + 2);
-        n2 = randInt(1, isSub ? n1 - 1 : 5);
+      let step1 = '';
+      if (d1 === d2) {
+        step1 = `Même dénominateur (${d1}) : on garde ${d1} en bas.`;
       } else {
-        d1 = pick([2, 3, 4, 5]);
-        const k = pick([2, 3]);
-        d2 = d1 * k;
-        n1 = randInt(1, 4);
-        n2 = randInt(1, 5);
-        if (isSub && n1 * k <= n2) n1 += 2;
+        const t1 = m1 === 1 ? `${n1}/${d1}` : `${n1}/${d1} = (${n1}×${m1})/(${d1}×${m1}) = <strong>${nn1}/${cd}</strong>`;
+        const t2 = m2 === 1 ? `${n2}/${d2}` : `${n2}/${d2} = (${n2}×${m2})/(${d2}×${m2}) = <strong>${nn2}/${cd}</strong>`;
+        step1 = `Dénominateur commun <strong>${cd}</strong> : ${t1} et ${t2}.`;
       }
-    } else {
-      // Dénominateurs différents (ex: 3 et 4, 2 et 5...)
-      const pairs = [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [3, 6], [4, 6]];
-      [d1, d2] = pick(pairs);
-      n1 = randInt(1, 5);
-      n2 = randInt(1, 5);
-      if (isSub && diff === 2 && n1 * d2 <= n2 * d1) {
-        [n1, d1, n2, d2] = [n2, d2, n1, d1];
-        if (n1 * d2 === n2 * d1) n1++;
-      }
+
+      const rawStr = `${rawNum}/${cd}`;
+      const simpNote = rawStr !== ans ? ` → simplifié : <strong>${ans}</strong>` : ` = <strong>${ans}</strong>`;
+      const step2 = `Numérateur : ${nn1} ${opSym} ${n2 < 0 ? `(${nn2})` : nn2} = <strong>${rawNum}</strong> → ${rawStr}${simpNote}.`;
+
+      return {
+        topic: 'fractions',
+        category: `💥 Fractions • ${label} (Palier ${lvl})`,
+        story,
+        prompt: `Calcule et donne le résultat sous forme simplifiée :`,
+        visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">${opSym}</span> ${rightDisplay}</div>`,
+        hint: d1 === d2
+          ? `Même dénominateur (${d1}) ! Calcule juste ${n1} ${opSym} ${n2 < 0 ? `(${n2})` : n2} au numérateur, puis simplifie si possible.`
+          : `Mets les deux fractions sur <strong>${cd}</strong> : ${n1}/${d1} = ${nn1}/${cd} et ${n2}/${d2} = ${nn2}/${cd}, puis calcule !`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [
+          [isSub ? n1 - n2 : n1 + n2, d1 + d2],
+          [-an, ad],
+          [an + 1, ad],
+          [an - 1, ad]
+        ]),
+        explain: `${step1}<br>${step2}`
+      };
     }
 
-    const commonDen = (d1 * d2) / gcd(d1, d2);
-    const m1 = commonDen / d1;
-    const m2 = commonDen / d2;
-    const rawNum = isSub ? n1 * m1 - n2 * m2 : n1 * m1 + n2 * m2;
-    const [an, ad] = simplifyFrac(rawNum, commonDen);
+    // PALIER 1 : Additions même dénominateur (bases solides)
+    if (lvl === 1) {
+      const d = pick([4, 5, 6, 7, 8, 9, 10]);
+      const n1 = randInt(1, d - 2);
+      const n2 = randInt(1, d - 1);
+      return buildTwoFrac(n1, d, n2, d, false, 'Addition même dénom.');
+    }
+
+    // PALIER 2 : Additions & Soustractions même dénominateur (avec simplification)
+    if (lvl === 2) {
+      const isSub = Math.random() < 0.55;
+      const d = pick([6, 8, 9, 10, 12]);
+      const n1 = randInt(isSub ? 4 : 1, d + 2);
+      const n2 = randInt(1, isSub ? n1 - 1 : d - 1);
+      return buildTwoFrac(n1, d, n2, d, isSub, isSub ? 'Soustraction même dénom.' : 'Addition même dénom.');
+    }
+
+    // PALIER 3 : Un dénominateur multiple de l'autre (+ et −)
+    if (lvl === 3) {
+      const isSub = Math.random() < 0.48;
+      const d1 = pick([2, 3, 4, 5]);
+      const k = pick([2, 3]);
+      const d2 = d1 * k;
+      let n1 = randInt(1, d1 + 1);
+      let n2 = randInt(1, d2 - 1);
+      if (isSub && n1 * k <= n2) n1 = Math.ceil((n2 + 1) / k);
+      return Math.random() < 0.5
+        ? buildTwoFrac(n1, d1, n2, d2, isSub, 'Dénominateurs multiples')
+        : buildTwoFrac(isSub ? Math.max(n2 + 2, n1 * k + 1) : n2, d2, n1, d1, isSub, 'Dénominateurs multiples');
+    }
+
+    // PALIER 4 : Entier ± Fraction (50%) + Dénominateurs multiples (50%)
+    if (lvl === 4 && Math.random() < 0.55) {
+      const isSub = Math.random() < 0.55;
+      const whole = randInt(1, 4);
+      const d = pick([3, 4, 5, 6, 7]);
+      const n = randInt(1, isSub ? whole * d - 1 : d + 2);
+      const rawNum = isSub ? whole * d - n : whole * d + n;
+      const [an, ad] = simplifyFrac(rawNum, d);
+      const ans = fmtFracText(an, ad);
+      const opSym = isSub ? '−' : '+';
+      return {
+        topic: 'fractions',
+        category: `💥 Fractions • Entier ${opSym} Fraction (Palier ${lvl})`,
+        story,
+        prompt: `Transforme l’entier en fraction puis calcule :`,
+        visualHtml: `<div class="math-display frac-display">${whole} <span class="frac-op">${opSym}</span> ${fracHTML(n, d)}</div>`,
+        hint: `Écris <strong>${whole} = ${whole * d}/${d}</strong>, puis calcule ${whole * d}/${d} ${opSym} ${n}/${d} !`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[isSub ? whole - n : whole + n, d], [an + 1, ad], [an - 1, ad]]),
+        explain: `On écrit ${whole} sur ${d} : <strong>${whole} = ${whole * d}/${d}</strong>.<br>${whole * d}/${d} ${opSym} ${n}/${d} = ${rawNum}/${d} → <strong>${ans}</strong>.`
+      };
+    }
+
+    // PALIERS 4 (reste), 5 et 6 : Dénominateurs différents (sans multiple direct)
+    if (lvl <= 6) {
+      const isSub = Math.random() < 0.5;
+      const pairs = lvl === 5
+        ? [[2, 3], [3, 4], [2, 5], [3, 5]]
+        : [[4, 6], [6, 9], [4, 5], [3, 8], [5, 6], [6, 8]];
+      const [d1, d2] = pick(pairs);
+      let n1 = randInt(1, d1 + 1);
+      let n2 = randInt(1, d2 - 1);
+      if (isSub && n1 * d2 <= n2 * d1) {
+        [n1, d1, n2, d2] = [n2, d2, n1, d1];
+        if (n1 * d2 <= n2 * d1) n1 += 2;
+      }
+      return buildTwoFrac(n1, d1, n2, d2, isSub, 'Dénominateurs différents');
+    }
+
+    // PALIER 7 : Additions & Soustractions avec signes négatifs
+    if (lvl === 7) {
+      const isSub = Math.random() < 0.5;
+      const pairs = [[2, 4], [3, 6], [2, 3], [3, 4], [2, 5]];
+      const [d1, d2] = pick(pairs);
+      const n1 = pick([-5, -4, -3, -2, -1, 1, 2]);
+      const n2 = pick([1, 2, 3, 4, 5]);
+      return buildTwoFrac(n1, d1, n2, d2, isSub, 'Fractions & Signes (−)');
+    }
+
+    // PALIER 8 : Soustraction d'un négatif (a/b − (−c/d)) OU 3 fractions (multiples)
+    if (lvl === 8) {
+      if (Math.random() < 0.5) {
+        const pairs = [[2, 3], [3, 4], [2, 5], [4, 6], [3, 6]];
+        const [d1, d2] = pick(pairs);
+        const n1 = pick([-4, -3, -2, -1, 1, 2, 3]);
+        const n2 = pick([-4, -3, -2, -1]);
+        return buildTwoFrac(n1, d1, n2, d2, true, 'Soustraire un négatif');
+      }
+      // 3 fractions avec dénominateurs multiples (ex: 2, 4, 8 ou 2, 3, 6)
+      const [d1, d2, d3] = pick([[2, 4, 8], [2, 3, 6], [3, 6, 12], [2, 5, 10]]);
+      const n1 = randInt(1, d1);
+      const n2 = randInt(1, d2);
+      const n3 = randInt(1, d3);
+      const sub1 = Math.random() < 0.45;
+      const sub2 = Math.random() < 0.55;
+      const cd = d3;
+      const raw = n1 * (cd / d1) + (sub1 ? -1 : 1) * n2 * (cd / d2) + (sub2 ? -1 : 1) * n3 * (cd / d3);
+      const [an, ad] = simplifyFrac(raw, cd);
+      const ans = fmtFracText(an, ad);
+      const op1 = sub1 ? '−' : '+';
+      const op2 = sub2 ? '−' : '+';
+      return {
+        topic: 'fractions',
+        category: `💥 Fractions • 3 termes (Palier ${lvl})`,
+        story,
+        prompt: `Mets les 3 fractions sur ${cd} puis calcule (résultat simplifié) :`,
+        visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">${op1}</span> ${fracHTML(n2, d2)} <span class="frac-op">${op2}</span> ${fracHTML(n3, d3)}</div>`,
+        hint: `Transforme chaque fraction sur <strong>${cd}</strong> : ${n1 * (cd / d1)}/${cd} ${op1} ${n2 * (cd / d2)}/${cd} ${op2} ${n3}/${cd}.`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[-an, ad], [an + 1, ad], [an - 1, ad]]),
+        explain: `Sur ${cd} : <strong>${n1 * (cd / d1)}/${cd} ${op1} ${n2 * (cd / d2)}/${cd} ${op2} ${n3}/${cd}</strong> = ${raw}/${cd} → <strong>${ans}</strong>.`
+      };
+    }
+
+    // PALIERS 9 & 10 : Enchaînements complexes de 3 fractions (dénominateurs différents, parenthèses, problèmes de partage)
+    const complexType = Math.random();
+    if (complexType < 0.35) {
+      // Problème de partage (1 − a/b − c/d)
+      const combos = [[1, 3, 1, 4], [1, 2, 1, 5], [1, 3, 1, 6], [2, 5, 1, 4], [1, 4, 2, 5], [1, 6, 3, 8]];
+      const [n1, d1, n2, d2] = pick(combos);
+      const cd = (d1 * d2) / gcd(d1, d2);
+      const taken = n1 * (cd / d1) + n2 * (cd / d2);
+      const rem = cd - taken;
+      const [an, ad] = simplifyFrac(rem, cd);
+      const ans = fmtFracText(an, ad);
+      return {
+        topic: 'fractions',
+        category: `💥 Fractions • Problème Boss (Palier ${lvl})`,
+        story: '💥 Butin Smash Bros ! Deux combattants se partagent un coffre d’objets.',
+        prompt: `Mario prend ${n1}/${d1} du coffre et Kirby prend ${n2}/${d2}. Quelle FRACTION du coffre reste-t-il ?`,
+        visualHtml: `<div class="math-display frac-display">1 <span class="frac-op">−</span> (${fracHTML(n1, d1)} <span class="frac-op">+</span> ${fracHTML(n2, d2)})</div>`,
+        hint: `Calcule d’abord la part prise sur <strong>${cd}</strong>, puis soustrais-la à 1 (= ${cd}/${cd}) !`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[taken, cd], [an + 1, ad], [1, cd]]),
+        explain: `Part prise sur ${cd} : ${n1 * (cd / d1)}/${cd} + ${n2 * (cd / d2)}/${cd} = <strong>${taken}/${cd}</strong>.<br>Reste : ${cd}/${cd} − ${taken}/${cd} = ${rem}/${cd} → <strong>${ans}</strong>.`
+      };
+    }
+
+    // Enchaînement de 3 fractions à dénominateurs différents avec parenthèses ou négatifs
+    const [d1, d2, d3, cd] = pick([
+      [2, 3, 4, 12],
+      [2, 3, 6, 6],
+      [3, 4, 6, 12],
+      [2, 5, 4, 20],
+      [2, 4, 6, 12]
+    ]);
+    const n1 = lvl === 10 ? pick([-3, -2, -1, 1, 2, 3]) : randInt(1, 3);
+    const n2 = randInt(1, 3);
+    const n3 = randInt(1, 3);
+    const useParens = lvl === 10 && Math.random() < 0.55;
+
+    let raw, visual, hintText, expText;
+    if (useParens) {
+      // n1/d1 - (n2/d2 + n3/d3)
+      const p1 = n1 * (cd / d1);
+      const p2 = n2 * (cd / d2);
+      const p3 = n3 * (cd / d3);
+      raw = p1 - (p2 + p3);
+      visual = `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">−</span> (${fracHTML(n2, d2)} <span class="frac-op">+</span> ${fracHTML(n3, d3)})</div>`;
+      hintText = `Commence par les parenthèses sur <strong>${cd}</strong> : (${p2}/${cd} + ${p3}/${cd} = ${p2 + p3}/${cd}), puis fais ${p1}/${cd} − ${p2 + p3}/${cd} !`;
+      expText = `1) Parenthèses sur ${cd} : ${p2}/${cd} + ${p3}/${cd} = <strong>${p2 + p3}/${cd}</strong>.<br>2) ${p1}/${cd} − ${p2 + p3}/${cd} = ${raw}/${cd}`;
+    } else {
+      const p1 = n1 * (cd / d1);
+      const p2 = n2 * (cd / d2);
+      const p3 = n3 * (cd / d3);
+      raw = p1 + p2 - p3;
+      visual = `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">+</span> ${fracHTML(n2, d2)} <span class="frac-op">−</span> ${fracHTML(n3, d3)}</div>`;
+      hintText = `Mets les 3 fractions sur <strong>${cd}</strong> : ${p1}/${cd} + ${p2}/${cd} − ${p3}/${cd}.`;
+      expText = `Sur ${cd} : ${p1}/${cd} + ${p2}/${cd} − ${p3}/${cd} = ${raw}/${cd}`;
+    }
+
+    const [an, ad] = simplifyFrac(raw, cd);
     const ans = fmtFracText(an, ad);
-    const opSym = isSub ? '−' : '+';
 
     return {
       topic: 'fractions',
-      category: isSub ? '💥 Fractions • Soustraction' : '💥 Fractions • Addition',
+      category: `💥 Fractions • Boss Expert (Palier ${lvl})`,
       story,
-      prompt: `Mets au même dénominateur puis calcule (résultat simplifié) :`,
-      visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">${opSym}</span> ${fracHTML(n2, d2)}</div>`,
-      hint: d1 === d2
-        ? `Les dénominateurs sont déjà identiques (${d1}) ! Calcule juste ${n1} ${opSym} ${n2} au numérateur.`
-        : `Mets les deux fractions sur <strong>${commonDen}</strong> avant d’additionner ou soustraire les numérateurs !`,
+      prompt: `Calcule cette expression complexe (résultat simplifié) :`,
+      visualHtml: visual,
+      hint: hintText,
       answer: ans,
-      choices: makeFracChoices(an, ad, [[isSub ? n1 - n2 : n1 + n2, d1 + d2], [an + 1, ad], [an, ad + 1]]),
-      explain: d1 === d2
-        ? `Même dénominateur (${d1}) : (${n1} ${opSym} ${n2}) / ${d1} = ${rawNum}/${commonDen} → <strong>${ans}</strong>.`
-        : `Sur ${commonDen} : ${n1 * m1}/${commonDen} ${opSym} ${n2 * m2}/${commonDen} = ${rawNum}/${commonDen} → <strong>${ans}</strong>.`
+      choices: makeFracChoices(an, ad, [[-an, ad], [an + 1, ad], [an - 1, ad]]),
+      explain: `${expText} → <strong>${ans}</strong>.`
     };
   }
 
@@ -1105,5 +1223,5 @@ const MathGen = (() => {
     return list;
   }
 
-  return { generateQuest, fmtNum };
+  return { generateQuest, fmtNum, getFractionsBriefing };
 })();

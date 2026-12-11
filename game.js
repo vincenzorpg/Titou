@@ -831,12 +831,18 @@
     renderProgressDots();
     showScreen('game');
 
-    // Pédagogie AVANT les exercices pour les mondes Français !
+    // Pédagogie AVANT les exercices (Français + Fractions + et − !)
+    let briefing = null;
     if (meta.isFrench && typeof FrenchGen !== 'undefined') {
-      const b = FrenchGen.getBriefing(world, worldLvl);
-      $('briefing-title').textContent = b.title;
-      $('briefing-list').innerHTML = b.bullets.map((li) => `<li>${li}</li>`).join('');
-      $('briefing-tip').textContent = b.tip;
+      briefing = FrenchGen.getBriefing(world, worldLvl);
+    } else if (world === 'fractions' && typeof MathGen.getFractionsBriefing === 'function') {
+      briefing = MathGen.getFractionsBriefing(worldLvl);
+    }
+
+    if (briefing) {
+      $('briefing-title').textContent = briefing.title;
+      $('briefing-list').innerHTML = briefing.bullets.map((li) => `<li>${li}</li>`).join('');
+      $('briefing-tip').textContent = briefing.tip;
       $('briefing-card').classList.remove('hidden');
       $('question-card').classList.add('hidden');
     } else {
@@ -1410,7 +1416,12 @@
   });
 
   $('btn-briefing-dojo').addEventListener('click', () => {
-    const topic = session && session.world === 'fr_cc' ? 'fr_cc' : 'fr_objets';
+    const topic =
+      session && session.world === 'fractions'
+        ? 'fractions'
+        : session && session.world === 'fr_cc'
+        ? 'fr_cc'
+        : 'fr_objets';
     Dojo.open(topic, true);
   });
 
