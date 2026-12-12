@@ -1156,6 +1156,10 @@
     $('btn-next').textContent =
       session.index === QUEST_LENGTH - 1 ? '🏆 Voir mon résultat →' : 'Défi suivant →';
     fbBox.classList.remove('hidden');
+    // Assurer que le bouton "Défi suivant" est immédiatement visible même sur très petit écran
+    setTimeout(() => {
+      fbBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 60);
   }
 
   function nextQuestion() {

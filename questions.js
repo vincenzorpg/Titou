@@ -1295,6 +1295,9 @@ const MathGen = (() => {
         ];
         const it = pick(decBank);
         const ans = `${it.na}/${it.nb}`;
+        const d1 = `${it.na * 10}/${it.nb}`;
+        const d2 = `${it.na}/${it.nb * 10}`;
+        const d3 = `${it.nb}/${it.na}`;
         return {
           topic: 'ctrl_fractions',
           category: `🎯 Partie I • Enlever les virgules (Palier ${lvl})`,
@@ -1303,7 +1306,7 @@ const MathGen = (() => {
           visualHtml: `<div class="math-display frac-display">${fracHTML(it.a, it.b)}</div>`,
           hint: `Multiplie le numérateur ET le dénominateur par <strong>${it.mult}</strong> pour décaler la virgule !`,
           answer: ans,
-          choices: shuffle([ans, `${it.na / 10}/${it.nb}`, `${it.na}/${it.nb * 10}`, `${it.nb}/${it.na}`].filter((v, i, arr) => arr.indexOf(v) === i)).slice(0, 4),
+          choices: shuffle([...new Set([ans, d1, d2, d3])]),
           forceQcm: true,
           explain: `On multiplie en haut et en bas par <strong>${it.mult}</strong> :<br>(${it.a} × ${it.mult}) / (${it.b} × ${it.mult}) = <strong>${ans}</strong>.`
         };
