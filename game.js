@@ -828,12 +828,15 @@
   }
 
   // ==================== DÉMARRAGE D'UNE QUÊTE ====================
-  function startQuest(world) {
+  function startQuest(world, overrideLevel = null) {
     SoundFX.click();
     stopTimer();
 
     const meta = WORLD_META[world];
-    const worldLvl = Math.max(1, Math.min(10, profile.worldLevels?.[world] || 1));
+    const unlockedLvl = Math.max(1, Math.min(10, profile.worldLevels?.[world] || 1));
+    const worldLvl = overrideLevel !== null
+      ? Math.max(1, Math.min(10, Number(overrideLevel) || 1))
+      : unlockedLvl;
     const enemyIdx = worldLvl <= 3 ? 0 : worldLvl <= 7 ? 1 : 2;
     const enemy = meta.enemies[Math.min(enemyIdx, meta.enemies.length - 1)];
 
@@ -1180,9 +1183,9 @@
     // Progression progressive automatique (Palier 1 → Palier 10) si score >= 6/8 !
     let leveledUpWorld = false;
     if (!profile.worldLevels) profile.worldLevels = defaultWorldLevels();
-    const curWorldLvl = profile.worldLevels[session.world] || 1;
-    if (session.score >= 6 && curWorldLvl < 10) {
-      profile.worldLevels[session.world] = curWorldLvl + 1;
+    const curUnlockedLvl = profile.worldLevels[session.world] || 1;
+    if (session.score >= 6 && session.worldLvl >= curUnlockedLvl && curUnlockedLvl < 10) {
+      profile.worldLevels[session.world] = curUnlockedLvl + 1;
       leveledUpWorld = true;
     }
 
@@ -1288,6 +1291,21 @@
         .join('');
     } else {
       badgeBox.classList.add('hidden');
+    }
+
+    // Boutons fin de niveau : Rejouer ce palier OU Passer au palier suivant
+    const maxUnlocked = profile.worldLevels[session.world] || 1;
+    const canGoNext = session.worldLvl < 10 && maxUnlocked > session.worldLvl;
+    const nextBtn = $('btn-next-level');
+    const replayBtn = $('btn-replay');
+    replayBtn.textContent = `🔄 Rejouer le Palier ${session.worldLvl}`;
+    if (canGoNext) {
+      nextBtn.textContent = `⬆️ Passer au Palier ${session.worldLvl + 1} →`;
+      nextBtn.classList.remove('hidden');
+      replayBtn.className = 'btn-secondary';
+    } else {
+      nextBtn.classList.add('hidden');
+      replayBtn.className = 'btn-primary';
     }
 
     showScreen('result');
@@ -1510,8 +1528,11 @@
     SoundFX.click();
     showScreen('menu');
   });
+  $('btn-next-level').addEventListener('click', () => {
+    if (session) startQuest(session.world, Math.min(10, session.worldLvl + 1));
+  });
   $('btn-replay').addEventListener('click', () => {
-    if (session) startQuest(session.world);
+    if (session) startQuest(session.world, session.worldLvl);
   });
   $('btn-back-menu').addEventListener('click', () => {
     SoundFX.click();
