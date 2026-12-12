@@ -958,8 +958,18 @@
   }
 
   function updateBattleBars() {
-    $('enemy-hp-fill').style.width = `${Math.max(0, session.enemyHp)}%`;
-    $('enemy-hp-text').textContent = Math.max(0, Math.round(session.enemyHp));
+    const eHp = Math.max(0, Math.round(session.enemyHp));
+    $('enemy-hp-fill').style.width = `${eHp}%`;
+    $('enemy-hp-text').textContent = eHp;
+
+    // Portrait du boss de plus en plus blessé au fil des attaques !
+    const eSprite = $('enemy-sprite');
+    if (eSprite && session.enemy) {
+      eSprite.innerHTML = BossArt.get(session.enemy.art, eHp);
+      eSprite.classList.toggle('boss-bruised', eHp > 25 && eHp <= 65);
+      eSprite.classList.toggle('boss-critical', eHp > 0 && eHp <= 25);
+      eSprite.classList.toggle('ko', eHp <= 0);
+    }
 
     // Barre de PV et cœurs du joueur (3 PV max → 3 erreurs = K.O. !)
     const pHp = Math.max(0, session.playerHp ?? 3);

@@ -1379,8 +1379,25 @@ button, .world-card {
 }
 
 .enemy-sprite.ko {
-  filter: grayscale(1) brightness(0.6);
-  transform: rotate(22deg) scale(0.85);
+  filter: grayscale(0.75) brightness(0.75);
+  transform: rotate(18deg) scale(0.88);
+}
+
+.enemy-sprite.boss-bruised {
+  border-color: #f97316;
+  box-shadow: 0 0 18px rgba(249, 115, 22, 0.45);
+}
+
+.enemy-sprite.boss-critical {
+  border-color: #ef4444;
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.75);
+  animation: bossTremble 0.45s infinite ease-in-out;
+}
+
+@keyframes bossTremble {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-2deg); }
+  75% { transform: translate(2px, -1px) rotate(2deg); }
 }
 
 /* Lignes de vitesse manga en plein écran */

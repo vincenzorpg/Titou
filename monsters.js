@@ -328,8 +328,61 @@ const BossArt = (() => {
       </svg>`
   };
 
-  function get(key) {
-    return SVGS[key] || SVGS.creeper;
+  function damageOverlay(hpPct) {
+    if (hpPct > 75) return '';
+
+    // Stade 4 : K.O. total (0% PV) — yeux en X X + étoiles qui tournent + pansement
+    if (hpPct <= 0) {
+      return `
+        <g class="boss-dmg-overlay">
+          <!-- Yeux K.O. en X X -->
+          <path d="M30,45 L46,59 M46,45 L30,59" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M54,45 L70,59 M70,45 L54,59" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Pansement croisé -->
+          <rect x="40" y="22" width="20" height="7" rx="2" fill="#fde68a" stroke="#92400e" stroke-width="1.5" transform="rotate(-18 50 25)"/>
+          <rect x="40" y="22" width="20" height="7" rx="2" fill="#fde68a" stroke="#92400e" stroke-width="1.5" transform="rotate(18 50 25)"/>
+          <!-- Étoiles K.O. -->
+          <text x="20" y="20" fill="#facc15" font-size="14" font-weight="900">★</text>
+          <text x="72" y="18" fill="#fde047" font-size="13" font-weight="900">✦</text>
+          <text x="46" y="13" fill="#facc15" font-size="12" font-weight="900">★</text>
+        </g>`;
+    }
+
+    let parts = '';
+    // Stade 1 (≤ 75%) : Égratignures + goutte de sueur manga
+    parts += `
+      <path d="M26,62 L36,68 M28,67 L37,72" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M80,26 Q84,34 80,38 Q76,34 80,26 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.2"/>
+    `;
+
+    // Stade 2 (≤ 50%) : Pansement sur le front + contusion + éraflures
+    if (hpPct <= 50) {
+      parts += `
+        <rect x="40" y="23" width="20" height="7" rx="2" fill="#fde68a" stroke="#92400e" stroke-width="1.4" transform="rotate(-14 50 26)"/>
+        <circle cx="64" cy="64" r="6" fill="#7e22ce" opacity="0.55"/>
+        <path d="M60,60 L72,68 M63,57 L74,64" stroke="#f87171" stroke-width="2.2" stroke-linecap="round"/>
+      `;
+    }
+
+    // Stade 3 (≤ 25%) : Critique ! Double pansement, balafre + fumée/étincelles
+    if (hpPct <= 25) {
+      parts += `
+        <rect x="40" y="23" width="20" height="7" rx="2" fill="#fde68a" stroke="#92400e" stroke-width="1.4" transform="rotate(22 50 26)"/>
+        <path d="M24,36 L44,74" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 3"/>
+        <circle cx="18" cy="30" r="5" fill="#94a3b8" opacity="0.7"/>
+        <circle cx="13" cy="22" r="4" fill="#cbd5e1" opacity="0.55"/>
+        <path d="M74,38 L86,32 M78,46 L89,44" stroke="#facc15" stroke-width="2.2" stroke-linecap="round"/>
+      `;
+    }
+
+    return `<g class="boss-dmg-overlay">${parts}</g>`;
+  }
+
+  function get(key, hpPct = 100) {
+    const base = SVGS[key] || SVGS.creeper;
+    const overlay = damageOverlay(hpPct);
+    if (!overlay) return base;
+    return base.replace('</svg>', `${overlay}</svg>`);
   }
 
   return { get };
