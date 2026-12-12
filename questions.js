@@ -1192,12 +1192,297 @@ const MathGen = (() => {
     };
   }
 
+  // ==================== 6. SPÉCIAL CONTRÔLE : OPÉRATIONS FRACTIONS RELATIVES (CAHIER I + II + III) ====================
+  function getCtrlFractionsBriefing(level) {
+    if (level <= 2) {
+      return {
+        title: `🎯 Partie I du cahier (Palier ${level}/10) : Quotients égaux & Signes`,
+        bullets: [
+          '<strong>Enlever les virgules :</strong> multiplie le haut ET le bas par <code>10</code> ou <code>100</code> → ex : <code>7,1 / 2,87 = 710 / 287</code>.',
+          '<strong>Simplifier une fraction négative :</strong> divise le haut et le bas par le même diviseur → <code>-35 / 56 = (-35÷7)/(56÷7) = -5/8</code>.',
+          '<strong>Règle des signes :</strong> <code>(-a)/b = a/(-b) = -(a/b)</code> et <code>(-a)/(-b) = +a/b</code> (deux moins s’annulent !).'
+        ],
+        tip: '🎯 Tuyau 20/20 : vérifie toujours le SIGNE en premier, puis simplifie !'
+      };
+    }
+    if (level <= 4) {
+      return {
+        title: `🎯 Partie II.1 du cahier (Palier ${level}/10) : + et − même dénominateur`,
+        bullets: [
+          'On <strong>conserve le dénominateur</strong> et on calcule les numérateurs avec les règles des relatifs : <code>a/d + b/d = (a+b)/d</code>.',
+          'Exemple A : <code>4/9 + (-8)/9 = (4 + (-8))/9 = -4/9</code>.',
+          'Exemple B (piège !) : <code>(-4)/7 − (-5)/7 = (-4 + 5)/7 = +1/7</code> (soustraire un négatif = additionner !).'
+        ],
+        tip: '⚠️ Tuyau 20/20 : transforme TOUJOURS « − (−) » en « + » avant de calculer !'
+      };
+    }
+    if (level <= 6) {
+      return {
+        title: `🎯 Partie II.2 du cahier (Palier ${level}/10) : Dénominateurs différents & Entiers`,
+        bullets: [
+          '<strong>Réduire au même dénominateur :</strong> ex : <code>-5/6 + 3/5 = -25/30 + 18/30 = -7/30</code>.',
+          '<strong>Astuce PPCM (plus malin !) :</strong> pour <code>14/9 − 7/6</code>, utilise <code>18</code> (et pas 54) → <code>28/18 − 21/18 = 7/18</code>.',
+          '<strong>Entier ± Fraction :</strong> écris l’entier sur 1 → <code>2 + 1/7 = 2/1 + 1/7 = 14/7 + 1/7 = 15/7</code> !'
+        ],
+        tip: '💡 Tuyau 20/20 : cherche le plus petit multiple commun (PPCM) pour garder des petits nombres !'
+      };
+    }
+    if (level <= 8) {
+      return {
+        title: `🎯 Partie III du cahier (Palier ${level}/10) : Multiplications de fractions`,
+        bullets: [
+          '<strong>Règle d’or :</strong> PAS besoin de même dénominateur ! On fait <code>(a/b) × (c/d) = (a×c)/(b×d)</code>.',
+          'Exemple F : <code>(-5/7) × (3/4) = (-5×3)/(7×4) = -15/28</code>.',
+          '<strong>Entier × Fraction :</strong> <code>a × (c/d) = (a×c)/d</code> → ex G : <code>-2 × (-8/9) = (-2×(-8))/9 = +16/9</code> !'
+        ],
+        tip: '🔥 Tuyau 20/20 : compte les signes (−) dès le début (pair = +, impair = −) !'
+      };
+    }
+    return {
+      title: `🏆 BOSS DU CONTRÔLE (Palier ${level}/10) : Simplifier AVANT de multiplier !`,
+      bullets: [
+        '<strong>LE TUYAU N°1 DU CONTRÔLE (Exemple H du cahier) :</strong> ne calcule JAMAIS <code>36 × 72</code> !',
+        '<strong>Décompose en produits de tables</strong> et <strong>barre les facteurs identiques</strong> en haut et en bas :',
+        '<code>(36/63) × (72/48) = (6×<s>6</s>×<s>8</s>×<s>9</s>) / (7×<s>9</s>×<s>6</s>×<s>8</s>) = 6/7</code> en 5 secondes !'
+      ],
+      tip: '👑 Si tu maîtrises la décomposition + les signes + le PPCM, c’est 20/20 assuré !'
+    };
+  }
+
+  function generateCtrlFractions(level) {
+    const lvl = Math.max(1, Math.min(10, Number(level) || 1));
+    const story = '🎯 Entraînement Spécial Contrôle : exactement comme sur ton cahier !';
+
+    // Helper : décomposition et simplification AVANT multiplication (Exemple H du cahier !)
+    function buildDecompMult() {
+      const bank = [
+        { n1: 36, d1: 63, n2: 72, d2: 48, dn: '6×<s>6</s>×<s>8</s>×<s>9</s>', dd: '7×<s>9</s>×<s>6</s>×<s>8</s>', sign: 1 },
+        { n1: 25, d1: 14, n2: 21, d2: 15, dn: '5×<s>5</s>×<s>7</s>×<s>3</s>', dd: '2×<s>7</s>×<s>3</s>×<s>5</s>', sign: 1 },
+        { n1: -18, d1: 35, n2: 14, d2: 27, dn: '−(2×<s>9</s>×2×<s>7</s>)', dd: '5×<s>7</s>×3×<s>9</s>', sign: -1 },
+        { n1: 24, d1: 25, n2: -15, d2: 16, dn: '−(3×<s>8</s>×3×<s>5</s>)', dd: '5×<s>5</s>×2×<s>8</s>', sign: -1 },
+        { n1: -42, d1: 25, n2: -15, d2: 28, dn: '+(3×<s>14</s>×3×<s>5</s>)', dd: '5×<s>5</s>×2×<s>14</s>', sign: 1 },
+        { n1: 45, d1: 28, n2: 14, d2: 27, dn: '5×<s>9</s>×<s>14</s>', dd: '2×<s>14</s>×3×<s>9</s>', sign: 1 },
+        { n1: -32, d1: 45, n2: 27, d2: 24, dn: '−(4×<s>8</s>×3×<s>9</s>)', dd: '5×<s>9</s>×3×<s>8</s>', sign: -1 }
+      ];
+      const item = pick(bank);
+      const [an, ad] = simplifyFrac(item.n1 * item.n2, item.d1 * item.d2);
+      const ans = fmtFracText(an, ad);
+      return {
+        topic: 'ctrl_fractions',
+        category: `🎯 Partie III • Simplifier avant × (Palier ${lvl})`,
+        story: '👑 Technique secrète de l’Exemple H du cahier : décompose et barre AVANT de multiplier !',
+        prompt: `Calcule et simplifie au maximum sans te perdre dans les grands nombres :`,
+        visualHtml: `<div class="math-display frac-display">${fracHTML(item.n1, item.d1)} <span class="frac-op">×</span> ${fracHTML(item.n2, item.d2)}</div>`,
+        hint: `Décompose chaque nombre avec les tables de multiplication, puis barre les facteurs identiques en haut et en bas !`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[-an, ad], [an + 1, ad], [an, ad + 1]]),
+        explain: `Décomposition (on barre en haut et en bas) :<br>${item.dn} / (${item.dd}) = <strong>${ans}</strong> !`
+      };
+    }
+
+    // PALIERS 1–2 : Partie I (Quotients avec décimaux → entiers, Simplification négative, Signes)
+    if (lvl <= 2) {
+      const r = Math.random();
+      if (r < 0.35) {
+        // Quotient avec décimaux -> fraction d'entiers (ex: 7,1 / 2,87 = 710 / 287)
+        const decBank = [
+          { a: '7,1', b: '2,87', mult: 100, na: 710, nb: 287 },
+          { a: '2,3', b: '0,7', mult: 10, na: 23, nb: 7 },
+          { a: '1,4', b: '0,25', mult: 100, na: 140, nb: 25 },
+          { a: '3,5', b: '1,2', mult: 10, na: 35, nb: 12 },
+          { a: '0,41', b: '1,3', mult: 100, na: 41, nb: 130 },
+          { a: '4,7', b: '0,09', mult: 100, na: 470, nb: 9 }
+        ];
+        const it = pick(decBank);
+        const ans = `${it.na}/${it.nb}`;
+        return {
+          topic: 'ctrl_fractions',
+          category: `🎯 Partie I • Enlever les virgules (Palier ${lvl})`,
+          story,
+          prompt: `Écris ce quotient sous forme d’une fraction de nombres ENTIERS (en multipliant par ${it.mult}) :`,
+          visualHtml: `<div class="math-display frac-display">${fracHTML(it.a, it.b)}</div>`,
+          hint: `Multiplie le numérateur ET le dénominateur par <strong>${it.mult}</strong> pour décaler la virgule !`,
+          answer: ans,
+          choices: shuffle([ans, `${it.na / 10}/${it.nb}`, `${it.na}/${it.nb * 10}`, `${it.nb}/${it.na}`].filter((v, i, arr) => arr.indexOf(v) === i)).slice(0, 4),
+          forceQcm: true,
+          explain: `On multiplie en haut et en bas par <strong>${it.mult}</strong> :<br>(${it.a} × ${it.mult}) / (${it.b} × ${it.mult}) = <strong>${ans}</strong>.`
+        };
+      }
+      if (r < 0.70) {
+        // Simplification d'une fraction négative (ex: -35/56 = -5/8)
+        const pairs = [[-5, 8, 7], [-3, 4, 6], [-2, 3, 9], [-4, 5, 7], [-3, 7, 8], [5, 6, 7], [2, 5, 8]];
+        const [bn, bd, k] = pick(pairs);
+        const bothNeg = bn > 0;
+        const n = bothNeg ? -bn * k : bn * k;
+        const d = bothNeg ? -bd * k : bd * k;
+        const [an, ad] = simplifyFrac(n, d);
+        const ans = fmtFracText(an, ad);
+        return {
+          topic: 'ctrl_fractions',
+          category: `🎯 Partie I • Simplifier & Signes (Palier ${lvl})`,
+          story,
+          prompt: `Simplifie cette fraction au maximum (attention au signe !) :`,
+          visualHtml: `<div class="math-display frac-display">${fracHTML(n, d)}</div>`,
+          hint: bothNeg
+            ? `Les deux signes (−) s’annulent (= +) ! Divise ensuite le haut et le bas par <strong>${k}</strong>.`
+            : `Garde le signe (−) et divise le haut et le bas par <strong>${k}</strong> !`,
+          answer: ans,
+          choices: makeFracChoices(an, ad, [[-an, ad], [an - 1, ad], [an + 1, ad]]),
+          explain: `${bothNeg ? '(−)/(−) donne (+). ' : ''}On divise en haut et en bas par <strong>${k}</strong> :<br>${n} ÷ ${k} = ${bothNeg ? -an : an} et ${d} ÷ ${k} = ${bothNeg ? -ad : ad} → <strong>${ans}</strong>.`
+        };
+      }
+      // Égalité de signes (-a)/b = a/(-b) = -(a/b)
+      const a = randInt(2, 9);
+      const b = randInt(3, 11);
+      if (a === b) return generateCtrlFractions(lvl);
+      const [an, ad] = simplifyFrac(-a, b);
+      const ans = fmtFracText(an, ad);
+      return {
+        topic: 'ctrl_fractions',
+        category: `🎯 Partie I • Règle des signes (Palier ${lvl})`,
+        story,
+        prompt: `Écris ce quotient avec le signe devant ou au numérateur (forme simplifiée) :`,
+        visualHtml: `<div class="math-display frac-display">${fracHTML(a, -b)}</div>`,
+        hint: `Propriété du cahier : <strong>a / (−b) = (−a) / b = −(a/b)</strong> !`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[-an, ad], [an + 1, ad], [an - 1, ad]]),
+        explain: `Un signe (−) au dénominateur passe au numérateur : ${a}/(${-b}) = <strong>${ans}</strong>.`
+      };
+    }
+
+    // PALIERS 3–4 : Partie II.1 (Additions & Soustractions même dénominateur avec relatifs : Exemples A & B)
+    if (lvl <= 4) {
+      const isSub = Math.random() < 0.55;
+      const d = pick([5, 6, 7, 8, 9, 10, 12]);
+      const n1 = pick([-9, -7, -5, -4, -3, 2, 4, 5, 7]);
+      const n2 = pick([-8, -6, -5, -3, -2, 3, 5]);
+      const raw = isSub ? n1 - n2 : n1 + n2;
+      const [an, ad] = simplifyFrac(raw, d);
+      const ans = fmtFracText(an, ad);
+      const opSym = isSub ? '−' : '+';
+      return {
+        topic: 'ctrl_fractions',
+        category: `🎯 Partie II.1 • Même dénominateur (Palier ${lvl})`,
+        story,
+        prompt: `Calcule et simplifie si possible (attention aux signes !) :`,
+        visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d)} <span class="frac-op">${opSym}</span> ${fracHTML(n2, d)}</div>`,
+        hint: isSub && n2 < 0
+          ? `Même dénominateur (${d}) et « − (−${Math.abs(n2)}) » devient « + ${Math.abs(n2)} » !`
+          : `Garde le dénominateur <strong>${d}</strong> et calcule juste ${n1} ${opSym} (${n2}) en haut !`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[-an, ad], [isSub ? n1 + n2 : n1 - n2, d], [an + 1, ad]]),
+        explain: `On garde ${d} : (${n1} ${opSym} (${n2})) / ${d} = ${raw}/${d} → <strong>${ans}</strong>.`
+      };
+    }
+
+    // PALIERS 5–6 : Partie II.2 (Dénominateurs différents, PPCM & Entier ± Fraction : Exemples C, D, E)
+    if (lvl <= 6) {
+      const r = Math.random();
+      if (r < 0.30) {
+        // Entier ± Fraction (Exemple E : 2 + 1/7)
+        const isSub = Math.random() < 0.5;
+        const whole = pick([-3, -2, -1, 2, 3, 4]);
+        const d = pick([3, 4, 5, 6, 7]);
+        const n = randInt(1, d - 1);
+        const raw = isSub ? whole * d - n : whole * d + n;
+        const [an, ad] = simplifyFrac(raw, d);
+        const ans = fmtFracText(an, ad);
+        const opSym = isSub ? '−' : '+';
+        return {
+          topic: 'ctrl_fractions',
+          category: `🎯 Partie II.2 • Entier ${opSym} Fraction (Palier ${lvl})`,
+          story,
+          prompt: `Comme dans l’Exemple E du cahier, transforme l’entier en fraction puis calcule :`,
+          visualHtml: `<div class="math-display frac-display">${whole} <span class="frac-op">${opSym}</span> ${fracHTML(n, d)}</div>`,
+          hint: `Écris <strong>${whole} = ${whole}/1 = ${whole * d}/${d}</strong>, puis calcule !`,
+          answer: ans,
+          choices: makeFracChoices(an, ad, [[-an, ad], [isSub ? whole - n : whole + n, d], [an + 1, ad]]),
+          explain: `${whole} = ${whole * d}/${d}.<br>${whole * d}/${d} ${opSym} ${n}/${d} = ${raw}/${d} → <strong>${ans}</strong>.`
+        };
+      }
+      // Dénominateurs différents avec relatifs (Exemples C et D : -5/6 + 3/5, 14/9 - 7/6)
+      const isSub = Math.random() < 0.5;
+      const pairs = [[6, 5], [9, 6], [4, 6], [3, 4], [2, 5], [6, 8], [3, 5]];
+      const [d1, d2] = pick(pairs);
+      const n1 = pick([-7, -5, -4, -3, 2, 5, 7, 11]);
+      const n2 = pick([-5, -3, -2, 2, 3, 5, 7]);
+      const cd = (d1 * d2) / gcd(d1, d2);
+      const m1 = cd / d1;
+      const m2 = cd / d2;
+      const raw = isSub ? n1 * m1 - n2 * m2 : n1 * m1 + n2 * m2;
+      const [an, ad] = simplifyFrac(raw, cd);
+      const ans = fmtFracText(an, ad);
+      const opSym = isSub ? '−' : '+';
+      return {
+        topic: 'ctrl_fractions',
+        category: `🎯 Partie II.2 • Dénominateurs différents (Palier ${lvl})`,
+        story,
+        prompt: `Réduis au même dénominateur (PPCM = ${cd}) puis calcule :`,
+        visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">${opSym}</span> ${fracHTML(n2, d2)}</div>`,
+        hint: `Mets les deux fractions sur <strong>${cd}</strong> : ${n1 * m1}/${cd} ${opSym} (${n2 * m2}/${cd}) !`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[-an, ad], [isSub ? n1 - n2 : n1 + n2, d1 + d2], [an + 1, ad]]),
+        explain: `Sur ${cd} : ${n1 * m1}/${cd} ${opSym} (${n2 * m2}/${cd}) = ${raw}/${cd} → <strong>${ans}</strong>.`
+      };
+    }
+
+    // PALIERS 7–8 : Partie III (Multiplications F et G : fraction × fraction & entier × fraction)
+    if (lvl <= 8) {
+      if (Math.random() < 0.45) {
+        // Entier × Fraction (Exemple G : -2 × (-8/9) = 16/9)
+        const whole = pick([-5, -4, -3, -2, 2, 3, 4]);
+        const n = pick([-8, -7, -5, -4, -3, 3, 5, 7]);
+        const d = pick([4, 5, 6, 7, 8, 9]);
+        const fn = whole > 0 && n > 0 ? -n : n;
+        const [an, ad] = simplifyFrac(whole * fn, d);
+        const ans = fmtFracText(an, ad);
+        return {
+          topic: 'ctrl_fractions',
+          category: `🎯 Partie III • Entier × Fraction (Palier ${lvl})`,
+          story,
+          prompt: `Comme dans l’Exemple G du cahier (a × c/d = (a×c)/d), calcule :`,
+          visualHtml: `<div class="math-display frac-display">${whole} <span class="frac-op">×</span> ${fracHTML(fn, d)}</div>`,
+          hint: `Multiplie l’entier <strong>${whole}</strong> uniquement par le numérateur <strong>${fn}</strong>, en gardant ${d} en bas !`,
+          answer: ans,
+          choices: makeFracChoices(an, ad, [[-an, ad], [whole * fn, whole * d], [an + 1, ad]]),
+          explain: `(${whole} × (${fn})) / ${d} = ${whole * fn}/${d} → <strong>${ans}</strong>.`
+        };
+      }
+      // Fraction × Fraction (Exemple F : -5/7 × 3/4 = -15/28)
+      const n1 = pick([-7, -5, -4, -3, -2, 3, 5]);
+      const d1 = pick([3, 4, 5, 6, 7, 8]);
+      const n2 = pick([-5, -4, -3, -2, 2, 3, 5]);
+      const d2 = pick([3, 4, 5, 6, 7, 9]);
+      const fn1 = n1 > 0 && n2 > 0 ? -n1 : n1;
+      const [an, ad] = simplifyFrac(fn1 * n2, d1 * d2);
+      const ans = fmtFracText(an, ad);
+      return {
+        topic: 'ctrl_fractions',
+        category: `🎯 Partie III • Multiplication (Palier ${lvl})`,
+        story,
+        prompt: `Multiplie les numérateurs entre eux et les dénominateurs entre eux (résultat simplifié) :`,
+        visualHtml: `<div class="math-display frac-display">${fracHTML(fn1, d1)} <span class="frac-op">×</span> ${fracHTML(n2, d2)}</div>`,
+        hint: `Règle des signes + haut × haut et bas × bas : (${fn1} × ${n2}) / (${d1} × ${d2}).`,
+        answer: ans,
+        choices: makeFracChoices(an, ad, [[-an, ad], [fn1 * d2, d1 * n2], [an + 1, ad]]),
+        explain: `(${fn1} × ${n2}) / (${d1} × ${d2}) = ${fn1 * n2}/${d1 * d2} → <strong>${ans}</strong>.`
+      };
+    }
+
+    // PALIERS 9–10 : BOSS DU CONTRÔLE (60% Exemple H décomposition + 40% Mix I/II/III complet !)
+    if (Math.random() < 0.62) {
+      return buildDecompMult();
+    }
+    return generateCtrlFractions(pick([2, 4, 6, 8]));
+  }
+
   // ==================== API PUBLIQUE ====================
   function generateQuest(world, level = 1, count = 8) {
     const lvl = Math.max(1, Math.min(10, Number(level) || 1));
     const list = [];
     for (let i = 0; i < count; i++) {
-      if (world === 'pythagore') list.push(generatePythagore(lvl));
+      if (world === 'ctrl_fractions') list.push(generateCtrlFractions(lvl));
+      else if (world === 'pythagore') list.push(generatePythagore(lvl));
       else if (world === 'relatifs') list.push(generateRelatifs(lvl));
       else if (world === 'stats') list.push(generateStats(lvl));
       else if (world === 'fractions') list.push(generateFractions(lvl));
@@ -1223,5 +1508,5 @@ const MathGen = (() => {
     return list;
   }
 
-  return { generateQuest, fmtNum, getFractionsBriefing };
+  return { generateQuest, fmtNum, getFractionsBriefing, getCtrlFractionsBriefing };
 })();

@@ -143,6 +143,33 @@
 
       <!-- Grille des Mondes -->
       <div class="worlds-grid" id="worlds-grid">
+        <!-- ==================== SPÉCIAL CONTRÔLE SEMAINE PROCHAINE ==================== -->
+        <article class="world-card theme-ctrl" data-world="ctrl_fractions" data-subject="maths">
+          <div class="world-card-top">
+            <span class="world-badge">🎯 CONTRÔLE MATHS • CAHIER I-II-III</span>
+            <span class="world-stars" id="stars-ctrl_fractions">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <rect x="8" y="10" width="104" height="60" rx="12" fill="rgba(250,204,21,0.12)" stroke="#facc15" stroke-width="3"/>
+              <text x="60" y="34" text-anchor="middle" fill="#fde047" font-size="13" font-weight="900">OBJECTIF 20/20</text>
+              <text x="60" y="54" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">I. Signes • II. +/- • III. ×</text>
+            </svg>
+          </div>
+          <h2>Spécial Contrôle : Fractions Relatives</h2>
+          <p class="world-topic">Calqué sur tes 3 pages de cours : virgules, signes, +/−, PPCM, entier×fraction &amp; décomposition !</p>
+          <ul class="world-tags">
+            <li>Quotients égaux</li>
+            <li>+ / − / PPCM</li>
+            <li>Simplifier avant ×</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-ctrl_fractions">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-ctrl_fractions" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">🎯 Viser le 20/20 !</button>
+        </article>
+
         <!-- ==================== MONDES PHYSIQUE-CHIMIE ==================== -->
         <article class="world-card theme-pc-elec" data-world="pc_elec" data-subject="physics">
           <div class="world-card-top">
@@ -1077,7 +1104,8 @@
       </div>
 
       <div class="modal-tabs" id="dojo-topic-tabs">
-        <button class="tab-btn active" data-course="pc_elec">⚡ Électricité</button>
+        <button class="tab-btn active" data-course="ctrl_fractions">🎯 Contrôle Fractions</button>
+        <button class="tab-btn" data-course="pc_elec">⚡ Électricité</button>
         <button class="tab-btn" data-course="pc_chimie">🧪 Chimie</button>
         <button class="tab-btn" data-course="pc_mouv">🚀 Vitesse/Son</button>
         <button class="tab-btn" data-course="fr_objets">🥷 COD/COI</button>

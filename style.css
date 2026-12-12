@@ -825,6 +825,7 @@ button, .world-card {
 .theme-pc-elec   { --card-accent: #eab308; }
 .theme-pc-chimie { --card-accent: #4ade80; }
 .theme-pc-mouv   { --card-accent: #06b6d4; }
+.theme-ctrl      { --card-accent: #facc15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.22); border-color: rgba(250, 204, 21, 0.55); }
 
 .new-tag {
   font-size: 0.65rem;

@@ -3,6 +3,62 @@
 
 const MathLessons = (() => {
   const COURSES = {
+    ctrl_fractions: {
+      id: 'ctrl_fractions',
+      title: '🎯 Dojo Spécial Contrôle : Fractions Relatives (I + II + III)',
+      subtitle: 'Tous les tuyaux 20/20 basés exactement sur ton cahier de cours !',
+      steps: [
+        {
+          badge: 'PARTIE I • QUOTIENTS ÉGAUX & SIGNES',
+          title: 'Enlever les virgules, simplifier & placer le signe (−)',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Virgules → Entiers :</strong> multiplie en haut et en bas par 10 ou 100 → <code>7,1 / 2,87 = 710 / 287</code>.</li>
+              <li><strong>Simplifier :</strong> divise le haut et le bas par le même nombre → <code>-35 / 56 = (-35÷7)/(56÷7) = -5/8</code>.</li>
+              <li><strong>Signes :</strong> <code>(-a)/b = a/(-b) = -(a/b)</code> et <code>(-a)/(-b) = +a/b</code> !</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'PARTIE II • ADDITIONS & SOUSTRACTIONS',
+          title: 'Même dénominateur + Astuce PPCM + Entier ± Fraction',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Même dénominateur :</strong> garde le bas, calcule le haut → <code>(-4)/7 − (-5)/7 = (-4 + 5)/7 = 1/7</code>.</li>
+              <li><strong>Dénominateurs différents (PPCM) :</strong> pour <code>14/9 − 7/6</code>, prends <code>18</code> → <code>28/18 − 21/18 = 7/18</code>.</li>
+              <li><strong>Entier + Fraction :</strong> <code>2 + 1/7 = 2/1 + 1/7 = 14/7 + 1/7 = 15/7</code>.</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'PARTIE III • MULTIPLICATIONS DE FRACTIONS',
+          title: 'Haut × Haut, Bas × Bas & Entier × Fraction',
+          body: `
+            <div class="lesson-big-formula">(a/b) × (c/d) = (a×c)/(b×d) &nbsp;•&nbsp; a × (c/d) = (a×c)/d</div>
+            <ul class="lesson-steps-list">
+              <li><code>(-5/7) × (3/4) = -15/28</code></li>
+              <li><code>-2 × (-8/9) = (-2 × (-8)) / 9 = +16/9</code> (⚠️ on ne multiplie PAS le 9 par -2 !).</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'LE TUYAU 20/20 • EXEMPLE H DU CAHIER',
+          title: 'Décomposer et BARRER avant de multiplier !',
+          body: `
+            <p>Ne calcule JAMAIS <code>36 × 72</code> ! Décompose avec les tables et barre les nombres identiques en haut et en bas :</p>
+            <div class="lesson-big-formula">(36/63) × (72/48) = (6×<s>6</s>×<s>8</s>×<s>9</s>) / (7×<s>9</s>×<s>6</s>×<s>8</s>) = 6/7</div>
+          `,
+          check: {
+            question: 'Mini-test (type Exemple G) : Combien vaut −2 × (−8/9) ?',
+            options: ['16/9 (car (−2)×(−8) = +16 et on garde 9)', '−16/9', '16/18'],
+            correctIndex: 0,
+            okMsg: '20/20 ! Deux signes (−) donnent (+) et seul le numérateur est multiplié par −2 → 16/9 !',
+            retryMsg: 'Attention ! (−2) × (−8) = +16, et le dénominateur 9 ne bouge pas → 16/9.'
+          }
+        }
+      ]
+    },
+
     pythagore: {
       id: 'pythagore',
       title: '⛏️ Dojo Pythagore (Minecraft)',
