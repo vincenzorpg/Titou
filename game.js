@@ -806,6 +806,42 @@
     }
   }
 
+  function playEnemyCounterAttack() {
+    const stage = $('battle-stage');
+    const pSprite = $('player-sprite');
+    const eSprite = $('enemy-sprite');
+    const beam = $('battle-beam');
+    const dmgLayer = $('floating-dmg-layer');
+
+    eSprite.classList.remove('lunge-enemy');
+    void eSprite.offsetWidth;
+    eSprite.classList.add('lunge-enemy');
+
+    beam.className = 'battle-fx-beam';
+    void beam.offsetWidth;
+    beam.classList.add('fire-enemy');
+
+    setTimeout(() => {
+      pSprite.classList.remove('player-hit');
+      void pSprite.offsetWidth;
+      pSprite.classList.add('player-hit');
+
+      stage.classList.remove('stage-shake');
+      void stage.offsetWidth;
+      stage.classList.add('stage-shake');
+
+      const pop = document.createElement('div');
+      pop.className = 'dmg-pop player-dmg';
+      pop.textContent = session && session.playerHp <= 0 ? '💀 K.O. !' : '-1 ❤️ !';
+      dmgLayer.appendChild(pop);
+      setTimeout(() => pop.remove(), 980);
+
+      if (session && session.playerHp <= 0) {
+        pSprite.classList.add('ko');
+      }
+    }, 150);
+  }
+
   function updatePlayerBattleAura() {
     const pSprite = $('player-sprite');
     if (!pSprite) return;
@@ -860,6 +896,9 @@
       ultCharge: 0, // 0..3
       xpEarned: 0,
       gemsEarned: 0,
+      playerMaxHp: 3,
+      playerHp: 3,
+      defeated: false,
       enemyHp: 100,
       answered: false,
       hintUsed: false,
@@ -871,6 +910,7 @@
     $('enemy-name').textContent = enemy.name;
     $('enemy-sprite').innerHTML = BossArt.get(enemy.art);
     $('enemy-sprite').classList.remove('ko');
+    $('player-sprite').classList.remove('ko');
     $('battle-action-text').textContent = 'VS';
     $('battle-beam').className = 'battle-fx-beam';
     $('floating-dmg-layer').innerHTML = '';
@@ -920,6 +960,21 @@
   function updateBattleBars() {
     $('enemy-hp-fill').style.width = `${Math.max(0, session.enemyHp)}%`;
     $('enemy-hp-text').textContent = Math.max(0, Math.round(session.enemyHp));
+
+    // Barre de PV et cœurs du joueur (3 PV max → 3 erreurs = K.O. !)
+    const pHp = Math.max(0, session.playerHp ?? 3);
+    const pMax = session.playerMaxHp || 3;
+    const pPct = Math.round((pHp / pMax) * 100);
+    const pFill = $('player-hp-fill');
+    if (pFill) {
+      pFill.style.width = `${pPct}%`;
+      pFill.classList.toggle('danger', pHp <= 1);
+    }
+    const heartsEl = $('player-hearts');
+    if (heartsEl) {
+      heartsEl.textContent = '❤️'.repeat(pHp) + '🖤'.repeat(Math.max(0, pMax - pHp));
+    }
+
     $('ult-fill').style.width = `${Math.min(100, Math.round((session.ultCharge / 3) * 100))}%`;
     $('live-combo').textContent = session.combo;
     const comboPill = $('combo-pill');
@@ -1130,22 +1185,31 @@
     } else {
       session.combo = 0;
       session.ultCharge = 0;
+      session.playerHp = Math.max(0, (session.playerHp ?? 3) - 1);
+      if (session.playerHp <= 0) session.defeated = true;
       session.results.push('wrong');
       SoundFX.wrong();
+      playEnemyCounterAttack();
 
       const card = $('question-card');
       card.classList.remove('shake');
       void card.offsetWidth;
       card.classList.add('shake');
 
-      $('battle-action-text').textContent = userVal === '__TIMEOUT__' ? '⏱️ TEMPS ÉCOULÉ' : '🛡️ BLOQUÉ !';
+      $('battle-action-text').textContent = session.defeated
+        ? '💀 K.O. !'
+        : userVal === '__TIMEOUT__'
+        ? '⏱️ -1 ❤️'
+        : '💥 -1 ❤️ !';
 
       fbBox.classList.add('is-wrong');
       fbBadge.textContent =
         userVal === '__TIMEOUT__'
-          ? `⏱️ Temps écoulé ! La réponse était : ${q.answer}`
-          : `❌ Pas tout à fait ! Réponse : ${q.answer}`;
-      fbXp.textContent = 'Continue, tu vas l’avoir !';
+          ? `⏱️ Temps écoulé ! Réponse : ${q.answer}`
+          : `❌ Touché par le boss ! Réponse : ${q.answer}`;
+      fbXp.textContent = session.defeated
+        ? '💀 0 PV restants — K.O. !'
+        : `❤️ ${session.playerHp} PV restant${session.playerHp > 1 ? 's' : ''}`;
       fbExplain.innerHTML = q.explain;
       $('btn-feedback-course').classList.remove('hidden');
     }
@@ -1157,8 +1221,11 @@
     updateBattleBars();
     renderProgressDots();
 
-    $('btn-next').textContent =
-      session.index === QUEST_LENGTH - 1 ? '🏆 Voir mon résultat →' : 'Défi suivant →';
+    $('btn-next').textContent = session.defeated
+      ? '💀 Voir le bilan (K.O.) →'
+      : session.index === QUEST_LENGTH - 1
+      ? '🏆 Voir mon résultat →'
+      : 'Défi suivant →';
     fbBox.classList.remove('hidden');
     // Assurer que le bouton "Défi suivant" est immédiatement visible même sur très petit écran
     setTimeout(() => {
@@ -1168,6 +1235,10 @@
 
   function nextQuestion() {
     SoundFX.click();
+    if (session.defeated) {
+      finishQuest();
+      return;
+    }
     if (session.index < QUEST_LENGTH - 1) {
       session.index++;
       renderCurrentQuestion();
@@ -1181,24 +1252,25 @@
     stopTimer();
     const oldLevel = getLevelInfo(profile.xp).level;
 
+    const isKO = !!session.defeated;
     profile.xp += session.xpEarned;
     profile.gems += session.gemsEarned;
-    profile.questsCompleted = (profile.questsCompleted || 0) + 1;
-    const switchGained = calcSwitchReward(session.score, session.worldLvl);
+    if (!isKO) profile.questsCompleted = (profile.questsCompleted || 0) + 1;
+    const switchGained = isKO ? 0 : calcSwitchReward(session.score, session.worldLvl);
     profile.switchMinutesEarned = (profile.switchMinutesEarned || 0) + switchGained;
     if (session.maxCombo > profile.bestCombo) profile.bestCombo = session.maxCombo;
 
-    // Progression progressive automatique (Palier 1 → Palier 10) si score >= 6/8 !
+    // Progression progressive automatique (Palier 1 → Palier 10) si victoire (non K.O.) et score >= 6/8 !
     let leveledUpWorld = false;
     if (!profile.worldLevels) profile.worldLevels = defaultWorldLevels();
     const curUnlockedLvl = profile.worldLevels[session.world] || 1;
-    if (session.score >= 6 && session.worldLvl >= curUnlockedLvl && curUnlockedLvl < 10) {
+    if (!isKO && session.score >= 6 && session.worldLvl >= curUnlockedLvl && curUnlockedLvl < 10) {
       profile.worldLevels[session.world] = curUnlockedLvl + 1;
       leveledUpWorld = true;
     }
 
-    // Calcul des étoiles
-    const stars = session.score >= 7 ? 3 : session.score >= 5 ? 2 : session.score >= 3 ? 1 : 0;
+    // Calcul des étoiles (0 étoile si K.O.)
+    const stars = isKO ? 0 : session.score >= 7 ? 3 : session.score >= 5 ? 2 : session.score >= 3 ? 1 : 0;
     if (stars > (profile.stars[session.world] || 0)) {
       profile.stars[session.world] = stars;
     }
@@ -1250,7 +1322,9 @@
     renderHUD();
 
     const newInfo = getLevelInfo(profile.xp);
-    if (newInfo.level > oldLevel) {
+    if (isKO) {
+      SoundFX.wrong();
+    } else if (newInfo.level > oldLevel) {
       SoundFX.levelUp();
       triggerSpeedLines();
       showSlashBanner(
@@ -1265,17 +1339,20 @@
     } else {
       SoundFX.victory();
     }
-    spawnParticles('#facc15', 45);
+    if (!isKO) spawnParticles('#facc15', 45);
 
     // Remplir l'écran résultat
-    $('result-trophy').textContent = stars === 3 ? '🏆' : stars === 2 ? '⚔️' : '💪';
-    $('result-title').textContent =
-      session.score === QUEST_LENGTH
-        ? 'SANS-FAUTE LÉGENDAIRE !'
-        : stars >= 2
-        ? 'QUÊTE RÉUSSIE !'
-        : 'BON ENTRAÎNEMENT !';
-    $('result-subtitle').textContent = leveledUpWorld
+    $('result-trophy').textContent = isKO ? '💀' : stars === 3 ? '🏆' : stars === 2 ? '⚔️' : '💪';
+    $('result-title').textContent = isKO
+      ? 'K.O. ! LE BOSS A GAGNÉ !'
+      : session.score === QUEST_LENGTH
+      ? 'SANS-FAUTE LÉGENDAIRE !'
+      : stars >= 2
+      ? 'QUÊTE RÉUSSIE !'
+      : 'BON ENTRAÎNEMENT !';
+    $('result-subtitle').textContent = isKO
+      ? `${session.enemy.name} t’a mis K.O. après 3 erreurs ! Repasse par le Dojo et prends ta revanche !`
+      : leveledUpWorld
       ? `Bravo ${profile.name} ! Tu débloques le Palier ${profile.worldLevels[session.world]} / 10 (difficulté supérieure) !`
       : stars === 3
       ? `Même Saitama serait impressionné, ${profile.name} !`
@@ -1285,7 +1362,11 @@
 
     $('result-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     $('res-score').textContent = `${session.score} / ${QUEST_LENGTH}`;
-    $('res-switch').textContent = switchGained > 0 ? `+${switchGained} min 🎮` : '0 min (vise ≥ 5/8 !)';
+    $('res-switch').textContent = isKO
+      ? '0 min (K.O. — prends ta revanche !)'
+      : switchGained > 0
+      ? `+${switchGained} min 🎮`
+      : '0 min (vise ≥ 5/8 !)';
     $('res-xp').textContent = `+${session.xpEarned} XP`;
     $('res-gems').textContent = `+${session.gemsEarned} 💎`;
     $('res-combo').textContent = `🔥 x${session.maxCombo}`;
@@ -1303,10 +1384,12 @@
 
     // Boutons fin de niveau : Rejouer ce palier OU Passer au palier suivant
     const maxUnlocked = profile.worldLevels[session.world] || 1;
-    const canGoNext = session.worldLvl < 10 && maxUnlocked > session.worldLvl;
+    const canGoNext = !isKO && session.worldLvl < 10 && maxUnlocked > session.worldLvl;
     const nextBtn = $('btn-next-level');
     const replayBtn = $('btn-replay');
-    replayBtn.textContent = `🔄 Rejouer le Palier ${session.worldLvl}`;
+    replayBtn.textContent = isKO
+      ? `⚔️ Prendre ma Revanche (Palier ${session.worldLvl})`
+      : `🔄 Rejouer le Palier ${session.worldLvl}`;
     if (canGoNext) {
       nextBtn.textContent = `⬆️ Passer au Palier ${session.worldLvl + 1} →`;
       nextBtn.classList.remove('hidden');
