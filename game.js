@@ -685,7 +685,8 @@
   function showScreen(name) {
     Object.values(screens).forEach((s) => s.classList.remove('active'));
     screens[name].classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.body.classList.toggle('in-game', name === 'game');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   // ==================== MISE À JOUR HUD ====================
@@ -870,6 +871,9 @@
     $('enemy-name').textContent = enemy.name;
     $('enemy-sprite').innerHTML = BossArt.get(enemy.art);
     $('enemy-sprite').classList.remove('ko');
+    $('battle-action-text').textContent = 'VS';
+    $('battle-beam').className = 'battle-fx-beam';
+    $('floating-dmg-layer').innerHTML = '';
     updatePlayerBattleAura();
     updateBattleBars();
     renderProgressDots();
@@ -1403,7 +1407,7 @@
   }
 
   function closeModal(id) {
-    $(id).classList.add('hidden');
+    if (id && $(id)) $(id).classList.add('hidden');
   }
 
   function renderBadgesModal() {
@@ -2244,7 +2248,14 @@
       if (act === 'eq') {
         if (!expr) return;
         try {
-          const hist = `${expr} =`;
+          let displayExpr = expr;
+          let openC = 0;
+          for (const ch of displayExpr) {
+            if (ch === '(') openC++;
+            else if (ch === ')') openC--;
+          }
+          if (openC > 0) displayExpr += ')'.repeat(openC);
+          const hist = `${displayExpr} =`;
           const res = safeEval(expr);
           lastResult = res;
           expr = fmtCalc(res);

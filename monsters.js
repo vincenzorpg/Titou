@@ -180,7 +180,7 @@ const BossArt = (() => {
       <svg viewBox="0 0 100 100" role="img" aria-label="Garou le Chasseur">
         <circle cx="50" cy="50" r="46" fill="#ef4444" opacity="0.28"/>
         <!-- Cheveux argentés pointus -->
-        <polygon points="18,48 10,16 34,26 50,6 66,26 90,16 82,48 Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="18,48 10,16 34,26 50,6 66,26 90,16 82,48" fill="#e2e8f0" stroke="#0f172a" stroke-width="2.5"/>
         <path d="M28,44 Q50,36 72,44 L68,76 Q50,86 32,76 Z" fill="#fde6c4" stroke="#0f172a" stroke-width="2.5"/>
         <polygon points="33,52 46,56 35,60" fill="#ef4444"/>
         <polygon points="67,52 54,56 65,60" fill="#ef4444"/>
@@ -191,7 +191,7 @@ const BossArt = (() => {
       <svg viewBox="0 0 100 100" role="img" aria-label="Seigneur Boros">
         <circle cx="50" cy="50" r="46" fill="#38bdf8" opacity="0.32"/>
         <!-- Cheveux d'énergie rose/violet -->
-        <polygon points="16,44 10,16 32,26 50,4 68,26 90,16 84,44 Z" fill="#f472b6" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="16,44 10,16 32,26 50,4 68,26 90,16 84,44" fill="#f472b6" stroke="#0f172a" stroke-width="2.5"/>
         <path d="M24,40 Q50,30 76,40 L72,76 Q50,88 28,76 Z" fill="#1e3a8a" stroke="#facc15" stroke-width="3"/>
         <!-- Grand œil cyclopéen lumineux -->
         <ellipse cx="50" cy="54" rx="16" ry="11" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
@@ -239,7 +239,7 @@ const BossArt = (() => {
     sukuna: `
       <svg viewBox="0 0 100 100" role="img" aria-label="Sukuna">
         <circle cx="50" cy="50" r="46" fill="#ef4444" opacity="0.28"/>
-        <polygon points="18,46 12,18 34,26 50,8 66,26 88,18 82,46 Z" fill="#fda4af" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="18,46 12,18 34,26 50,8 66,26 88,18 82,46" fill="#fda4af" stroke="#0f172a" stroke-width="2.5"/>
         <path d="M28,42 Q50,34 72,42 L68,78 Q50,88 32,78 Z" fill="#fde6c4" stroke="#0f172a" stroke-width="2.5"/>
         <!-- Marques maudites -->
         <path d="M32,44 L44,48 M68,44 L56,48 M34,62 L44,60 M66,62 L56,60" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
