@@ -5,60 +5,70 @@ const MathLessons = (() => {
   const COURSES = {
     fr_styles: {
       id: 'fr_styles',
-      title: '🌌 Dojo Français : Les Figures de Style (Star Wars & Mangas)',
-      subtitle: 'Retenir les 12 figures de style en rigolant pour cartonner au contrôle !',
+      title: '🌌 Dojo Français : Les 18 Figures de Style (Star Wars & Mangas)',
+      subtitle: 'Toutes les figures de ton contrôle expliquées simplement en 5 étapes !',
       steps: [
         {
-          badge: 'ÉTAPE 1 / 4 • ANALOGIE',
-          title: 'Comparaison vs Métaphore vs Personnification',
+          badge: 'ÉTAPE 1 / 5 • ANALOGIE (1 à 4)',
+          title: 'Comparaison, Métaphore, Personnification & Allégorie',
           body: `
             <ul class="lesson-steps-list">
-              <li><strong>Comparaison (AVEC outil) :</strong> <code>comme, tel, pareil à, aussi... que</code>.<br>Ex : <em>Dark Vador respire <u>comme</u> un aspirateur bouché.</em></li>
-              <li><strong>Métaphore (SANS outil) :</strong> image directe !<br>Ex : <em>L’estomac de Luffy est un trou noir.</em></li>
-              <li><strong>Personnification :</strong> un objet/animal agit comme un humain.<br>Ex : <em>Le sabre laser ronronnait de plaisir.</em></li>
+              <li><strong>Comparaison (AVEC outil) :</strong> <code>comme, tel, aussi...que</code> (<em>Vador respire comme un aspirateur</em>).</li>
+              <li><strong>Métaphore (SANS outil) :</strong> image directe (<em>L’estomac de Luffy est un trou noir</em>).</li>
+              <li><strong>Personnification :</strong> attitude humaine donnée à un <strong>objet/animal</strong> (<em>Le sabre ronronnait de plaisir</em>).</li>
+              <li><strong>Allégorie :</strong> une <strong>idée abstraite</strong> (Peur, Victoire, Justice) représentée comme un personnage concret !</li>
             </ul>
           `
         },
         {
-          badge: 'ÉTAPE 2 / 4 • INSISTANCE & EXAGÉRATION',
-          title: 'Hyperbole, Énumération, Gradation & Anaphore',
+          badge: 'ÉTAPE 2 / 5 • SUBSTITUTION (5 à 6)',
+          title: 'Périphrase & Métonymie',
           body: `
             <ul class="lesson-steps-list">
-              <li><strong>Hyperbole :</strong> énorme exagération (<em>dix milliards de tonnes de viande !</em>).</li>
-              <li><strong>Énumération :</strong> simple liste d’éléments.</li>
-              <li><strong>Gradation :</strong> liste qui <strong>monte en intensité</strong> (<em>murmure, grogne, hurle, explose !</em>).</li>
-              <li><strong>Anaphore :</strong> même mot répété au <strong>DÉBUT</strong> de plusieurs phrases (<em>Un coup... Un coup... Un coup...</em>).</li>
+              <li><strong>Périphrase :</strong> remplacer un mot par une longue description (<em>le seigneur noir au casque qui respire fort</em> = Dark Vador).</li>
+              <li><strong>Métonymie :</strong> remplacer un mot par un autre qui lui est <strong>lié</strong> (<em>boire trois tonneaux</em> = le contenu ; <em>tout Konoha applaudit</em> = les habitants).</li>
             </ul>
           `
         },
         {
-          badge: 'ÉTAPE 3 / 4 • OPPOSITION',
-          title: 'Ne plus jamais confondre Antithèse et Oxymore !',
+          badge: 'ÉTAPE 3 / 5 • AMPLIFICATION & ATTÉNUATION (7 à 11)',
+          title: 'Hyperbole, Gradation, Accumulation, Euphémisme & Litote',
           body: `
-            <div class="lesson-compare">
-              <div><strong>Antithèse</strong><br>Contraires SÉPARÉS<br><code>Yoda est minuscule mais gigantesque</code></div>
-              <div class="lesson-vs">VS</div>
-              <div><strong>Oxymore</strong><br>Contraires COLLÉS<br><code>un silence assourdissant</code></div>
-            </div>
-            <div class="lesson-rule">🎯 <strong>Astuce :</strong> S’ils se touchent → <strong>Oxymore</strong> ! S’il y a des mots entre eux → <strong>Antithèse</strong> !</div>
+            <ul class="lesson-steps-list">
+              <li><strong>Hyperbole :</strong> énorme exagération (<em>dix milliards de tonnes de viande</em>).</li>
+              <li><strong>Accumulation :</strong> longue liste d’éléments ≠ <strong>Gradation :</strong> liste qui <strong>monte en intensité</strong> (<em>murmure, grogne, hurle, explose !</em>).</li>
+              <li><strong>Euphémisme :</strong> adoucir une réalité brutale (<em>un léger incident technique</em>).</li>
+              <li><strong>Litote :</strong> dire moins pour suggérer plus (<em>Sangoku n’est pas faible</em> = il est surpuissant !).</li>
+            </ul>
           `
         },
         {
-          badge: 'ÉTAPE 4 / 4 • PÉRIPHRASE, LITOTE, EUPHÉMISME & MINI-TEST',
-          title: 'Les 3 figures « niveau Maître Jedi »',
+          badge: 'ÉTAPE 4 / 5 • OPPOSITION & CONSTRUCTION (12 à 16)',
+          title: 'Antithèse, Oxymore, Anaphore, Parallélisme & Chiasme',
           body: `
             <ul class="lesson-steps-list">
-              <li><strong>Périphrase :</strong> remplacer un nom par une description (<em>le héros chauve à la cape blanche</em> = Saitama).</li>
-              <li><strong>Litote :</strong> dire moins pour suggérer plus (<em>Sangoku n’est pas faible</em> = il est ultra fort).</li>
-              <li><strong>Euphémisme :</strong> adoucir une réalité brutale (<em>l’Étoile de la Mort a eu un petit souci technique</em>).</li>
+              <li><strong>Antithèse</strong> (contraires séparés) ≠ <strong>Oxymore</strong> (contraires <strong>collés</strong> : <em>silence assourdissant</em>).</li>
+              <li><strong>Anaphore :</strong> répétition au <strong>DÉBUT</strong> de plusieurs phrases (<em>Un coup... Un coup...</em>).</li>
+              <li><strong>Parallélisme :</strong> même structure répétée (<code>A-B / A’-B’</code> : <em>Vador maîtrise la colère, Luke maîtrise l’espoir</em>).</li>
+              <li><strong>Chiasme :</strong> structure croisée en <strong>miroir</strong> (<code>A-B / B-A</code> : <em>manger pour combattre, combattre pour manger</em>).</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 5 / 5 • IRONIE (17 à 18) & MINI-TEST',
+          title: 'Antiphrase & Prétérition',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Antiphrase :</strong> dire le <strong>contraire</strong> de ce qu’on pense par ironie (<em>Bravo Jar Jar, quel génie d’avoir cassé le vaisseau !</em>).</li>
+              <li><strong>Prétérition :</strong> dire qu’on ne va <strong>pas</strong> parler d’une chose… tout en la disant quand même (<em>Je ne parlerai même pas de la fois où Zoro s’est perdu…</em>).</li>
             </ul>
           `,
           check: {
-            question: 'Mini-test : « Un silence assourdissant régna quand Saitama rata les soldes. » Quelle est cette figure ?',
-            options: ['Oxymore (2 contraires collés côte à côte)', 'Antithèse', 'Comparaison'],
+            question: 'Mini-test : « Il faut manger pour combattre, et non combattre pour manger ! » Quelle figure est-ce ?',
+            options: ['Chiasme (structure croisée en miroir A-B / B-A)', 'Oxymore', 'Prétérition'],
             correctIndex: 0,
-            okMsg: 'Que la Force soit avec toi ! « silence » et « assourdissant » sont collés → Oxymore !',
-            retryMsg: 'Regarde bien : « silence » et « assourdissant » sont deux contraires COLLÉS côte à côte → Oxymore !'
+            okMsg: 'Maître Jedi ! Manger-Combattre / Combattre-Manger (A-B / B-A) = Chiasme !',
+            retryMsg: 'Regarde le miroir : « manger → combattre » puis « combattre → manger » (A-B / B-A) → Chiasme !'
           }
         }
       ]

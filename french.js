@@ -113,104 +113,147 @@ const FrenchGen = (() => {
     { tier: 3, fn: 'CC de But', s: 'Elle cache son trésor [[dans l’intention de le garder secret]].', hint: '« dans l’intention de » = objectif !', exp: 'Exprime clairement l’objectif visé → <strong>CC de But</strong>.' }
   ];
 
-  // ==================== BANQUE FIGURES DE STYLE (4ÈME • STAR WARS & MANGAS) ====================
+  // ==================== BANQUE DES 18 FIGURES DE STYLE (STAR WARS & MANGAS) ====================
   const STYLE_ITEMS = [
-    // --- COMPARAISON (avec outil de comparaison : comme, tel, aussi...que, pareil à, ressembler à) ---
-    { tier: 1, fn: 'Comparaison', s: 'Dark Vador respire [[comme un aspirateur bouché]] en fin de vie.', hint: 'Repère le mot-outil « comme » qui relie deux éléments !', exp: 'Présence de l’outil de comparaison <strong>« comme »</strong> → c’est une <strong>Comparaison</strong> !' },
-    { tier: 1, fn: 'Comparaison', s: 'Saitama est [[aussi chauve qu’une boule de billard]] fraîchement polie.', hint: 'Regarde « aussi ... que » : c’est un outil de comparaison !', exp: 'On compare Saitama à une boule de billard avec l’outil <strong>« aussi ... que »</strong> → <strong>Comparaison</strong>.' },
-    { tier: 1, fn: 'Comparaison', s: 'Tel un ninja invisible, Zoro disparaît dès qu’il faut lire une carte.', hint: 'Le mot « Tel » sert à comparer deux choses !', exp: 'L’outil <strong>« Tel »</strong> introduit une <strong>Comparaison</strong>.' },
-    { tier: 2, fn: 'Comparaison', s: 'Le rire de Luffy ressemble à celui d’une mouette qui a trouvé des frites.', hint: '« ressemble à » est un verbe outil de comparaison !', exp: 'Le verbe <strong>« ressemble à »</strong> est un outil de comparaison → <strong>Comparaison</strong>.' },
+    // 1. COMPARAISON (avec outil)
+    { fn: 'Comparaison', s: 'Dark Vador respire [[comme un aspirateur bouché]] en fin de vie.', hint: 'Repère le mot-outil « comme » qui relie deux éléments !', exp: 'Présence de l’outil de comparaison <strong>« comme »</strong> → <strong>Comparaison</strong> !' },
+    { fn: 'Comparaison', s: 'Saitama est [[aussi chauve qu’une boule de billard]] fraîchement polie.', hint: 'Regarde « aussi ... que » : c’est un outil de comparaison !', exp: 'Outil <strong>« aussi ... que »</strong> → <strong>Comparaison</strong>.' },
+    { fn: 'Comparaison', s: '[[Tel un ninja invisible]], Zoro disparaît dès qu’il faut lire une carte.', hint: 'Le mot « Tel » est un outil de comparaison !', exp: 'L’outil <strong>« Tel »</strong> introduit une <strong>Comparaison</strong>.' },
 
-    // --- MÉTAPHORE (comparaison SANS outil de comparaison !) ---
-    { tier: 1, fn: 'Métaphore', s: 'L’estomac de Luffy est [[un trou noir sans fond]].', hint: 'On compare son estomac à un trou noir, mais y a-t-il « comme » ? NON !', exp: 'Comparaison directe <strong>sans mot-outil</strong> (pas de « comme ») → <strong>Métaphore</strong> !' },
-    { tier: 1, fn: 'Métaphore', s: 'Maître Yoda est [[un petit haricot vert]] rempli de sagesse.', hint: 'Est-ce qu’il y a un outil de comparaison (comme/tel) ? Non, c’est direct !', exp: 'On identifie directement Yoda à un haricot vert, sans outil → <strong>Métaphore</strong>.' },
-    { tier: 1, fn: 'Métaphore', s: 'La tête de Saitama est [[un phare]] qui éblouit les monstres la nuit.', hint: 'Image directe sans « comme » ni « tel » !', exp: 'Comparaison directe sans outil de comparaison → <strong>Métaphore</strong>.' },
-    { tier: 2, fn: 'Métaphore', s: 'Sous le casque de Dark Vador couve [[un volcan de colère]].', hint: 'La colère est directement transformée en volcan, sans « comme » !', exp: 'Image sans outil de comparaison → <strong>Métaphore</strong>.' },
+    // 2. MÉTAPHORE (sans outil)
+    { fn: 'Métaphore', s: 'L’estomac de Luffy est [[un trou noir sans fond]].', hint: 'On compare son estomac à un trou noir, mais y a-t-il « comme » ? NON !', exp: 'Comparaison directe <strong>sans mot-outil</strong> → <strong>Métaphore</strong> !' },
+    { fn: 'Métaphore', s: 'Maître Yoda est [[un petit haricot vert]] rempli de sagesse.', hint: 'Image directe sans « comme » ni « tel » !', exp: 'Identification directe sans outil de comparaison → <strong>Métaphore</strong>.' },
+    { fn: 'Métaphore', s: 'Sous le casque de Dark Vador couve [[un volcan de colère]].', hint: 'La colère devient directement un volcan, sans mot-outil.', exp: 'Comparaison sans outil → <strong>Métaphore</strong>.' },
 
-    // --- PERSONNIFICATION (caractère humain donné à un objet / animal / élément) ---
-    { tier: 1, fn: 'Personnification', s: '[[Le sabre laser de Luke ronronnait de plaisir]] avant le duel.', hint: 'Un sabre laser est un objet : peut-il vraiment ressentir du plaisir ?', exp: 'On donne un comportement vivant/humain à un objet (le sabre) → <strong>Personnification</strong> !' },
-    { tier: 1, fn: 'Personnification', s: '[[La pioche en diamant de Steve suppliait]] pour qu’on la laisse dormir.', hint: 'Une pioche peut-elle supplier comme un humain ?', exp: 'On fait parler/supplier un objet inanimé → <strong>Personnification</strong>.' },
-    { tier: 1, fn: 'Personnification', s: '[[Le Faucon Millenium toussait et râlait]] à chaque décollage.', hint: 'Un vaisseau spatial qui râle comme un humain !', exp: 'On attribue des attitudes humaines au vaisseau → <strong>Personnification</strong>.' },
-    { tier: 2, fn: 'Personnification', s: '[[La Pokéball refusait obstinément]] de rester fermée face à Mewtwo.', hint: 'Un objet peut-il « refuser obstinément » comme une personne ?', exp: 'Comportement volontaire humain prêté à un objet → <strong>Personnification</strong>.' },
+    // 3. PERSONNIFICATION (caractère humain donné à un objet/animal)
+    { fn: 'Personnification', s: '[[Le sabre laser de Luke ronronnait de plaisir]] avant le duel.', hint: 'Un sabre laser est un objet : peut-il ressentir du plaisir ?', exp: 'On donne un sentiment humain à un objet → <strong>Personnification</strong> !' },
+    { fn: 'Personnification', s: '[[La pioche en diamant de Steve suppliait]] pour qu’on la laisse dormir.', hint: 'Une pioche qui supplie comme une personne !', exp: 'Comportement humain attribué à un objet inanimé → <strong>Personnification</strong>.' },
+    { fn: 'Personnification', s: '[[Le Faucon Millenium toussait et râlait]] à chaque décollage.', hint: 'Un vaisseau qui râle comme un humain !', exp: 'Attitudes humaines prêtées à un vaisseau → <strong>Personnification</strong>.' },
 
-    // --- HYPERBOLE (exagération énorme !) ---
-    { tier: 1, fn: 'Hyperbole', s: 'Luffy a englouti [[dix milliards de tonnes de viande]] avant le dessert.', hint: 'Dix milliards de tonnes ?! C’est une énorme exagération !', exp: 'Exagération volontairement impossible pour faire rire ou impressionner → <strong>Hyperbole</strong> !' },
-    { tier: 1, fn: 'Hyperbole', s: 'En ratant les promos du supermarché, Saitama a [[pleuré des océans entiers]].', hint: 'Pleurer des océans entiers : on exagère à fond !', exp: 'Exagération démesurée → <strong>Hyperbole</strong>.' },
-    { tier: 1, fn: 'Hyperbole', s: 'Jar Jar Binks a [[fait trembler l’univers entier]] en trébuchant sur un caillou.', hint: 'Tout l’univers qui tremble pour un caillou = grosse exagération !', exp: 'Exagération extrême → <strong>Hyperbole</strong>.' },
-    { tier: 2, fn: 'Hyperbole', s: 'Titou a [[attendu mille ans]] que son contrôle de français soit corrigé.', hint: 'Mille ans pour une copie = exagération !', exp: 'Exagération forte de la durée → <strong>Hyperbole</strong>.' },
+    // 4. ALLÉGORIE (représenter une idée abstraite sous les traits d'un personnage concret)
+    { fn: 'Allégorie', s: '[[La Peur elle-même, vêtue de son manteau gris, s’enfuit en courant]] devant Saitama !', hint: 'La « Peur » est une IDÉE ABSTRAITE (avec majuscule) transformée en personnage concret !', exp: 'Une <strong>idée abstraite</strong> (la Peur) représentée comme un personnage concret → <strong>Allégorie</strong> !' },
+    { fn: 'Allégorie', s: '[[La Victoire, couronnée d’or, tendit la main]] à Sangoku sur le ring.', hint: 'La « Victoire » (idée abstraite) apparaît comme une déesse couronnée !', exp: 'Représentation concrète d’une <strong>idée abstraite</strong> (la Victoire) → <strong>Allégorie</strong>.' },
+    { fn: 'Allégorie', s: 'Sur l’Étoile de la Mort, [[la Justice aux yeux bandés tient sa balance]] face à l’Empire.', hint: 'La « Justice » (idée abstraite) représentée avec sa balance et son bandeau !', exp: 'Image concrète et symbolique d’une <strong>idée abstraite</strong> → <strong>Allégorie</strong>.' },
 
-    // --- ÉNUMÉRATION (liste d'éléments à la suite) ---
-    { tier: 2, fn: 'Énumération', s: 'Dans son sac, Titou a mis [[des Pokéballs, un sabre laser, une pioche, trois mangas et un sandwich écrasé]].', hint: 'On fait une liste d’objets à la suite, sans montée d’intensité !', exp: 'Liste de plusieurs éléments juxtaposés → <strong>Énumération</strong>.' },
-    { tier: 2, fn: 'Énumération', s: 'Sur l’Étoile de la Mort, on croise [[des droïdes, des Stormtroopers, des officiers et des souris-robots]].', hint: 'C’est une simple liste de personnages !', exp: 'Suite de termes listés sans progression d’intensité → <strong>Énumération</strong>.' },
+    // 5. PÉRIPHRASE (remplacer un mot par une expression qui le décrit)
+    { fn: 'Périphrase', s: '[[Le seigneur noir au casque qui respire fort]] entra dans la salle.', hint: 'On remplace « Dark Vador » par une expression qui le décrit !', exp: 'Remplacer un nom simple (Dark Vador) par une expression descriptive → <strong>Périphrase</strong> !' },
+    { fn: 'Périphrase', s: '[[Le héros chauve à la cape blanche]] a encore sauvé la ville en pyjama.', hint: 'On décrit Saitama sans prononcer son nom !', exp: 'Expression qui remplace un mot simple (Saitama) → <strong>Périphrase</strong>.' },
+    { fn: 'Périphrase', s: '[[La petite créature jaune électrique]] refusa d’entrer dans sa Pokéball.', hint: 'Qui est décrit sans dire son nom ? Pikachu !', exp: 'Désignation par une formule descriptive → <strong>Périphrase</strong>.' },
 
-    // --- GRADATION (liste qui MONTE ou DESCEND en intensité !) ---
-    { tier: 2, fn: 'Gradation', s: 'Sangoku [[s’énerve, crie, rugit et pulvérise la planète]] !', hint: 'Regarde l’intensité : ça monte de plus en plus fort !', exp: 'Les termes s’enchaînent du moins fort au plus fort (intensité croissante) → <strong>Gradation</strong> !' },
-    { tier: 2, fn: 'Gradation', s: 'Chewbacca [[murmure, grogne, hurle et fait exploser les vitres]] du vaisseau !', hint: 'Du murmure jusqu’à l’explosion : l’intensité augmente à chaque mot !', exp: 'Suite de termes de plus en plus intenses → <strong>Gradation</strong> (et pas simple énumération).' },
-    { tier: 3, fn: 'Gradation', s: 'Face à Saitama, le monstre [[hésite, recule, panique et s’évanouit]].', hint: 'La peur grandit étape par étape !', exp: 'Progression croissante de la peur → <strong>Gradation</strong>.' },
+    // 6. MÉTONYMIE (remplacer un mot par un autre qui lui est logiquement lié)
+    { fn: 'Métonymie', s: 'Luffy a bu [[trois tonneaux entiers]] avant le combat !', hint: 'Il ne mange pas le bois du tonneau, mais ce qu’il y a DEDANS (contenant pour le contenu) !', exp: 'On désigne le contenu par le contenant (« trois tonneaux ») → <strong>Métonymie</strong> !' },
+    { fn: 'Métonymie', s: '[[Tout Konoha]] a applaudi la victoire de Naruto.', hint: 'Ce ne sont pas les murs du village qui applaudissent, mais ses HABITANTS (lieu pour les habitants) !', exp: 'Le lieu (« Konoha ») remplace ses habitants → <strong>Métonymie</strong>.' },
+    { fn: 'Métonymie', s: '[[Un sabre laser rouge]] entra dans le couloir en respirant bruyamment.', hint: 'On désigne le combattant (Dark Vador) par son arme !', exp: 'L’objet (« un sabre laser ») désigne la personne qui le porte → <strong>Métonymie</strong>.' },
 
-    // --- ANAPHORE (répétition au DÉBUT de plusieurs phrases ou membres de phrase) ---
-    { tier: 2, fn: 'Anaphore', s: '[[Un coup]] pour le monstre. [[Un coup]] pour le boss. [[Un coup]] pour rentrer faire les courses.', hint: 'Regarde les mots répétés au tout DÉBUT de chaque phrase !', exp: 'Répétition du même groupe (« Un coup ») en <strong>début</strong> de phrases → <strong>Anaphore</strong> !' },
-    { tier: 2, fn: 'Anaphore', s: '[[Que la Force]] guide ton sabre, [[que la Force]] éclaire ta copie, [[que la Force]] t’évite le hors-sujet !', hint: 'Même formule répétée au début de chaque morceau !', exp: 'Répétition en tête de propositions (« Que la Force ») → <strong>Anaphore</strong>.' },
-    { tier: 3, fn: 'Anaphore', s: '[[Je veux]] devenir Hokage, [[je veux]] protéger le village, [[je veux]] manger des ramens !', hint: '« Je veux » revient au début de chaque partie !', exp: 'Répétition du même début de phrase → <strong>Anaphore</strong>.' },
+    // 7. HYPERBOLE (énorme exagération)
+    { fn: 'Hyperbole', s: 'Luffy a englouti [[dix milliards de tonnes de viande]] avant le dessert.', hint: 'Dix milliards de tonnes = énorme exagération !', exp: 'Exagération volontairement impossible → <strong>Hyperbole</strong> !' },
+    { fn: 'Hyperbole', s: 'En ratant les promos, Saitama a [[pleuré des océans entiers]].', hint: 'Pleurer des océans = exagération géante !', exp: 'Exagération démesurée → <strong>Hyperbole</strong>.' },
+    { fn: 'Hyperbole', s: 'Jar Jar Binks a [[fait exploser l’univers entier]] en trébuchant sur un caillou.', hint: 'L’univers entier pour un caillou = grosse exagération !', exp: 'Exagération extrême → <strong>Hyperbole</strong>.' },
 
-    // --- ANTITHÈSE (deux idées contraires dans la même phrase, SÉPARÉES) ---
-    { tier: 2, fn: 'Antithèse', s: 'Maître Yoda est [[minuscule]] par la taille, mais [[gigantesque]] par la puissance.', hint: 'Deux mots contraires (minuscule / gigantesque) séparés dans la phrase !', exp: 'Opposition de deux termes contraires <strong>séparés</strong> dans la phrase → <strong>Antithèse</strong> (attention : s’ils étaient collés, ce serait un oxymore !).' },
-    { tier: 2, fn: 'Antithèse', s: 'Dark Vador choisit [[l’obscurité]] tandis que Luke combat pour [[la lumière]].', hint: 'Obscurité vs Lumière : deux contraires opposés dans la phrase.', exp: 'Deux notions opposées mises en contraste dans la même phrase → <strong>Antithèse</strong>.' },
-    { tier: 3, fn: 'Antithèse', s: 'Saitama a un visage [[ennuyé]] au milieu d’un combat [[explosif]].', hint: 'Deux idées contraires placées dans deux morceaux différents de la phrase.', exp: 'Opposition entre « ennuyé » et « explosif » séparés dans la phrase → <strong>Antithèse</strong>.' },
+    // 8. GRADATION (liste qui monte ou descend en intensité)
+    { fn: 'Gradation', s: 'Sangoku [[s’énerve, crie, rugit et pulvérise la planète]] !', hint: 'L’intensité monte de plus en plus fort à chaque verbe !', exp: 'Termes rangés par <strong>intensité croissante</strong> → <strong>Gradation</strong> !' },
+    { fn: 'Gradation', s: 'Chewbacca [[murmure, grogne, hurle et fait exploser les vitres]] du vaisseau !', hint: 'Du murmure à l’explosion : ça monte étape par étape !', exp: 'Suite d’éléments de plus en plus forts → <strong>Gradation</strong>.' },
+    { fn: 'Gradation', s: 'Face à Saitama, le monstre [[hésite, recule, panique et s’évanouit]].', hint: 'La peur augmente crescendo !', exp: 'Progression croissante de la peur → <strong>Gradation</strong>.' },
 
-    // --- OXYMORE (deux mots contraires COLLÉS côte à côte !) ---
-    { tier: 2, fn: 'Oxymore', s: 'Un [[silence assourdissant]] régna quand Saitama rata les soldes.', hint: '« silence » + « assourdissant » : deux contraires COLLÉS l’un à l’autre !', exp: 'Deux mots de sens contraires <strong>collés côte à côte</strong> → <strong>Oxymore</strong> !' },
-    { tier: 2, fn: 'Oxymore', s: 'Guts admire la [[douce brutalité]] de son énorme épée Dragon Slayer.', hint: '« douce » et « brutalité » sont juste à côté !', exp: 'Alliance de deux contraires directement collés → <strong>Oxymore</strong>.' },
-    { tier: 3, fn: 'Oxymore', s: 'Dark Vador dégage une [[obscure clarté]] dans le couloir du vaisseau.', hint: '« obscure » + « clarté » collés ensemble !', exp: 'Deux termes opposés juxtaposés (collés) → <strong>Oxymore</strong> (et pas antithèse).' },
+    // 9. ACCUMULATION (longue liste / empilement d'éléments sans ordre d'intensité)
+    { fn: 'Accumulation', s: 'Dans son sac, Titou a entassé [[des Pokéballs, un sabre laser, une pioche, trois mangas, des dés et un sandwich]].', hint: 'On empile une longue liste d’objets à la suite (sans montée d’intensité) !', exp: 'Empilement / longue liste d’éléments à la suite → <strong>Accumulation</strong> !' },
+    { fn: 'Accumulation', s: 'Sur l’Étoile de la Mort, on croise [[des droïdes, des Stormtroopers, des officiers, des techniciens et des souris-robots]].', hint: 'On accumule une série de personnages en liste !', exp: 'Suite abondante d’éléments de même nature → <strong>Accumulation</strong>.' },
 
-    // --- PÉRIPHRASE (remplacer un mot simple par une expression qui le décrit) ---
-    { tier: 3, fn: 'Périphrase', s: '[[Le seigneur noir au casque qui respire fort]] entra dans la salle.', hint: 'On remplace « Dark Vador » par une longue expression qui le décrit !', exp: 'On désigne Dark Vador par une expression descriptive sans dire son nom → <strong>Périphrase</strong> !' },
-    { tier: 3, fn: 'Périphrase', s: '[[Le héros chauve à la cape blanche]] a encore sauvé la ville en pyjama.', hint: 'Qui est « le héros chauve à la cape blanche » ? Saitama !', exp: 'Remplacer un nom simple (Saitama) par une expression qui le définit → <strong>Périphrase</strong>.' },
-    { tier: 3, fn: 'Périphrase', s: '[[La petite créature jaune électrique]] refusa d’entrer dans sa Pokéball.', hint: 'On décrit Pikachu sans prononcer son nom !', exp: 'Remplacer « Pikachu » par un groupe descriptif → <strong>Périphrase</strong>.' },
+    // 10. EUPHÉMISME (adoucir une réalité brutale ou triste)
+    { fn: 'Euphémisme', s: 'L’Étoile de la Mort a subi [[un léger incident technique]]… (elle vient d’exploser !)', hint: 'On adoucit une catastrophe énorme avec des mots très gentils !', exp: 'Adoucir une réalité brutale (l’explosion) → <strong>Euphémisme</strong> !' },
+    { fn: 'Euphémisme', s: 'Après le Serious Punch de Saitama, le monstre [[nous a quittés]].', hint: '« nous a quittés » adoucit le mot « est mort / détruit » !', exp: 'Formule adoucie pour éviter un terme brutal → <strong>Euphémisme</strong>.' },
 
-    // --- LITOTE (dire MOINS pour faire entendre PLUS ! Souvent avec "ne ... pas") ---
-    { tier: 3, fn: 'Litote', s: 'En Super Saiyan 6, Sangoku [[n’est pas franchement faible]]…', hint: 'Dire « il n’est pas faible » pour faire comprendre qu’il est HYPER fort !', exp: 'Dire <strong>moins</strong> (« pas faible ») pour suggérer <strong>beaucoup plus</strong> (surpuissant) → <strong>Litote</strong> !' },
-    { tier: 3, fn: 'Litote', s: 'Après avoir mangé 50 sushis, Ronflex [[n’a pas vraiment faim]].', hint: 'On minimise (« pas vraiment faim ») alors qu’il est explosé de nourriture !', exp: 'Formule atténuée pour suggérer une réalité beaucoup plus forte → <strong>Litote</strong>.' },
+    // 11. LITOTE (dire MOINS pour faire entendre PLUS)
+    { fn: 'Litote', s: 'En Super Saiyan 6, Sangoku [[n’est pas franchement faible]]…', hint: 'On dit « pas faible » pour faire entendre qu’il est SURPUISSANT !', exp: 'Dire <strong>moins</strong> pour suggérer <strong>beaucoup plus</strong> → <strong>Litote</strong> !' },
+    { fn: 'Litote', s: 'Après 50 bols de ramens, Naruto [[n’a pas vraiment faim]].', hint: 'On minimise (« pas vraiment faim ») alors qu’il est plein à craquer !', exp: 'Expression atténuée pour suggérer bien plus → <strong>Litote</strong>.' },
 
-    // --- EUPHÉMISME (adoucir une réalité brutale, violente ou triste) ---
-    { tier: 3, fn: 'Euphémisme', s: 'L’Étoile de la Mort a subi [[un léger incident technique]]… (elle vient d’exploser !)', hint: 'On adoucit une catastrophe énorme pour la rendre moins choquante !', exp: 'Adoucir une réalité brutale (l’explosion) avec des mots gentils → <strong>Euphémisme</strong> !' },
-    { tier: 3, fn: 'Euphémisme', s: 'Après le Serious Punch de Saitama, le monstre [[nous a quittés]].', hint: '« nous a quittés » adoucit le fait qu’il a été pulvérisé !', exp: 'Formule adoucie pour éviter de dire « est mort / a été détruit » → <strong>Euphémisme</strong>.' }
+    // 12. ANTITHÈSE (2 idées contraires SÉPARÉES dans la phrase)
+    { fn: 'Antithèse', s: 'Maître Yoda est [[minuscule]] par la taille, mais [[gigantesque]] par la puissance.', hint: 'Deux contraires (minuscule / gigantesque) SÉPARÉS dans la phrase !', exp: 'Opposition de deux contraires <strong>séparés</strong> → <strong>Antithèse</strong> !' },
+    { fn: 'Antithèse', s: 'Dark Vador choisit [[l’obscurité]] tandis que Luke combat pour [[la lumière]].', hint: 'Obscurité vs Lumière : deux notions opposées séparées dans la phrase.', exp: 'Contraste entre deux termes opposés séparés → <strong>Antithèse</strong>.' },
+
+    // 13. OXYMORE (2 mots contraires COLLÉS côte à côte)
+    { fn: 'Oxymore', s: 'Un [[silence assourdissant]] régna quand Saitama rata les soldes.', hint: '« silence » + « assourdissant » : deux contraires COLLÉS l’un à l’autre !', exp: 'Deux mots contraires <strong>collés côte à côte</strong> → <strong>Oxymore</strong> !' },
+    { fn: 'Oxymore', s: 'Guts admire la [[douce brutalité]] de son épée Dragon Slayer.', hint: '« douce » et « brutalité » se touchent directement !', exp: 'Alliance de deux contraires collés → <strong>Oxymore</strong>.' },
+
+    // 14. ANAPHORE (répétition au DÉBUT de plusieurs phrases/propositions)
+    { fn: 'Anaphore', s: '[[Un coup]] pour le monstre. [[Un coup]] pour le boss. [[Un coup]] pour rentrer faire les courses.', hint: 'Regarde les mots répétés au tout DÉBUT de chaque phrase !', exp: 'Répétition du même groupe en <strong>début</strong> de phrases → <strong>Anaphore</strong> !' },
+    { fn: 'Anaphore', s: '[[Que la Force]] guide ton sabre, [[que la Force]] éclaire ta copie, [[que la Force]] t’évite le hors-sujet !', hint: 'Même formule répétée au début de chaque partie !', exp: 'Répétition en tête de propositions → <strong>Anaphore</strong>.' },
+
+    // 15. PARALLÉLISME (même construction grammaticale répétée dans deux morceaux)
+    { fn: 'Parallélisme', s: '[[Dark Vador maîtrise la colère, Luke maîtrise l’espoir.]]', hint: 'Regarde la construction identique : Sujet + « maîtrise » + Nom / Sujet + « maîtrise » + Nom !', exp: 'Deux morceaux bâtis sur la <strong>même structure grammaticale</strong> (A-B / A’-B’) → <strong>Parallélisme</strong> !' },
+    { fn: 'Parallélisme', s: '[[Saitama donne un coup, le monstre fait un vol plané.]]', hint: 'Même rythme et même construction symétrique dans les deux moitiés (Sujet + Verbe + COD) !', exp: 'Reprise de la même structure syntaxique → <strong>Parallélisme</strong>.' },
+
+    // 16. CHIASME (structure croisée en miroir A-B / B-A)
+    { fn: 'Chiasme', s: '[[Il faut manger pour combattre, et non combattre pour manger]], Luffy !', hint: 'Regarde l’ordre croisé en miroir : « manger → combattre » puis « combattre → manger » (A-B / B-A) !', exp: 'Construction croisée en miroir <strong>A-B / B-A</strong> → <strong>Chiasme</strong> !' },
+    { fn: 'Chiasme', s: '[[Un sabre bleu pour le Jedi, pour le Sith un sabre rouge !]]', hint: 'Ordre inversé en miroir : « Sabre → Jedi » puis « Sith → Sabre » (A-B / B-A) !', exp: 'Structure symétrique croisée (en X : A-B / B-A) → <strong>Chiasme</strong>.' },
+
+    // 17. ANTIPHRASE (dire le CONTRAIRE de ce qu'on pense — ironie !)
+    { fn: 'Antiphrase', s: '[[Bravo Jar Jar Binks, quel immense génie tactique]] d’avoir cassé le vaisseau !', hint: 'On le félicite alors qu’il vient de faire une énorme bêtise : c’est de l’IRONIE !', exp: 'Dire le <strong>contraire</strong> de ce que l’on pense par ironie → <strong>Antiphrase</strong> !' },
+    { fn: 'Antiphrase', s: '[[Génial, Zoro a encore pris la direction opposée, quel GPS infaillible !]]', hint: 'On dit « GPS infaillible » alors qu’il se perd tout le temps !', exp: 'Ironie qui dit l’exact inverse de la réalité → <strong>Antiphrase</strong>.' },
+
+    // 18. PRÉTÉRITION (dire qu'on ne va PAS parler de quelque chose... tout en le disant quand même !)
+    { fn: 'Prétérition', s: '[[Je ne parlerai même pas de la fois où Zoro s’est perdu]] dans un couloir tout droit…', hint: 'On annonce qu’on ne va PAS en parler… et on en parle juste après !', exp: 'Feindre de passer sous silence une chose <strong>tout en la disant</strong> → <strong>Prétérition</strong> !' },
+    { fn: 'Prétérition', s: '[[Inutile de rappeler que les Stormtroopers ratent absolument tous leurs tirs !]]', hint: 'En disant « Inutile de rappeler que… », on vient justement de le rappeler !', exp: 'Prétendre ne pas vouloir dire quelque chose alors qu’on le dit → <strong>Prétérition</strong>.' }
   ];
 
-  // ==================== BRIEFINGS PÉDAGOGIQUES AVANT CHAQUE PALIER ====================
+  // ==================== BRIEFINGS PÉDAGOGIQUES CRESCENDO AVANT CHAQUE PALIER ====================
   function getBriefing(world, level) {
     if (world === 'fr_styles') {
-      if (level <= 3) {
+      if (level <= 2) {
         return {
-          title: `🌌 Briefing Palier ${level}/10 : Les 4 Figures de Style indispensables`,
+          title: `🌌 Palier ${level}/10 — Figures d’Analogie (1 à 4 / 18)`,
           bullets: [
-            '<strong>Comparaison</strong> : rapproche 2 éléments <strong>AVEC un outil</strong> (<code>comme, tel, aussi...que, ressembler à</code>). Ex : <em>Vador respire <u>comme</u> un aspirateur.</em>',
-            '<strong>Métaphore</strong> : rapproche 2 éléments <strong>SANS outil</strong> ! Ex : <em>Yoda est un petit haricot vert.</em>',
-            '<strong>Personnification</strong> : donne une attitude humaine à un objet/animal (<em>Le sabre ronronnait de plaisir</em>).',
-            '<strong>Hyperbole</strong> : exagération géante (<em>dix milliards de tonnes de viande</em>) !'
+            '<strong>Comparaison</strong> : rapproche 2 éléments <strong>AVEC un outil</strong> (<code>comme, tel, aussi...que</code>). Ex : <em>Vador respire <u>comme</u> un aspirateur.</em>',
+            '<strong>Métaphore</strong> : rapproche 2 éléments <strong>SANS outil</strong>. Ex : <em>L’estomac de Luffy est un trou noir.</em>',
+            '<strong>Personnification</strong> : donne une attitude humaine à un <strong>objet / animal</strong> (<em>Le sabre ronronnait de plaisir</em>).',
+            '<strong>Allégorie</strong> : représente une <strong>idée abstraite</strong> (la Peur, la Victoire, la Justice) comme un personnage concret !'
           ],
-          tip: '💡 Astuce Jedi : cherche d’abord « comme / tel / pareil à » → s’il est là = Comparaison, sinon = Métaphore !'
+          tip: '💡 Astuce : Objet humain = Personnification • Idée abstraite en personnage = Allégorie !'
+        };
+      }
+      if (level <= 4) {
+        return {
+          title: `🌌 Palier ${level}/10 — Substitution : Périphrase & Métonymie (5 à 6 / 18)`,
+          bullets: [
+            '<strong>Périphrase</strong> : remplace un nom simple par une <strong>expression descriptive</strong> (<em>le seigneur noir au casque qui respire fort</em> = Dark Vador).',
+            '<strong>Métonymie</strong> : remplace un mot par un autre mot qui lui est <strong>logiquement lié</strong> : le contenant pour le contenu (<em>boire trois tonneaux</em>), le lieu pour les habitants (<em>tout Konoha applaudit</em>), ou l’arme pour le guerrier (<em>un sabre rouge entra</em>) !',
+            '<em>(+ révision des 4 premières figures : Comparaison, Métaphore, Personnification, Allégorie !)</em>'
+          ],
+          tip: '🎯 Périphrase = longue description • Métonymie = un mot lié (contenant, lieu, objet) !'
         };
       }
       if (level <= 6) {
         return {
-          title: `🌌 Briefing Palier ${level}/10 : Insistance & Oppositions`,
+          title: `🌌 Palier ${level}/10 — Amplification & Atténuation (7 à 11 / 18)`,
           bullets: [
-            '<strong>Énumération</strong> (simple liste) ≠ <strong>Gradation</strong> (liste qui <strong>monte ou descend</strong> en intensité : <em>murmure, grogne, hurle, explose !</em>).',
-            '<strong>Anaphore</strong> : répétition du même mot au <strong>DÉBUT</strong> de plusieurs phrases (<em>Un coup... Un coup... Un coup...</em>).',
-            '<strong>Antithèse</strong> (2 contraires <strong>séparés</strong> : <em>minuscule... mais gigantesque</em>) ≠ <strong>Oxymore</strong> (2 contraires <strong>COLLÉS</strong> : <em>silence assourdissant</em>) !'
+            '<strong>Hyperbole</strong> : énorme exagération (<em>dix milliards de tonnes de viande</em>).',
+            '<strong>Accumulation</strong> : longue liste d’éléments empilés ≠ <strong>Gradation</strong> : liste qui <strong>monte en intensité</strong> (<em>murmure, grogne, hurle, explose !</em>).',
+            '<strong>Euphémisme</strong> : <strong>adoucir</strong> une réalité brutale (<em>un léger incident technique</em> = explosion totale).',
+            '<strong>Litote</strong> : dire <strong>moins</strong> pour faire entendre <strong>plus</strong> (<em>Sangoku n’est pas faible</em> = il est surpuissant !).'
           ],
-          tip: '⚡ Piège du contrôle : contraires COLLÉS = Oxymore • contraires SÉPARÉS = Antithèse !'
+          tip: '⚡ Euphémisme = adoucir un choc • Litote = minimiser pour suggérer beaucoup plus !'
+        };
+      }
+      if (level <= 8) {
+        return {
+          title: `🔥 Palier ${level}/10 — Opposition & Construction (12 à 16 / 18)`,
+          bullets: [
+            '<strong>Antithèse</strong> (2 contraires <strong>séparés</strong> : <em>minuscule... mais gigantesque</em>) ≠ <strong>Oxymore</strong> (2 contraires <strong>COLLÉS</strong> : <em>silence assourdissant</em>).',
+            '<strong>Anaphore</strong> : répétition du même mot au <strong>DÉBUT</strong> de plusieurs phrases (<em>Un coup... Un coup...</em>).',
+            '<strong>Parallélisme</strong> : même structure grammaticale répétée (<code>A-B / A’-B’</code> : <em>Vador maîtrise la colère, Luke maîtrise l’espoir</em>).',
+            '<strong>Chiasme</strong> : structure croisée en <strong>miroir</strong> (<code>A-B / B-A</code> : <em>manger pour combattre, combattre pour manger</em>) !'
+          ],
+          tip: '🧠 Parallélisme = même ordre (AB / AB) • Chiasme = ordre croisé en miroir (AB / BA) !'
         };
       }
       return {
-        title: `🔥 Briefing Maître Jedi (Palier ${level}/10) : Les 12 Figures + Pièges !`,
+        title: `👑 BOSS FINAL (Palier ${level}/10) — Antiphrase, Prétérition & Les 18 Figures !`,
         bullets: [
-          '<strong>Périphrase</strong> : remplacer un nom par une description (<em>le seigneur noir au casque qui respire fort</em> = Dark Vador).',
-          '<strong>Litote</strong> : dire <strong>moins</strong> pour faire entendre <strong>plus</strong> (<em>Sangoku n’est pas faible</em> = il est surpuissant !).',
-          '<strong>Euphémisme</strong> : <strong>adoucir</strong> une réalité brutale/triste (<em>un léger incident technique</em> = explosion totale !).'
+          '<strong>Antiphrase</strong> : dire le <strong>CONTRAIRE</strong> de ce qu’on pense (ironie : <em>Bravo Jar Jar, quel génie d’avoir cassé le vaisseau !</em>).',
+          '<strong>Prétérition</strong> : dire qu’on ne va <strong>PAS</strong> parler de quelque chose… tout en le disant quand même (<em>Je ne parlerai même pas de la fois où Zoro s’est perdu…</em>) !',
+          '<strong>Défi ultime :</strong> toutes les <strong>18 figures de style</strong> de ton contrôle sont maintenant mélangées !'
         ],
-        tip: '🏆 Avec ces 12 figures en poche, tu vas pulvériser le contrôle de français !'
+        tip: '🏆 Si tu maîtrises les Paliers 9 et 10, tu es paré pour le 20/20 au contrôle !'
       };
     }
 
@@ -318,18 +361,24 @@ const FrenchGen = (() => {
     'CC de Cause': ['CC de Conséquence', 'CC de But', 'CC de Moyen'],
     'CC de Conséquence': ['CC de Cause', 'CC de But', 'CC de Manière'],
     'CC de But': ['CC de Cause', 'CC de Conséquence', 'COI'],
-    'Comparaison': ['Métaphore', 'Hyperbole', 'Personnification'],
-    'Métaphore': ['Comparaison', 'Personnification', 'Périphrase'],
-    'Personnification': ['Métaphore', 'Hyperbole', 'Comparaison'],
-    'Hyperbole': ['Gradation', 'Métaphore', 'Litote'],
-    'Énumération': ['Gradation', 'Anaphore', 'Hyperbole'],
-    'Gradation': ['Énumération', 'Hyperbole', 'Anaphore'],
-    'Anaphore': ['Énumération', 'Gradation', 'Antithèse'],
-    'Antithèse': ['Oxymore', 'Comparaison', 'Anaphore'],
-    'Oxymore': ['Antithèse', 'Métaphore', 'Hyperbole'],
-    'Périphrase': ['Métaphore', 'Euphémisme', 'Personnification'],
-    'Litote': ['Euphémisme', 'Hyperbole', 'Antithèse'],
-    'Euphémisme': ['Litote', 'Périphrase', 'Oxymore']
+    'Comparaison': ['Métaphore', 'Allégorie', 'Personnification'],
+    'Métaphore': ['Comparaison', 'Allégorie', 'Périphrase'],
+    'Personnification': ['Allégorie', 'Métaphore', 'Comparaison'],
+    'Allégorie': ['Personnification', 'Métaphore', 'Périphrase'],
+    'Périphrase': ['Métonymie', 'Métaphore', 'Euphémisme'],
+    'Métonymie': ['Périphrase', 'Métaphore', 'Personnification'],
+    'Hyperbole': ['Gradation', 'Accumulation', 'Litote'],
+    'Gradation': ['Accumulation', 'Hyperbole', 'Anaphore'],
+    'Accumulation': ['Gradation', 'Anaphore', 'Hyperbole'],
+    'Euphémisme': ['Litote', 'Antiphrase', 'Périphrase'],
+    'Litote': ['Euphémisme', 'Antiphrase', 'Hyperbole'],
+    'Antithèse': ['Oxymore', 'Chiasme', 'Parallélisme'],
+    'Oxymore': ['Antithèse', 'Métaphore', 'Antiphrase'],
+    'Anaphore': ['Parallélisme', 'Accumulation', 'Gradation'],
+    'Parallélisme': ['Chiasme', 'Anaphore', 'Antithèse'],
+    'Chiasme': ['Parallélisme', 'Antithèse', 'Oxymore'],
+    'Antiphrase': ['Litote', 'Euphémisme', 'Prétérition'],
+    'Prétérition': ['Antiphrase', 'Litote', 'Euphémisme']
   };
 
   function makeChoices(correctFn, poolFns) {
@@ -389,21 +438,34 @@ const FrenchGen = (() => {
     let poolFns;
 
     if (world === 'fr_styles') {
-      const t1Fns = ['Comparaison', 'Métaphore', 'Personnification', 'Hyperbole'];
-      const t2Fns = [...t1Fns, 'Énumération', 'Gradation', 'Anaphore', 'Antithèse', 'Oxymore'];
-      const t3Fns = [...t2Fns, 'Périphrase', 'Litote', 'Euphémisme'];
-      if (lvl <= 3) {
-        source = STYLE_ITEMS.filter((it) => t1Fns.includes(it.fn));
-        poolFns = t1Fns;
+      const g1 = ['Comparaison', 'Métaphore', 'Personnification', 'Allégorie'];
+      const g2 = ['Périphrase', 'Métonymie'];
+      const g3 = ['Hyperbole', 'Gradation', 'Accumulation', 'Euphémisme', 'Litote'];
+      const g4 = ['Antithèse', 'Oxymore', 'Anaphore', 'Parallélisme', 'Chiasme'];
+      const g5 = ['Antiphrase', 'Prétérition'];
+
+      if (lvl <= 2) {
+        poolFns = g1;
+        source = STYLE_ITEMS.filter((it) => g1.includes(it.fn));
+      } else if (lvl <= 4) {
+        poolFns = [...g1, ...g2];
+        const focus = STYLE_ITEMS.filter((it) => g2.includes(it.fn));
+        const prev = STYLE_ITEMS.filter((it) => g1.includes(it.fn));
+        source = [...focus, ...focus, ...prev];
       } else if (lvl <= 6) {
-        const midFns = ['Énumération', 'Gradation', 'Anaphore', 'Antithèse', 'Oxymore'];
-        const midItems = STYLE_ITEMS.filter((it) => midFns.includes(it.fn));
-        const baseItems = STYLE_ITEMS.filter((it) => t1Fns.includes(it.fn));
-        source = [...midItems, ...midItems, ...baseItems];
-        poolFns = t2Fns;
+        poolFns = [...g1, ...g2, ...g3];
+        const focus = STYLE_ITEMS.filter((it) => g3.includes(it.fn));
+        const prev = STYLE_ITEMS.filter((it) => [...g1, ...g2].includes(it.fn));
+        source = [...focus, ...focus, ...prev];
+      } else if (lvl <= 8) {
+        poolFns = [...g1, ...g2, ...g3, ...g4];
+        const focus = STYLE_ITEMS.filter((it) => g4.includes(it.fn));
+        const prev = STYLE_ITEMS.filter((it) => [...g1, ...g2, ...g3].includes(it.fn));
+        source = [...focus, ...focus, ...prev];
       } else {
-        source = STYLE_ITEMS;
-        poolFns = t3Fns;
+        poolFns = [...g1, ...g2, ...g3, ...g4, ...g5];
+        const focus = STYLE_ITEMS.filter((it) => g5.includes(it.fn));
+        source = lvl === 9 ? [...focus, ...focus, ...STYLE_ITEMS] : STYLE_ITEMS;
       }
     } else if (world === 'fr_objets') {
       source = OBJ_ITEMS.filter((it) => it.tier <= maxTier);
