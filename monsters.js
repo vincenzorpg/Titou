@@ -325,6 +325,50 @@ const BossArt = (() => {
         <circle cx="50" cy="50" r="24" fill="#090d16" stroke="#38bdf8" stroke-width="3"/>
         <polygon points="38,46 48,50 40,54" fill="#facc15"/>
         <polygon points="62,46 52,50 60,54" fill="#facc15"/>
+      </svg>`,
+
+    stormtrooper: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Stormtrooper">
+        <circle cx="50" cy="50" r="46" fill="#94a3b8" opacity="0.22"/>
+        <path d="M24,42 Q50,12 76,42 L80,74 Q50,88 20,74 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+        <rect x="24" y="40" width="52" height="5" fill="#0f172a"/>
+        <!-- Visière noire -->
+        <polygon points="28,48 47,50 44,58 30,56" fill="#0f172a"/>
+        <polygon points="72,48 53,50 56,58 70,56" fill="#0f172a"/>
+        <!-- Grille bouche -->
+        <polygon points="38,72 50,62 62,72" fill="#0f172a"/>
+        <circle cx="28" cy="72" r="4" fill="#334155"/>
+        <circle cx="72" cy="72" r="4" fill="#334155"/>
+      </svg>`,
+
+    darthmaul: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Dark Maul">
+        <circle cx="50" cy="50" r="46" fill="#dc2626" opacity="0.3"/>
+        <!-- Cornes -->
+        <polygon points="30,26 24,10 38,22" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="50,20 50,4 56,20" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="70,26 76,10 62,22" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+        <ellipse cx="50" cy="54" rx="28" ry="34" fill="#dc2626" stroke="#0f172a" stroke-width="3"/>
+        <!-- Tatouages noirs -->
+        <path d="M26,44 L74,44 M34,26 L44,54 M66,26 L56,54 M34,74 L66,74" stroke="#0f172a" stroke-width="4"/>
+        <!-- Yeux Sith jaunes -->
+        <polygon points="32,48 46,52 34,56" fill="#facc15"/>
+        <polygon points="68,48 54,52 66,56" fill="#facc15"/>
+      </svg>`,
+
+    darthvader: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Dark Vador">
+        <circle cx="50" cy="50" r="46" fill="#ef4444" opacity="0.26"/>
+        <!-- Casque emblématique noir -->
+        <path d="M28,36 Q50,10 72,36 L84,78 L66,86 L50,82 L34,86 L16,78 Z" fill="#111827" stroke="#ef4444" stroke-width="3"/>
+        <line x1="50" y1="16" x2="50" y2="54" stroke="#475569" stroke-width="3"/>
+        <!-- Lentilles sombres -->
+        <polygon points="28,46 47,50 44,58 30,56" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+        <polygon points="72,46 53,50 56,58 70,56" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+        <!-- Respirateur triangulaire -->
+        <polygon points="36,78 50,60 64,78" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="42" y1="74" x2="58" y2="74" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="45" y1="69" x2="55" y2="69" stroke="#94a3b8" stroke-width="2"/>
       </svg>`
   };
 

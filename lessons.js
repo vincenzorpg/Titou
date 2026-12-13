@@ -3,6 +3,67 @@
 
 const MathLessons = (() => {
   const COURSES = {
+    fr_styles: {
+      id: 'fr_styles',
+      title: '🌌 Dojo Français : Les Figures de Style (Star Wars & Mangas)',
+      subtitle: 'Retenir les 12 figures de style en rigolant pour cartonner au contrôle !',
+      steps: [
+        {
+          badge: 'ÉTAPE 1 / 4 • ANALOGIE',
+          title: 'Comparaison vs Métaphore vs Personnification',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Comparaison (AVEC outil) :</strong> <code>comme, tel, pareil à, aussi... que</code>.<br>Ex : <em>Dark Vador respire <u>comme</u> un aspirateur bouché.</em></li>
+              <li><strong>Métaphore (SANS outil) :</strong> image directe !<br>Ex : <em>L’estomac de Luffy est un trou noir.</em></li>
+              <li><strong>Personnification :</strong> un objet/animal agit comme un humain.<br>Ex : <em>Le sabre laser ronronnait de plaisir.</em></li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 2 / 4 • INSISTANCE & EXAGÉRATION',
+          title: 'Hyperbole, Énumération, Gradation & Anaphore',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Hyperbole :</strong> énorme exagération (<em>dix milliards de tonnes de viande !</em>).</li>
+              <li><strong>Énumération :</strong> simple liste d’éléments.</li>
+              <li><strong>Gradation :</strong> liste qui <strong>monte en intensité</strong> (<em>murmure, grogne, hurle, explose !</em>).</li>
+              <li><strong>Anaphore :</strong> même mot répété au <strong>DÉBUT</strong> de plusieurs phrases (<em>Un coup... Un coup... Un coup...</em>).</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 3 / 4 • OPPOSITION',
+          title: 'Ne plus jamais confondre Antithèse et Oxymore !',
+          body: `
+            <div class="lesson-compare">
+              <div><strong>Antithèse</strong><br>Contraires SÉPARÉS<br><code>Yoda est minuscule mais gigantesque</code></div>
+              <div class="lesson-vs">VS</div>
+              <div><strong>Oxymore</strong><br>Contraires COLLÉS<br><code>un silence assourdissant</code></div>
+            </div>
+            <div class="lesson-rule">🎯 <strong>Astuce :</strong> S’ils se touchent → <strong>Oxymore</strong> ! S’il y a des mots entre eux → <strong>Antithèse</strong> !</div>
+          `
+        },
+        {
+          badge: 'ÉTAPE 4 / 4 • PÉRIPHRASE, LITOTE, EUPHÉMISME & MINI-TEST',
+          title: 'Les 3 figures « niveau Maître Jedi »',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>Périphrase :</strong> remplacer un nom par une description (<em>le héros chauve à la cape blanche</em> = Saitama).</li>
+              <li><strong>Litote :</strong> dire moins pour suggérer plus (<em>Sangoku n’est pas faible</em> = il est ultra fort).</li>
+              <li><strong>Euphémisme :</strong> adoucir une réalité brutale (<em>l’Étoile de la Mort a eu un petit souci technique</em>).</li>
+            </ul>
+          `,
+          check: {
+            question: 'Mini-test : « Un silence assourdissant régna quand Saitama rata les soldes. » Quelle est cette figure ?',
+            options: ['Oxymore (2 contraires collés côte à côte)', 'Antithèse', 'Comparaison'],
+            correctIndex: 0,
+            okMsg: 'Que la Force soit avec toi ! « silence » et « assourdissant » sont collés → Oxymore !',
+            retryMsg: 'Regarde bien : « silence » et « assourdissant » sont deux contraires COLLÉS côte à côte → Oxymore !'
+          }
+        }
+      ]
+    },
+
     ctrl_fractions: {
       id: 'ctrl_fractions',
       title: '🎯 Dojo Spécial Contrôle : Fractions Relatives (I + II + III)',

@@ -88,6 +88,7 @@
     { id: 'fr_obj_ok',    icon: '🥷', title: 'Sensei COD & COI',    desc: 'Obtenir 3★ dans COD, COI & Attribut.' },
     { id: 'fr_cc_ok',     icon: '🏴‍☠️', title: 'Roi des 7 CC',        desc: 'Obtenir 3★ dans Les 7 Compl. Circonst.' },
     { id: 'fr_mix_ok',    icon: '📜', title: 'As du Contrôle !',    desc: 'Réussir le Contrôle Blanc Français (≥ 6/8).' },
+    { id: 'fr_style_ok',  icon: '🌌', title: 'Maître Jedi du Style',desc: 'Obtenir 3★ dans Les Figures de Style.' },
     { id: 'pc_elec_ok',   icon: '⚡', title: 'Maître d’Ohm',        desc: 'Obtenir 3★ en Électricité & Loi d’Ohm.' },
     { id: 'pc_chim_ok',   icon: '🧪', title: 'Alchimiste 4ème',     desc: 'Obtenir 3★ en Atomes, Air & Combustions.' },
     { id: 'pc_mouv_ok',   icon: '🚀', title: 'Vitesse Lumière',     desc: 'Obtenir 3★ en Vitesse, Son & Lumière.' },
@@ -112,6 +113,15 @@
   ];
 
   const WORLD_META = {
+    fr_styles: {
+      label: '🌌 Français : Figures de Style',
+      isFrench: true,
+      enemies: [
+        { name: 'Stormtrooper Maladroit', art: 'stormtrooper' },
+        { name: 'Dark Maul des Métaphores', art: 'darthmaul' },
+        { name: 'Dark Vador du Style', art: 'darthvader' }
+      ]
+    },
     ctrl_fractions: {
       label: '🎯 Contrôle Fractions (I-II-III)',
       enemies: [
@@ -238,10 +248,10 @@
 
   const todayKey = () => new Date().toISOString().slice(0, 10);
 
-  const ALL_WORLDS = ['ctrl_fractions', 'pc_elec', 'pc_chimie', 'pc_mouv', 'fr_objets', 'fr_cc', 'fr_mix', 'pythagore', 'relatifs', 'stats', 'fractions', 'rationnels', 'boss'];
+  const ALL_WORLDS = ['fr_styles', 'ctrl_fractions', 'pc_elec', 'pc_chimie', 'pc_mouv', 'fr_objets', 'fr_cc', 'fr_mix', 'pythagore', 'relatifs', 'stats', 'fractions', 'rationnels', 'boss'];
 
   function defaultWorldLevels() {
-    return { ctrl_fractions: 1, pc_elec: 1, pc_chimie: 1, pc_mouv: 1, fr_objets: 1, fr_cc: 1, fr_mix: 1, pythagore: 1, relatifs: 1, stats: 1, fractions: 1, rationnels: 1, boss: 1 };
+    return { fr_styles: 1, ctrl_fractions: 1, pc_elec: 1, pc_chimie: 1, pc_mouv: 1, fr_objets: 1, fr_cc: 1, fr_mix: 1, pythagore: 1, relatifs: 1, stats: 1, fractions: 1, rationnels: 1, boss: 1 };
   }
 
   function defaultProfile(name = 'Titou', id = null) {
@@ -251,7 +261,7 @@
       xp: 0,
       gems: 0,
       bestCombo: 0,
-      stars: { ctrl_fractions: 0, pc_elec: 0, pc_chimie: 0, pc_mouv: 0, fr_objets: 0, fr_cc: 0, fr_mix: 0, pythagore: 0, relatifs: 0, stats: 0, fractions: 0, rationnels: 0, boss: 0 },
+      stars: { fr_styles: 0, ctrl_fractions: 0, pc_elec: 0, pc_chimie: 0, pc_mouv: 0, fr_objets: 0, fr_cc: 0, fr_mix: 0, pythagore: 0, relatifs: 0, stats: 0, fractions: 0, rationnels: 0, boss: 0 },
       worldLevels: defaultWorldLevels(),
       badges: [],
       sound: true,
@@ -1307,6 +1317,7 @@
     if (session.world === 'fr_objets' && stars === 3) unlock('fr_obj_ok');
     if (session.world === 'fr_cc' && stars === 3) unlock('fr_cc_ok');
     if (session.world === 'fr_mix' && session.score >= 6) unlock('fr_mix_ok');
+    if (session.world === 'fr_styles' && stars === 3) unlock('fr_style_ok');
     if (session.world === 'pc_elec' && stars === 3) unlock('pc_elec_ok');
     if (session.world === 'pc_chimie' && stars === 3) unlock('pc_chim_ok');
     if (session.world === 'pc_mouv' && stars === 3) unlock('pc_mouv_ok');
@@ -1584,11 +1595,11 @@
   });
 
   $('btn-briefing-dojo').addEventListener('click', () => {
-    const w = session ? session.world : 'ctrl_fractions';
+    const w = session ? session.world : 'fr_styles';
     const topic =
-      ['ctrl_fractions', 'pc_elec', 'pc_chimie', 'pc_mouv', 'fractions', 'fr_cc', 'fr_objets'].includes(w)
+      ['fr_styles', 'ctrl_fractions', 'pc_elec', 'pc_chimie', 'pc_mouv', 'fractions', 'fr_cc', 'fr_objets'].includes(w)
         ? w
-        : 'ctrl_fractions';
+        : 'fr_styles';
     Dojo.open(topic, true);
   });
 
@@ -2122,7 +2133,7 @@
     return { open, close, setCourse, prev, next };
   })();
 
-  $('btn-open-dojo-menu').addEventListener('click', () => Dojo.open('ctrl_fractions', false));
+  $('btn-open-dojo-menu').addEventListener('click', () => Dojo.open('fr_styles', false));
   $('btn-need-course').addEventListener('click', () => {
     const topic = session && session.questions[session.index] ? session.questions[session.index].topic : 'pythagore';
     Dojo.open(topic, true);

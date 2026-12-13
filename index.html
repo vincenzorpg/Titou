@@ -143,6 +143,36 @@
 
       <!-- Grille des Mondes -->
       <div class="worlds-grid" id="worlds-grid">
+        <!-- ==================== SPÉCIAL CONTRÔLE FRANÇAIS : FIGURES DE STYLE ==================== -->
+        <article class="world-card theme-starwars" data-world="fr_styles" data-subject="french">
+          <div class="world-card-top">
+            <span class="world-badge">🌌 FRANÇAIS • STAR WARS</span>
+            <span class="world-stars" id="stars-fr_styles">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <!-- Sabres laser croisés (bleu & rouge) -->
+              <line x1="22" y1="64" x2="96" y2="14" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+              <line x1="22" y1="64" x2="36" y2="54" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+              <line x1="98" y1="64" x2="24" y2="14" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+              <line x1="98" y1="64" x2="84" y2="54" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+              <text x="60" y="75" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900">12 FIGURES DE STYLE</text>
+            </svg>
+          </div>
+          <h2>Les Figures de Style</h2>
+          <p class="world-topic">Comparaison, métaphore, hyperbole, oxymore… avec Star Wars &amp; mangas rigolos !</p>
+          <ul class="world-tags">
+            <li>Briefing inclus</li>
+            <li>12 figures 4ème</li>
+            <li>Contrôle</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-fr_styles">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-fr_styles" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">🌌 Que la Force soit avec toi !</button>
+        </article>
+
         <!-- ==================== SPÉCIAL CONTRÔLE SEMAINE PROCHAINE ==================== -->
         <article class="world-card theme-ctrl" data-world="ctrl_fractions" data-subject="maths">
           <div class="world-card-top">
@@ -745,7 +775,17 @@
         <!-- Tab Français -->
         <div class="tab-panel" id="g-fr">
           <div class="memo-card">
-            <h3>1. COD, COI &amp; Attribut du sujet (liés au verbe)</h3>
+            <h3>1. Figures de Style (4ème — Star Wars &amp; Mangas)</h3>
+            <ul>
+              <li><strong>Comparaison</strong> (avec outil : <em>comme, tel, aussi...que</em>) ≠ <strong>Métaphore</strong> (sans outil).</li>
+              <li><strong>Personnification</strong> (attitude humaine à un objet) • <strong>Hyperbole</strong> (grosse exagération).</li>
+              <li><strong>Énumération</strong> (liste) ≠ <strong>Gradation</strong> (monte en intensité) • <strong>Anaphore</strong> (répétition au début).</li>
+              <li><strong>Antithèse</strong> (contraires séparés) ≠ <strong>Oxymore</strong> (contraires <strong>collés</strong> : <em>silence assourdissant</em>).</li>
+              <li><strong>Périphrase</strong> (expression descriptive) • <strong>Litote</strong> (dire moins pour suggérer plus) • <strong>Euphémisme</strong> (adoucir).</li>
+            </ul>
+          </div>
+          <div class="memo-card">
+            <h3>2. COD, COI &amp; Attribut du sujet (liés au verbe)</h3>
             <ul>
               <li><strong>COD</strong> : <code>QUI ? / QUOI ?</code> sans préposition (ou pronoms <code>le, la, les, l'</code>).</li>
               <li><strong>COI</strong> : <code>À QUI ? / DE QUOI ?</code> avec <code>à / de</code> (ou pronoms <code>lui, leur, en, y</code>).</li>
@@ -1109,7 +1149,8 @@
       </div>
 
       <div class="modal-tabs" id="dojo-topic-tabs">
-        <button class="tab-btn active" data-course="ctrl_fractions">🎯 Contrôle Fractions</button>
+        <button class="tab-btn active" data-course="fr_styles">🌌 Figures de Style</button>
+        <button class="tab-btn" data-course="ctrl_fractions">🎯 Contrôle Fractions</button>
         <button class="tab-btn" data-course="pc_elec">⚡ Électricité</button>
         <button class="tab-btn" data-course="pc_chimie">🧪 Chimie</button>
         <button class="tab-btn" data-course="pc_mouv">🚀 Vitesse/Son</button>
