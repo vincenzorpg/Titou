@@ -39,7 +39,7 @@
       <div class="brand-badge">⚔️</div>
       <div>
         <div class="brand-title">QUEST 4ÈME <span class="accent">TITOU</span></div>
-        <div class="brand-sub">Maths • Français • Physique-Chimie</div>
+        <div class="brand-sub">Maths • Français • Physique • Histoire</div>
       </div>
     </div>
 
@@ -136,13 +136,43 @@
       <!-- Filtre Matières -->
       <div class="subject-bar" id="subject-bar">
         <button type="button" class="subj-btn active" data-subj="all">🌍 Tous les mondes</button>
-        <button type="button" class="subj-btn" data-subj="physics">🧪 Physique-Chimie <span class="new-tag">NOUVEAU</span></button>
+        <button type="button" class="subj-btn" data-subj="history">🗡️ Histoire-EMC <span class="new-tag">ZELDA</span></button>
         <button type="button" class="subj-btn subj-french" data-subj="french">📚 Français</button>
+        <button type="button" class="subj-btn" data-subj="physics">🧪 Physique-Chimie</button>
         <button type="button" class="subj-btn" data-subj="maths">📐 Maths</button>
       </div>
 
       <!-- Grille des Mondes -->
       <div class="worlds-grid" id="worlds-grid">
+        <!-- ==================== HISTOIRE-EMC : FRISE DES LIBERTÉS (ZELDA) ==================== -->
+        <article class="world-card theme-zelda" data-world="hg_frise" data-subject="history">
+          <div class="world-card-top">
+            <span class="world-badge">🗡️ HISTOIRE • ZELDA</span>
+            <span class="world-stars" id="stars-hg_frise">☆☆☆</span>
+          </div>
+          <div class="world-art">
+            <svg viewBox="0 0 120 80" class="art-svg">
+              <!-- Triforce dorée d'Hyrule -->
+              <polygon points="60,8 46,32 74,32" fill="#facc15" stroke="#14532d" stroke-width="2"/>
+              <polygon points="46,32 32,56 60,56" fill="#facc15" stroke="#14532d" stroke-width="2"/>
+              <polygon points="74,32 60,56 88,56" fill="#facc15" stroke="#14532d" stroke-width="2"/>
+              <text x="60" y="74" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="900">1789 → 2013</text>
+            </svg>
+          </div>
+          <h2>Frise des Libertés (Hyrule)</h2>
+          <p class="world-topic">Les 15 dates exactes de ta frise : DDHC, Ferry, 1905, Vote femmes, DUDH, Laïcité…</p>
+          <ul class="world-tags">
+            <li>15 dates clés</li>
+            <li>Frise visuelle</li>
+            <li>Chronologie</li>
+          </ul>
+          <div class="world-lvl-row">
+            <span class="world-lvl-pill" id="wlevel-hg_frise">Palier 1 / 10</span>
+            <div class="bar-track world-lvl-track"><div class="bar-fill world-lvl-fill" id="wfill-hg_frise" style="width:10%"></div></div>
+          </div>
+          <button class="play-btn">🗡️ Ocarina du Temps !</button>
+        </article>
+
         <!-- ==================== SPÉCIAL CONTRÔLE FRANÇAIS : FIGURES DE STYLE ==================== -->
         <article class="world-card theme-starwars" data-world="fr_styles" data-subject="french">
           <div class="world-card-top">
@@ -736,8 +766,9 @@
         <button class="modal-close" data-close="modal-grimoire">✕</button>
       </div>
       <div class="modal-tabs" id="grimoire-tabs">
-        <button class="tab-btn active" data-tab="g-pc">🧪 Physique</button>
+        <button class="tab-btn active" data-tab="g-hg">🗡️ Frise Zelda</button>
         <button class="tab-btn" data-tab="g-fr">📚 Français</button>
+        <button class="tab-btn" data-tab="g-pc">🧪 Physique</button>
         <button class="tab-btn" data-tab="g-pyth">⛏️ Pythagore</button>
         <button class="tab-btn" data-tab="g-rel">⚔️ Relatifs</button>
         <button class="tab-btn" data-tab="g-stat">⚡ Stats</button>
@@ -745,8 +776,35 @@
         <button class="tab-btn" data-tab="g-rat">🐉 Rationnels</button>
       </div>
       <div class="modal-body">
+        <!-- Tab Histoire-EMC (Frise Zelda) -->
+        <div class="tab-panel active" id="g-hg">
+          <div class="memo-card">
+            <h3>1. Fondations (1789 → 1884)</h3>
+            <ul>
+              <li><strong>1789 :</strong> DDHC (<em>expression, opinion, propriété</em>).</li>
+              <li><strong>1848 :</strong> Suffrage universel masculin • <strong>1864 :</strong> Droit de grève.</li>
+              <li><strong>1881 :</strong> Droit de réunion • <strong>1882 :</strong> Lois Ferry (<em>école gratuite, laïque, obligatoire</em>) • <strong>1884 :</strong> Droit de se syndiquer.</li>
+            </ul>
+          </div>
+          <div class="memo-card">
+            <h3>2. Laïcité &amp; Vote des femmes (1901 → 1946)</h3>
+            <ul>
+              <li><strong>1901 :</strong> Droit d'association • <strong>1905 :</strong> Séparation de l'Église et de l'État.</li>
+              <li><strong>1944 :</strong> Droit de vote des femmes • <strong>1946 :</strong> Préambule de la Constitution de la IVᵉ République.</li>
+            </ul>
+          </div>
+          <div class="memo-card">
+            <h3>3. Droits du Monde &amp; École (1948 → 2013)</h3>
+            <ul>
+              <li><strong>1948 :</strong> DUDH (Déclaration universelle) • <strong>1950 :</strong> Convention européenne des droits de l'Homme.</li>
+              <li><strong>1989 :</strong> Convention internationale des droits de l'enfant.</li>
+              <li><strong>2004 :</strong> Loi sur la laïcité à l'école • <strong>2013 :</strong> Charte de la laïcité à l'école.</li>
+            </ul>
+          </div>
+        </div>
+
         <!-- Tab Physique-Chimie -->
-        <div class="tab-panel active" id="g-pc">
+        <div class="tab-panel" id="g-pc">
           <div class="memo-card">
             <h3>1. Électricité &amp; Loi d'Ohm</h3>
             <ul>
@@ -1149,7 +1207,8 @@
       </div>
 
       <div class="modal-tabs" id="dojo-topic-tabs">
-        <button class="tab-btn active" data-course="fr_styles">🌌 Figures de Style</button>
+        <button class="tab-btn active" data-course="hg_frise">🗡️ Frise Zelda</button>
+        <button class="tab-btn" data-course="fr_styles">🌌 Figures de Style</button>
         <button class="tab-btn" data-course="ctrl_fractions">🎯 Contrôle Fractions</button>
         <button class="tab-btn" data-course="pc_elec">⚡ Électricité</button>
         <button class="tab-btn" data-course="pc_chimie">🧪 Chimie</button>
@@ -1194,6 +1253,7 @@
   <script src="questions.js"></script>
   <script src="french.js"></script>
   <script src="physics.js"></script>
+  <script src="history.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

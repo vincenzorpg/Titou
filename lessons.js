@@ -3,6 +3,67 @@
 
 const MathLessons = (() => {
   const COURSES = {
+    hg_frise: {
+      id: 'hg_frise',
+      title: '🗡️ Dojo Zelda : Frise des Libertés en France (1789 → 2013)',
+      subtitle: 'Les 15 dates exactes de ta frise classées en 3 grandes époques !',
+      steps: [
+        {
+          badge: 'ÉPOQUE 1 / 4 • 1789 → 1884',
+          title: 'Les Fondations de la République et des Libertés',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>1789 :</strong> <strong>DDHC</strong> (Déclaration des droits de l’Homme et du citoyen — <em>expression, opinion, propriété</em>).</li>
+              <li><strong>1848 :</strong> Suffrage universel masculin • <strong>1864 :</strong> Droit de grève.</li>
+              <li><strong>Trio des années 1880 :</strong> <code>1881</code> Droit de réunion • <code>1882</code> <strong>Lois Ferry</strong> (école gratuite, laïque et obligatoire) • <code>1884</code> Droit de se syndiquer.</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉPOQUE 2 / 4 • 1901 → 1946',
+          title: 'Associations, Laïcité & Droit de vote des femmes',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>1901 :</strong> Droit d’association (la célèbre « loi 1901 »).</li>
+              <li><strong>1905 :</strong> <strong>Loi de séparation de l’Église et de l’État</strong> (fondement de la laïcité).</li>
+              <li><strong>1944 :</strong> <strong>Droit de vote des femmes</strong> (presque 100 ans après les hommes !).</li>
+              <li><strong>1946 :</strong> Préambule de la Constitution de la IVᵉ République.</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉPOQUE 3 / 4 • 1948 → 2013',
+          title: 'Droits internationaux & Laïcité à l’école',
+          body: `
+            <ul class="lesson-steps-list">
+              <li><strong>1948 :</strong> <strong>DUDH</strong> (Déclaration <em>universelle</em> des droits de l’Homme).</li>
+              <li><strong>1950 :</strong> Convention européenne des droits de l’Homme.</li>
+              <li><strong>1989 :</strong> Convention internationale des droits de l’enfant (<em>pile 200 ans après 1789 !</em>).</li>
+              <li><strong>2004 :</strong> <strong>Loi</strong> sur la laïcité à l’école • <strong>2013 :</strong> <strong>Charte</strong> de la laïcité à l’école.</li>
+            </ul>
+          `
+        },
+        {
+          badge: 'ÉTAPE 4 / 4 • ASTUCES ANTI-PIÈGES & MINI-TEST',
+          title: 'Les 3 pièges à ne jamais confondre au contrôle !',
+          body: `
+            <div class="lesson-rule">
+              🔺 <strong>1789</strong> = DDHC (France) ≠ <strong>1948</strong> = DUDH (Universelle / ONU)<br>
+              🔺 <strong>1848</strong> = Vote des hommes ≠ <strong>1944</strong> = Vote des femmes<br>
+              🔺 <strong>2004</strong> = LOI laïcité à l’école ≠ <strong>2013</strong> = CHARTE de la laïcité
+            </div>
+          `,
+          check: {
+            question: 'Mini-test Zelda : En quelle année a été adoptée la loi de séparation de l’Église et de l’État ?',
+            options: ['1905 (4 ans après la loi 1901 sur les associations)', '1882', '2004'],
+            correctIndex: 0,
+            okMsg: 'Triforce complétée ! 1905 = séparation de l’Église et de l’État !',
+            retryMsg: 'Retiens le duo du début du XXᵉ siècle : 1901 (associations) et 1905 (séparation Église/État) !'
+          }
+        }
+      ]
+    },
+
     fr_styles: {
       id: 'fr_styles',
       title: '🌌 Dojo Français : Les 18 Figures de Style (Star Wars & Mangas)',

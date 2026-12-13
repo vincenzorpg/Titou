@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mathquest-titou-v26';
+const CACHE_NAME = 'mathquest-titou-v27';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './questions.js',
   './french.js',
   './physics.js',
+  './history.js',
   './game.js',
   './manifest.json',
   './icon.svg',

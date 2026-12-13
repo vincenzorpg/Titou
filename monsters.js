@@ -369,6 +369,49 @@ const BossArt = (() => {
         <polygon points="36,78 50,60 64,78" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
         <line x1="42" y1="74" x2="58" y2="74" stroke="#94a3b8" stroke-width="2"/>
         <line x1="45" y1="69" x2="55" y2="69" stroke="#94a3b8" stroke-width="2"/>
+      </svg>`,
+
+    bokoblin: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Bokoblin">
+        <circle cx="50" cy="50" r="46" fill="#ef4444" opacity="0.24"/>
+        <!-- Grandes oreilles pointues + corne -->
+        <polygon points="24,42 4,24 28,58" fill="#dc2626" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="76,42 96,24 72,58" fill="#dc2626" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="44,24 50,4 56,24" fill="#fde68a" stroke="#0f172a" stroke-width="2"/>
+        <ellipse cx="50" cy="54" rx="28" ry="26" fill="#dc2626" stroke="#0f172a" stroke-width="3"/>
+        <circle cx="38" cy="48" r="6" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="38" cy="48" r="2.5" fill="#0f172a"/>
+        <circle cx="62" cy="48" r="6" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+        <circle cx="62" cy="48" r="2.5" fill="#0f172a"/>
+        <ellipse cx="50" cy="60" rx="8" ry="5" fill="#991b1b"/>
+        <path d="M36,70 L42,66 L50,71 L58,66 L64,70" fill="none" stroke="#fff" stroke-width="2.5"/>
+      </svg>`,
+
+    lynel: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Lynel d'Argent">
+        <circle cx="50" cy="50" r="46" fill="#a855f7" opacity="0.28"/>
+        <!-- Cornes courbées + crinière blanche -->
+        <path d="M26,34 Q6,18 14,6 Q24,18 34,26 Z" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+        <path d="M74,34 Q94,18 86,6 Q76,18 66,26 Z" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+        <polygon points="16,38 50,16 84,38 86,74 50,90 14,74" fill="#e2e8f0" stroke="#7c3aed" stroke-width="3"/>
+        <path d="M28,40 Q50,30 72,40 L68,74 Q50,84 32,74 Z" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+        <polygon points="32,48 46,53 34,57" fill="#facc15"/>
+        <polygon points="68,48 54,53 66,57" fill="#facc15"/>
+        <polygon points="36,68 41,78 46,68" fill="#fff"/>
+        <polygon points="54,68 59,78 64,68" fill="#fff"/>
+      </svg>`,
+
+    ganon: `
+      <svg viewBox="0 0 100 100" role="img" aria-label="Ganon Calamité">
+        <circle cx="50" cy="50" r="46" fill="#ec4899" opacity="0.32"/>
+        <!-- Flammes de Malice -->
+        <polygon points="14,50 8,16 32,26 50,4 68,26 92,16 86,50" fill="#be185d" stroke="#f43f5e" stroke-width="2"/>
+        <path d="M22,38 Q50,24 78,38 L74,78 Q50,90 26,78 Z" fill="#1e1b4b" stroke="#f43f5e" stroke-width="3"/>
+        <!-- Défenses + yeux brillants -->
+        <polygon points="30,48 46,54 32,58" fill="#fde047"/>
+        <polygon points="70,48 54,54 68,58" fill="#fde047"/>
+        <polygon points="28,74 36,62 42,76" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
+        <polygon points="72,74 64,62 58,76" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
       </svg>`
   };
 
