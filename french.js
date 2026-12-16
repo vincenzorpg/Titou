@@ -430,8 +430,53 @@ const FrenchGen = (() => {
     };
   }
 
+  // ==================== DÉFIS EXCLUSIFS PALIER 10 (BOSS FINAL 20 PV — INÉDITS !) ====================
+  const P10_STYLE_EXCLUSIVE = [
+    { fn: 'Oxymore', s: '« Cette [[obscure clarté]] qui tombe des étoiles… » (Corneille, classique du contrôle !)', hint: 'Deux mots contraires collés côte à côte dans ce vers célèbre !', exp: '« obscure » + « clarté » collés = le plus célèbre <strong>Oxymore</strong> de la littérature !' },
+    { fn: 'Antithèse', s: '« Je vis, je meurs ; je me brûle et me noie » (Louise Labé)', hint: 'Des verbes contraires (vivre/mourir, brûler/noyer) opposés dans le même vers !', exp: 'Opposition de termes contraires dans la phrase → <strong>Antithèse</strong> !' },
+    { fn: 'Chiasme', s: '« [[Il faut manger pour vivre et non pas vivre pour manger.]] » (Molière)', hint: 'Ordre croisé en miroir : manger-vivre / vivre-manger (A-B / B-A) !', exp: 'Le grand classique du <strong>Chiasme</strong> (A-B / B-A) !' },
+    { fn: 'Litote', s: '« Va, [[je ne te hais point]]. » (Corneille — pour dire : je t’aime passionnément !)', hint: 'Dire « je ne te hais point » pour faire entendre « je t’aime énormément » !', exp: 'La plus célèbre <strong>Litote</strong> du français !' },
+    { fn: 'Métonymie', s: '« [[Boire un verre]] avec son équipage après la bataille ! »', hint: 'On ne boit pas le verre en cristal, mais la boisson dedans !', exp: 'Contenant pour le contenu → <strong>Métonymie</strong> !' },
+    { fn: 'Allégorie', s: '« [[La Mort, drapée de noir et armée de sa faux]], avançait silencieusement. »', hint: 'Idée abstraite (la Mort) incarnée en personnage concret avec un attribut !', exp: 'Personnification symbolique d’une idée abstraite → <strong>Allégorie</strong> !' },
+    { fn: 'Prétérition', s: '« [[Je ne vous rappellerai pas que Dark Vador est en réalité le père de Luke]]… »', hint: 'Dire qu’on ne va PAS le rappeler tout en le balançant en plein spoiler !', exp: 'Feindre de taire une info tout en la donnant → <strong>Prétérition</strong> !' },
+    { fn: 'Antiphrase', s: '« [[Quelle brillante idée]] d’attaquer Ganon avec un bâton en bois cassé ! »', hint: 'Ironie pure : on dit « brillante idée » pour une catastrophe !', exp: 'Dire le contraire par ironie → <strong>Antiphrase</strong> !' },
+    { fn: 'Parallélisme', s: '« [[Le Jedi protège la paix, le Sith nourrit la peur.]] »', hint: 'Même construction grammaticale exacte dans les deux moitiés (A-B / A’-B’) !', exp: 'Symétrie de construction (Sujet + Verbe + COD) → <strong>Parallélisme</strong> !' },
+    { fn: 'Périphrase', s: '« [[L’astre du jour]] se couchait sur les deux soleils de Tatooine. »', hint: 'Expression descriptive qui remplace simplement le mot « le Soleil » !', exp: '« L’astre du jour » remplace « le soleil » → <strong>Périphrase</strong> !' },
+    { fn: 'Gradation', s: '« Va, cours, vole, et nous venge ! » (Corneille)', hint: 'Les verbes de mouvement accélèrent de plus en plus fort !', exp: 'Montée croissante de vitesse/intensité → <strong>Gradation</strong> !' },
+    { fn: 'Euphémisme', s: '« Le général impérial a été [[remercié]] par Dark Vador… » (il s’est fait éjecter !)', hint: 'Un mot tout doux (« remercié ») pour cacher une sanction brutale !', exp: 'Adoucir une réalité brutale → <strong>Euphémisme</strong> !' }
+  ];
+
+  // Questions inversées exclusives Palier 10 : « Laquelle de ces phrases contient un(e) X ? »
+  function buildReverseStyleQuestions() {
+    const targets = ['Oxymore', 'Chiasme', 'Métonymie', 'Allégorie', 'Prétérition', 'Antiphrase', 'Litote', 'Parallélisme', 'Anaphore', 'Gradation'];
+    return targets.map((fnName) => {
+      const goodItem = pick(STYLE_ITEMS.filter((x) => x.fn === fnName));
+      const badItems = shuffle(STYLE_ITEMS.filter((x) => x.fn !== fnName)).slice(0, 3);
+      const clean = (s) => s.replace(/\[\[|\]\]/g, '');
+      const correctTxt = clean(goodItem.s);
+      return {
+        topic: 'fr_styles',
+        category: '👑 BOSS FINAL (20 PV) • Défi Inversé',
+        story: '👑 Dark Vador inverse les règles ! Trouve la bonne phrase :',
+        prompt: `Laquelle de ces 4 phrases contient un(e) « ${fnName.toUpperCase()} » ?`,
+        visualHtml: '',
+        hint: goodItem.hint,
+        answer: correctTxt,
+        choices: shuffle([correctTxt, ...badItems.map((b) => clean(b.s))]),
+        forceQcm: true,
+        explain: `Bonne phrase : <em>« ${correctTxt} »</em>.<br>${goodItem.exp}`
+      };
+    });
+  }
+
   function generateQuest(world, level = 1, count = 8) {
     const lvl = Math.max(1, Math.min(10, Number(level) || 1));
+    if (lvl === 10 && world === 'fr_styles') {
+      const allFns = [...new Set(STYLE_ITEMS.map((x) => x.fn))];
+      const classicQs = P10_STYLE_EXCLUSIVE.map((it) => buildQuestion(it, 'fr_styles', 10, allFns));
+      const revQs = buildReverseStyleQuestions();
+      return shuffle([...classicQs, ...revQs]).slice(0, count);
+    }
     const maxTier = lvl <= 3 ? 1 : lvl <= 6 ? 2 : 3;
 
     let source;

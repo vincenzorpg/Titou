@@ -516,8 +516,78 @@ const PhysicsGen = (() => {
     };
   }
 
+  // ==================== DÉFIS EXCLUSIFS PALIER 10 (BOSS FINAL 20 PV — PROBLÈMES 2 ÉTAPES !) ====================
+  function generatePhysicsP10(world, count = 22) {
+    const list = [];
+    for (let i = 0; i < count; i++) {
+      if (world === 'pc_elec') {
+        // Problème 2 étapes : Circuit en série (U_R = U_gén - U_L) PUIS Loi d'Ohm (I = U_R / R) !
+        const I = pick([0.1, 0.2, 0.25, 0.4, 0.5]);
+        const R = pick([20, 40, 50, 80, 100]);
+        const uR = Math.round(R * I * 100) / 100;
+        const uL = pick([2, 3, 4, 6]);
+        const uGen = uR + uL;
+        list.push({
+          topic: 'pc_elec',
+          category: '👑 BOSS FINAL (20 PV) • Circuit + Ohm',
+          story: '⚡ Problème expert en 2 étapes : circuit en série + Loi d’Ohm !',
+          prompt: `Un générateur de ${fmt(uGen)} V alimente en SÉRIE une lampe (U_L = ${uL} V) et une résistance R = ${R} Ω. Quelle est l’intensité I du circuit ?`,
+          visualHtml: `<div class="math-display">U_gén = ${fmt(uGen)} V • U_L = ${uL} V • R = ${R} Ω → I = ?</div>`,
+          hint: `1) Trouve U_R = ${fmt(uGen)} − ${uL} = ${fmt(uR)} V. 2) Applique I = U_R ÷ R !`,
+          answer: `${fmt(I)} A`,
+          choices: makeChoices(`${fmt(I)} A`, [`${fmt(uGen / R)} A`, `${fmt(I * 2)} A`, `${fmt(I + 0.15)} A`]),
+          forceQcm: true,
+          explain: `1) Série : U_R = ${fmt(uGen)} − ${uL} = <strong>${fmt(uR)} V</strong>.<br>2) Loi d’Ohm : I = ${fmt(uR)} ÷ ${R} = <strong>${fmt(I)} A</strong>.`
+        });
+      } else if (world === 'pc_chimie') {
+        // Identification de métal par masse volumique
+        const metals = [
+          { name: 'Aluminium (2,7 g/cm³)', rho: 2.7 },
+          { name: 'Fer (7,8 g/cm³)', rho: 7.8 },
+          { name: 'Cuivre (8,9 g/cm³)', rho: 8.9 },
+          { name: 'Or (19,3 g/cm³)', rho: 19.3 }
+        ];
+        const target = pick(metals);
+        const V = pick([10, 20, 50]);
+        const m = Math.round(target.rho * V * 10) / 10;
+        list.push({
+          topic: 'pc_chimie',
+          category: '👑 BOSS FINAL (20 PV) • Enquête Métal',
+          story: '🧪 Identifie le métal caché grâce au calcul de masse volumique !',
+          prompt: `Un lingot pèse ${fmt(m)} g pour un volume de ${V} cm³. De quel métal s’agit-il ?`,
+          visualHtml: `<div class="math-display">m = ${fmt(m)} g &nbsp;•&nbsp; V = ${V} cm³ &nbsp;→&nbsp; ρ = ?</div>`,
+          hint: `Calcule ρ = m ÷ V = ${fmt(m)} ÷ ${V}, puis repère le métal correspondant !`,
+          answer: target.name,
+          choices: shuffle(metals.map((x) => x.name)),
+          forceQcm: true,
+          explain: `ρ = ${fmt(m)} ÷ ${V} = <strong>${fmt(target.rho)} g/cm³</strong> → c’est de l’<strong>${target.name}</strong> !`
+        });
+      } else {
+        // Problème 2 étapes : calculer v en km/h PUIS convertir en m/s !
+        const ms = pick([10, 15, 20, 25, 30]);
+        const kmh = Math.round(ms * 3.6);
+        const t = pick([2, 3, 4]);
+        const d = kmh * t;
+        list.push({
+          topic: 'pc_mouv',
+          category: '👑 BOSS FINAL (20 PV) • Vitesse + Conversion',
+          story: '🚀 Problème 2 étapes : trouve la vitesse en km/h puis convertis-la en m/s !',
+          prompt: `Un vaisseau parcourt ${d} km en ${t} h. Quelle est sa vitesse en m/s ?`,
+          visualHtml: `<div class="math-display">d = ${d} km &nbsp;•&nbsp; t = ${t} h &nbsp;→&nbsp; v = ? m/s</div>`,
+          hint: `1) Calcule v = ${d} ÷ ${t} = ${kmh} km/h. 2) Divise par 3,6 pour passer en m/s !`,
+          answer: `${ms} m/s`,
+          choices: makeChoices(`${ms} m/s`, [`${kmh} m/s`, `${ms * 2} m/s`, `${ms + 5} m/s`]),
+          forceQcm: true,
+          explain: `1) v = ${d} ÷ ${t} = <strong>${kmh} km/h</strong>.<br>2) ${kmh} ÷ 3,6 = <strong>${ms} m/s</strong>.`
+        });
+      }
+    }
+    return list;
+  }
+
   function generateQuest(world, level = 1, count = 8) {
     const lvl = Math.max(1, Math.min(10, Number(level) || 1));
+    if (lvl === 10) return generatePhysicsP10(world, count);
     const list = [];
     for (let i = 0; i < count; i++) {
       if (world === 'pc_elec') list.push(generateElec(lvl));

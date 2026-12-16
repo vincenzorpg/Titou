@@ -1479,9 +1479,127 @@ const MathGen = (() => {
     return generateCtrlFractions(pick([2, 4, 6, 8]));
   }
 
+  // ==================== DÉFIS EXCLUSIFS PALIER 10 (BOSS FINAL 20 PV — INÉDITS !) ====================
+  function generateMathPalier10(world, count = 22) {
+    const list = [];
+    for (let i = 0; i < count; i++) {
+      const w = world === 'boss' ? pick(['pythagore', 'relatifs', 'stats', 'fractions', 'rationnels', 'ctrl_fractions']) : world;
+
+      if (w === 'pythagore') {
+        // Exercices exclusifs Palier 10 : Diagonale d'un rectangle (écran Switch / terrain) OU Double Pythagore
+        const [a, b, c] = pick([[6, 8, 10], [9, 12, 15], [5, 12, 13], [8, 15, 17], [12, 16, 20], [15, 20, 25]]);
+        if (i % 2 === 0) {
+          list.push({
+            topic: 'pythagore',
+            category: '👑 BOSS FINAL (20 PV) • Diagonale',
+            story: '🎮 Un terrain Minecraft rectangulaire (angle droit aux 4 coins) !',
+            prompt: `Un rectangle mesure ${a} m de largeur et ${b} m de longueur. Quelle est la longueur exacte de sa DIAGONALE ?`,
+            visualHtml: `<div class="math-display">Rectangle ${a} m × ${b} m &nbsp;→&nbsp; Diagonale = ?</div>`,
+            hint: `La diagonale coupe le rectangle en 2 triangles rectangles : Diagonale² = ${a}² + ${b}² !`,
+            answer: fmtNum(c),
+            numericAnswer: c,
+            choices: makeNumericChoices(c, [a + b, c + 2, Math.max(1, c - 2), a * b], false),
+            explain: `Diagonale² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c} → √${c * c} = <strong>${c} m</strong>.`
+          });
+        } else {
+          // Problème d'échelle contre un mur
+          list.push({
+            topic: 'pythagore',
+            category: '👑 BOSS FINAL (20 PV) • Problème Échelle',
+            story: '🪜 Une échelle de longueur ' + c + ' m est posée contre un mur vertical !',
+            prompt: `Le pied de l’échelle (longueur ${c} m) est à ${a} m du mur. À quelle HAUTEUR touche-t-elle le mur ?`,
+            visualHtml: `<div class="math-display">Échelle = ${c} m &nbsp;•&nbsp; Sol = ${a} m &nbsp;→&nbsp; Mur = ?</div>`,
+            hint: `L’échelle est l’hypoténuse (${c} m) ! Il faut SOUSTRAIRE : Hauteur² = ${c}² − ${a}² !`,
+            answer: fmtNum(b),
+            numericAnswer: b,
+            choices: makeNumericChoices(b, [c - a, b + 2, Math.max(1, b - 1), a + c], false),
+            explain: `Hauteur² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${b * b} → √${b * b} = <strong>${b} m</strong>.`
+          });
+        }
+      } else if (w === 'relatifs') {
+        // Exercice exclusif Palier 10 : Trouver le nombre relatif manquant (?) dans une équation !
+        const a = pick([-5, -4, -3, -2, 2, 3, 4, 5]);
+        const x = pick([-8, -7, -6, -5, -4, -3, -2, 3, 4, 5, 6]);
+        const b = randInt(-12, 12) || 5;
+        const res = a * x + b;
+        list.push({
+          topic: 'relatifs',
+          category: '👑 BOSS FINAL (20 PV) • Nombre Mystère',
+          story: '⚔️ Équation du Boss Final ! Trouve le nombre relatif caché derrière « ? » :',
+          prompt: `Quel nombre remplace « ? » pour que l’égalité soit vraie ?`,
+          visualHtml: `<div class="math-display">${fmtSigned(a)} × ? ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${res}</div>`,
+          hint: `Fais le chemin inverse : enlève (${b}) à ${res} (= ${res - b}), puis divise par ${a} !`,
+          answer: fmtNum(x),
+          numericAnswer: x,
+          choices: makeNumericChoices(x, [-x, x + 2, x - 2, x + 1], true),
+          explain: `${res} ${b >= 0 ? '− ' + b : '+ ' + Math.abs(b)} = ${res - b}, puis ${res - b} ÷ ${fmtSigned(a)} = <strong>${x}</strong> !`
+        });
+      } else if (w === 'fractions' || w === 'ctrl_fractions' || w === 'rationnels') {
+        // Exercice exclusif Palier 10 : Trouver la FRACTION MANQUANTE (?) OU Priorités combinées × et +/- !
+        if (i % 2 === 0) {
+          const [d1, d2, cd] = pick([[2, 3, 6], [3, 4, 12], [2, 5, 10], [4, 6, 12]]);
+          const n1 = pick([-3, -2, -1, 1, 2, 3]);
+          const xn = pick([-3, -2, -1, 1, 2, 3]);
+          const sumN = n1 * (cd / d1) + xn * (cd / d2);
+          const [sn, sd] = simplifyFrac(sumN, cd);
+          const [an, ad] = simplifyFrac(xn, d2);
+          const ans = fmtFracText(an, ad);
+          list.push({
+            topic: w,
+            category: '👑 BOSS FINAL (20 PV) • Fraction Mystère',
+            story: '💥 Trouve la fraction cachée derrière « ? » !',
+            prompt: `Quelle fraction simplifiée remplace « ? » dans cette égalité ?`,
+            visualHtml: `<div class="math-display frac-display">${fracHTML(n1, d1)} <span class="frac-op">+</span> <span class="frac-op" style="color:#facc15">?</span> <span class="frac-op">=</span> ${fracHTML(sn, sd)}</div>`,
+            hint: `Fais la soustraction : ? = (${sn}/${sd}) − (${n1}/${d1}) sur le dénominateur commun ${cd} !`,
+            answer: ans,
+            choices: makeFracChoices(an, ad, [[-an, ad], [an + 1, ad], [an - 1, ad]]),
+            explain: `? = ${sn}/${sd} − (${n1}/${d1}) = ${sumN}/${cd} − (${n1 * (cd / d1)}/${cd}) = ${xn * (cd / d2)}/${cd} → <strong>${ans}</strong>.`
+          });
+        } else {
+          // Parenthèses × Fraction : (a/b - c/d) × e/f
+          const [n1, d1, n2, d2, cd] = pick([[1, 2, 1, 3, 6], [3, 4, 1, 2, 4], [2, 3, 1, 6, 6], [1, 2, 3, 4, 4]]);
+          const [n3, d3] = pick([[6, 5], [-4, 3], [3, 2], [-6, 5]]);
+          const parN = n1 * (cd / d1) - n2 * (cd / d2);
+          const [an, ad] = simplifyFrac(parN * n3, cd * d3);
+          const ans = fmtFracText(an, ad);
+          list.push({
+            topic: w,
+            category: '👑 BOSS FINAL (20 PV) • Double Opération',
+            story: '👑 Calcul ultime mêlant parenthèses, soustraction et multiplication !',
+            prompt: `Calcule les parenthèses d’abord, puis multiplie (résultat simplifié) :`,
+            visualHtml: `<div class="math-display frac-display">(${fracHTML(n1, d1)} <span class="frac-op">−</span> ${fracHTML(n2, d2)}) <span class="frac-op">×</span> ${fracHTML(n3, d3)}</div>`,
+            hint: `1) Calcule (${n1}/${d1} − ${n2}/${d2}) = ${parN}/${cd}. 2) Multiplie par ${n3}/${d3} et simplifie !`,
+            answer: ans,
+            choices: makeFracChoices(an, ad, [[-an, ad], [an + 1, ad], [parN, cd]]),
+            explain: `1) Parenthèses : ${parN}/${cd}.<br>2) Produit : (${parN}/${cd}) × (${n3}/${d3}) = <strong>${ans}</strong>.`
+          });
+        }
+      } else {
+        // Stats Palier 10 exclusif : Double contrainte (Étendue + Min -> trouver Max, ou Moyenne à 5 valeurs avec inconnue)
+        const minV = randInt(8, 25);
+        const range = randInt(15, 45);
+        const maxV = minV + range;
+        list.push({
+          topic: 'stats',
+          category: '👑 BOSS FINAL (20 PV) • Enquête Stats',
+          story: '🔮 Mewtwo a effacé le score du meilleur Pokémon de la série !',
+          prompt: `Dans une équipe, le Pokémon le plus faible a ${minV} PV et l’ÉTENDUE de la série vaut ${range}. Combien de PV a le Pokémon le PLUS FORT ?`,
+          visualHtml: `<div class="math-display">Min = ${minV} &nbsp;•&nbsp; Étendue = ${range} &nbsp;→&nbsp; Max = ?</div>`,
+          hint: `Comme Étendue = Max − Min, alors <strong>Max = Min + Étendue</strong> !`,
+          answer: fmtNum(maxV),
+          numericAnswer: maxV,
+          choices: makeNumericChoices(maxV, [range - minV, maxV + 5, maxV - 4, range], false),
+          explain: `Max = Min + Étendue = ${minV} + ${range} = <strong>${maxV}</strong>.`
+        });
+      }
+    }
+    return list;
+  }
+
   // ==================== API PUBLIQUE ====================
   function generateQuest(world, level = 1, count = 8) {
     const lvl = Math.max(1, Math.min(10, Number(level) || 1));
+    if (lvl === 10) return generateMathPalier10(world, count);
     const list = [];
     for (let i = 0; i < count; i++) {
       if (world === 'ctrl_fractions') list.push(generateCtrlFractions(lvl));

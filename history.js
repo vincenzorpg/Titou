@@ -192,8 +192,61 @@ const HistoryGen = (() => {
     };
   }
 
+  // ==================== DÉFIS EXCLUSIFS PALIER 10 (BOSS FINAL GANON — 20 PV) ====================
+  const P10_SCENARIOS = [
+    { q: 'Un élève de 4ème veut créer un club de manga dans son collège. Quelle conquête de la frise lui donne ce droit ?', a: '1901 : Droit d’association', d: ['1884 : Droit de se syndiquer', '1881 : Droit de réunion', '1905 : Séparation Église/État'], h: 'Créer un club / une association = la célèbre « loi 1901 » !', e: 'La <strong>loi de 1901</strong> garantit le droit d’association.' },
+    { q: 'Des salariés décident d’arrêter le travail pour obtenir de meilleures conditions. Quelle date de la frise a légalisé ce droit ?', a: '1864 : Droit de grève', d: ['1884 : Droit de se syndiquer', '1848 : Suffrage masculin', '1901 : Droit d’association'], h: 'Arrêter collectivement le travail = faire grève (avant les années 1880) !', e: 'Le <strong>droit de grève</strong> a été accordé en <strong>1864</strong>.' },
+    { q: 'Une commune décide de ne plus financer la construction d’une église. Sur quelle loi s’appuie-t-elle ?', a: '1905 : Séparation Église / État', d: ['1882 : Lois Ferry', '2004 : Loi laïcité à l’école', '1901 : Droit d’association'], h: 'Neutralité financière et religieuse de l’État = 1905 !', e: 'La <strong>loi de 1905</strong> sépare l’Église et l’État.' },
+    { q: 'Un texte affiché dans le couloir du collège rappelle en 15 articles les règles de la laïcité aux élèves. Lequel est-ce ?', a: '2013 : Charte de la laïcité à l’école', d: ['2004 : Loi sur la laïcité à l’école', '1905 : Séparation Église / État', '1882 : Lois Ferry'], h: 'Un texte affiché dans tous les établissements scolaires depuis 2013 !', e: 'La <strong>Charte de la laïcité à l’école</strong> date de <strong>2013</strong>.' },
+    { q: 'Combien d’années séparent le suffrage universel masculin (1848) du droit de vote des femmes (1944) ?', a: '96 ans', d: ['56 ans', '104 ans', '48 ans'], h: 'Calcule 1944 − 1848 !', e: '1944 − 1848 = <strong>96 ans</strong> d’écart entre les hommes et les femmes !' },
+    { q: 'Combien d’années séparent la DDHC (1789) de la Convention internationale des droits de l’enfant (1989) ?', a: '200 ans', d: ['100 ans', '150 ans', '250 ans'], h: 'Regarde les deux dates : 1789 → 1989 !', e: '1989 − 1789 = <strong>200 ans</strong> exactement !' },
+    { q: 'Laquelle de ces affirmations est FAUSSE ?', a: 'La DUDH a été adoptée en 1789', d: ['Les lois Ferry datent de 1882', 'La Convention européenne date de 1950', 'Le droit de se syndiquer date de 1884'], h: 'Attention au piège DDHC (1789) vs DUDH (1948) !', e: '<strong>Faux !</strong> En 1789 c’est la <strong>DDHC</strong> (France). La <strong>DUDH</strong> (Universelle) date de <strong>1948</strong> !' },
+    { q: 'Laquelle de ces affirmations est FAUSSE ?', a: 'La Charte de la laïcité a été créée avant la loi de 2004', d: ['Le vote des femmes date de 1944', 'La loi sur les associations date de 1901', 'Le Préambule de la IVᵉ République date de 1946'], h: 'Vérifie l’ordre entre la loi (2004) et la charte (2013) !', e: '<strong>Faux !</strong> La loi date de <strong>2004</strong> et la Charte de <strong>2013</strong> (après) !' },
+    { q: 'Quel texte de la frise a été adopté à l’échelle MONDIALE (ONU) juste après la Seconde Guerre mondiale ?', a: '1948 : DUDH', d: ['1950 : Convention européenne', '1789 : DDHC', '1946 : Préambule IVᵉ République'], h: 'Universelle = monde entier (ONU) en 1948 !', e: 'La <strong>DUDH (1948)</strong> est la Déclaration <em>universelle</em> des droits de l’Homme.' },
+    { q: 'Quel texte protège spécifiquement les droits humains à l’échelle de l’EUROPE ?', a: '1950 : Convention européenne', d: ['1948 : DUDH', '1989 : Droits de l’enfant', '1946 : Préambule IVᵉ République'], h: 'Adoptée 2 ans après la DUDH (1948) !', e: 'La <strong>Convention européenne des droits de l’Homme</strong> date de <strong>1950</strong>.' }
+  ];
+
+  function generatePalier10Quest(count = 22) {
+    const out = [];
+    // 1) Toutes les questions scénarios / intrus / calculs d'écart exclusives
+    for (const sc of shuffle(P10_SCENARIOS)) {
+      out.push({
+        topic: 'hg_frise',
+        category: '👑 BOSS FINAL (20 PV) • Défi Expert',
+        story: '👑 Ganon Calamité teste ta maîtrise totale de la frise !',
+        prompt: sc.q,
+        visualHtml: '',
+        hint: sc.h,
+        answer: sc.a,
+        choices: shuffle([sc.a, ...sc.d]),
+        forceQcm: true,
+        explain: sc.e
+      });
+    }
+    // 2) Tri de 3 événements : trouver celui qui a eu lieu AU MILIEU !
+    for (let i = 0; i < 12; i++) {
+      const trio = shuffle(EVENTS).slice(0, 3).sort((a, b) => a.year - b.year);
+      const mid = trio[1];
+      const disp = shuffle(trio);
+      out.push({
+        topic: 'hg_frise',
+        category: '👑 BOSS FINAL (20 PV) • Trio Chronologique',
+        story: '⏳ Ganon mélange le temps ! Remets ces 3 repères dans l’ordre mentalement.',
+        prompt: 'Parmi ces 3 conquêtes, laquelle a eu lieu AU MILIEU (ni la 1ère, ni la dernière) ?',
+        visualHtml: `<div class="sentence-box">${disp.map((e) => `<strong>${e.short}</strong>`).join(' &nbsp;•&nbsp; ')}</div>`,
+        hint: `Trouve les 3 dates approximatives : ${trio[0].year} < ? < ${trio[2].year}.`,
+        answer: mid.short,
+        choices: disp.map((e) => e.short),
+        forceQcm: true,
+        explain: `Ordre exact : <strong>${trio[0].year}</strong> (${trio[0].short}) → <strong>${trio[1].year} (${trio[1].short})</strong> → <strong>${trio[2].year}</strong> (${trio[2].short}) !`
+      });
+    }
+    return shuffle(out).slice(0, count);
+  }
+
   function generateQuest(level = 1, count = 8) {
     const lvl = Math.max(1, Math.min(10, Number(level) || 1));
+    if (lvl === 10) return generatePalier10Quest(count);
     let pool;
     if (lvl <= 2) {
       pool = EVENTS.filter((e) => e.era === 1); // 1789 → 1884

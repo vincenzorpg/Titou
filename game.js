@@ -96,6 +96,7 @@
     { id: 'ctrl_frac_ok', icon: '🎯', title: '20/20 Fractions !',   desc: 'Obtenir 3★ dans Spécial Contrôle Fractions.' },
     { id: 'boss_master',  icon: '👊', title: 'One Punch Math',      desc: 'Vaincre le Boss Rush Classe S (≥ 6/8).' },
     { id: 'palier_10',    icon: '🏔️', title: 'Sommet Palier 10',    desc: 'Atteindre le Palier 10 dans un monde.' },
+    { id: 'boss_20pv',    icon: '👑', title: 'Tueur de Boss 20 PV', desc: 'Vaincre un Boss Final à 20 PV au Palier 10 !' },
     { id: 'combo_5',      icon: '🔥', title: 'Série Infernale',     desc: 'Atteindre un combo de 5 bonnes réponses.' },
     { id: 'combo_8',      icon: '☄️', title: 'Combo Divin (8/8)',   desc: 'Enchaîner 8 bonnes réponses d’affilée.' },
     { id: 'perfect',      icon: '💎', title: 'Sans-Faute Absolu',   desc: 'Faire 8/8 sur n’importe quelle quête.' },
@@ -810,8 +811,12 @@
 
       const pop = document.createElement('div');
       pop.className = `dmg-pop ${isCrit ? 'crit' : ''}`;
-      const powerNum = dmg * 10 + combo * 15;
-      pop.textContent = isCrit ? `💥 CRIT -${powerNum} !!` : `-${powerNum} !`;
+      if (session && session.isFinalBoss) {
+        pop.textContent = isCrit ? `💥 CRIT -${dmg} PV !!` : `-${dmg} PV !`;
+      } else {
+        const powerNum = dmg * 10 + combo * 15;
+        pop.textContent = isCrit ? `💥 CRIT -${powerNum} !!` : `-${powerNum} !`;
+      }
       dmgLayer.appendChild(pop);
       setTimeout(() => pop.remove(), 980);
 
@@ -897,17 +902,22 @@
     const enemyIdx = worldLvl <= 3 ? 0 : worldLvl <= 7 ? 1 : 2;
     const enemy = meta.enemies[Math.min(enemyIdx, meta.enemies.length - 1)];
 
+    const isFinalBoss = worldLvl === 10;
+    const qCount = isFinalBoss ? 24 : QUEST_LENGTH;
+
     const questions = meta.isHistory
-      ? HistoryGen.generateQuest(worldLvl, QUEST_LENGTH)
+      ? HistoryGen.generateQuest(worldLvl, qCount)
       : meta.isFrench
-      ? FrenchGen.generateQuest(world, worldLvl, QUEST_LENGTH)
+      ? FrenchGen.generateQuest(world, worldLvl, qCount)
       : meta.isPhysics
-      ? PhysicsGen.generateQuest(world, worldLvl, QUEST_LENGTH)
-      : MathGen.generateQuest(world, worldLvl, QUEST_LENGTH);
+      ? PhysicsGen.generateQuest(world, worldLvl, qCount)
+      : MathGen.generateQuest(world, worldLvl, qCount);
 
     session = {
       world,
       worldLvl,
+      isFinalBoss,
+      totalQuestions: questions.length,
       isFrench: !!meta.isFrench,
       questions,
       index: 0,
@@ -918,18 +928,21 @@
       ultCharge: 0, // 0..3
       xpEarned: 0,
       gemsEarned: 0,
-      playerMaxHp: 3,
-      playerHp: 3,
+      playerMaxHp: isFinalBoss ? 4 : 3,
+      playerHp: isFinalBoss ? 4 : 3,
       defeated: false,
-      enemyHp: 100,
+      enemyMaxHp: isFinalBoss ? 20 : 100,
+      enemyHp: isFinalBoss ? 20 : 100,
       answered: false,
       hintUsed: false,
       enemy,
       meta
     };
 
-    $('game-world-label').textContent = `${meta.label} • Palier ${worldLvl}/10`;
-    $('enemy-name').textContent = enemy.name;
+    $('game-world-label').textContent = isFinalBoss
+      ? `👑 BOSS FINAL (20 PV) • ${meta.label}`
+      : `${meta.label} • Palier ${worldLvl}/10`;
+    $('enemy-name').textContent = isFinalBoss ? `👑 ${enemy.name}` : enemy.name;
     $('enemy-sprite').innerHTML = BossArt.get(enemy.art);
     $('enemy-sprite').classList.remove('ko');
     $('player-sprite').classList.remove('ko');
@@ -971,28 +984,49 @@
   function renderProgressDots() {
     const wrap = $('progress-dots');
     wrap.innerHTML = '';
-    for (let i = 0; i < QUEST_LENGTH; i++) {
+    const total = session.isFinalBoss ? 20 : (session.totalQuestions || QUEST_LENGTH);
+    if (session.isFinalBoss) {
+      const dealt = Math.min(20, 20 - Math.max(0, session.enemyHp));
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'p-dot';
+        if (i < dealt) dot.classList.add('correct');
+        else if (i === dealt) dot.classList.add('current');
+        wrap.appendChild(dot);
+      }
+      $('game-q-counter').textContent = `Boss : ${Math.max(0, session.enemyHp)} / 20 PV`;
+      return;
+    }
+    for (let i = 0; i < total; i++) {
       const dot = document.createElement('div');
       dot.className = 'p-dot';
       if (i < session.results.length) dot.classList.add(session.results[i]);
       else if (i === session.index) dot.classList.add('current');
       wrap.appendChild(dot);
     }
-    $('game-q-counter').textContent = `Défi ${Math.min(session.index + 1, QUEST_LENGTH)} / ${QUEST_LENGTH}`;
+    $('game-q-counter').textContent = `Défi ${Math.min(session.index + 1, total)} / ${total}`;
   }
 
   function updateBattleBars() {
-    const eHp = Math.max(0, Math.round(session.enemyHp));
-    $('enemy-hp-fill').style.width = `${eHp}%`;
-    $('enemy-hp-text').textContent = eHp;
+    const maxHp = session.enemyMaxHp || 100;
+    const rawHp = Math.max(0, session.enemyHp);
+    const eHpPct = Math.round((rawHp / maxHp) * 100);
+    $('enemy-hp-fill').style.width = `${eHpPct}%`;
+    const hpTextWrap = $('enemy-hp-text').parentElement;
+    if (session.isFinalBoss) {
+      $('enemy-hp-text').textContent = `${rawHp} / ${maxHp}`;
+      if (hpTextWrap) hpTextWrap.innerHTML = `<span id="enemy-hp-text">${rawHp} / ${maxHp}</span> PV`;
+    } else {
+      if (hpTextWrap) hpTextWrap.innerHTML = `<span id="enemy-hp-text">${eHpPct}</span>% PV`;
+    }
 
     // Portrait du boss de plus en plus blessé au fil des attaques !
     const eSprite = $('enemy-sprite');
     if (eSprite && session.enemy) {
-      eSprite.innerHTML = BossArt.get(session.enemy.art, eHp);
-      eSprite.classList.toggle('boss-bruised', eHp > 25 && eHp <= 65);
-      eSprite.classList.toggle('boss-critical', eHp > 0 && eHp <= 25);
-      eSprite.classList.toggle('ko', eHp <= 0);
+      eSprite.innerHTML = BossArt.get(session.enemy.art, eHpPct);
+      eSprite.classList.toggle('boss-bruised', eHpPct > 25 && eHpPct <= 65);
+      eSprite.classList.toggle('boss-critical', eHpPct > 0 && eHpPct <= 25);
+      eSprite.classList.toggle('ko', eHpPct <= 0);
     }
 
     // Barre de PV et cœurs du joueur (3 PV max → 3 erreurs = K.O. !)
@@ -1185,7 +1219,7 @@
       session.xpEarned += gainedXp;
       session.gemsEarned += gainedGems;
 
-      const dmg = isCrit ? 24 : 13;
+      const dmg = session.isFinalBoss ? (isCrit ? 2 : 1) : (isCrit ? 24 : 13);
       session.enemyHp = Math.max(0, session.enemyHp - dmg);
 
       if (isCrit) {
@@ -1255,9 +1289,13 @@
     updateBattleBars();
     renderProgressDots();
 
+    const bossKilled = session.isFinalBoss && session.enemyHp <= 0;
+    const isLastQ = session.index >= session.questions.length - 1;
     $('btn-next').textContent = session.defeated
       ? '💀 Voir le bilan (K.O.) →'
-      : session.index === QUEST_LENGTH - 1
+      : bossKilled
+      ? '👑 Boss Vaincu ! Voir mon résultat →'
+      : isLastQ
       ? '🏆 Voir mon résultat →'
       : 'Défi suivant →';
     fbBox.classList.remove('hidden');
@@ -1269,11 +1307,11 @@
 
   function nextQuestion() {
     SoundFX.click();
-    if (session.defeated) {
+    if (session.defeated || (session.isFinalBoss && session.enemyHp <= 0)) {
       finishQuest();
       return;
     }
-    if (session.index < QUEST_LENGTH - 1) {
+    if (session.index < session.questions.length - 1) {
       session.index++;
       renderCurrentQuestion();
     } else {
@@ -1286,11 +1324,12 @@
     stopTimer();
     const oldLevel = getLevelInfo(profile.xp).level;
 
-    const isKO = !!session.defeated;
+    const isKO = !!session.defeated || (session.isFinalBoss && session.enemyHp > 0);
+    const bossBeaten = session.isFinalBoss && session.enemyHp <= 0 && !session.defeated;
     profile.xp += session.xpEarned;
     profile.gems += session.gemsEarned;
     if (!isKO) profile.questsCompleted = (profile.questsCompleted || 0) + 1;
-    const switchGained = isKO ? 0 : calcSwitchReward(session.score, session.worldLvl);
+    const switchGained = isKO ? 0 : bossBeaten ? 8 : calcSwitchReward(session.score, session.worldLvl);
     profile.switchMinutesEarned = (profile.switchMinutesEarned || 0) + switchGained;
     if (session.maxCombo > profile.bestCombo) profile.bestCombo = session.maxCombo;
 
@@ -1303,8 +1342,8 @@
       leveledUpWorld = true;
     }
 
-    // Calcul des étoiles (0 étoile si K.O.)
-    const stars = isKO ? 0 : session.score >= 7 ? 3 : session.score >= 5 ? 2 : session.score >= 3 ? 1 : 0;
+    // Calcul des étoiles (0 étoile si K.O. ; 3 étoiles si Boss Final 20 PV vaincu !)
+    const stars = isKO ? 0 : bossBeaten ? 3 : session.score >= 7 ? 3 : session.score >= 5 ? 2 : session.score >= 3 ? 1 : 0;
     if (stars > (profile.stars[session.world] || 0)) {
       profile.stars[session.world] = stars;
     }
@@ -1339,6 +1378,7 @@
     if (session.world === 'ctrl_fractions' && stars === 3) unlock('ctrl_frac_ok');
     if (session.world === 'boss' && session.score >= 6) unlock('boss_master');
     if (ALL_WORLDS.some((w) => (profile.worldLevels?.[w] || 1) >= 10)) unlock('palier_10');
+    if (bossBeaten) unlock('boss_20pv');
     if (session.maxCombo >= 5) unlock('combo_5');
     if (session.maxCombo >= QUEST_LENGTH) unlock('combo_8');
     if (session.score === QUEST_LENGTH) unlock('perfect');
@@ -1397,7 +1437,9 @@
       : 'Tu progresses à chaque essai — jette un œil au Dojo si besoin !';
 
     $('result-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    $('res-score').textContent = `${session.score} / ${QUEST_LENGTH}`;
+    $('res-score').textContent = session.isFinalBoss
+      ? `${session.score} coups (${20 - Math.max(0, session.enemyHp)}/20 PV)`
+      : `${session.score} / ${QUEST_LENGTH}`;
     $('res-switch').textContent = isKO
       ? '0 min (K.O. — prends ta revanche !)'
       : switchGained > 0
