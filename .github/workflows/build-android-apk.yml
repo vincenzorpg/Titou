@@ -1,0 +1,61 @@
+name: Build Android APK (Quest 4ème)
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare web assets & app icon
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html style.css audio.js monsters.js lessons.js questions.js french.js physics.js history.js game.js manifest.json icon.svg icon-192.png icon-512.png android/app/src/main/assets/www/
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
+          cp icon-512.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+
+      - name: Setup Gradle & Build APK
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compile Android APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Quest4eme-Titou.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quest4eme-Titou-APK
+          path: Quest4eme-Titou.apk
+
+      - name: Publish APK to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Quest 4ème — Application Android (.apk)
+          body: |
+            Application Android autonome **Quest 4ème (Titou)** — fonctionne **sans Chrome** (compatible Family Link en mode « Toujours autorisée »), bloque toute navigation vers Internet et se met à jour automatiquement !
+          files: Quest4eme-Titou.apk
+          make_latest: true
